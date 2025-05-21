@@ -1,0 +1,10 @@
+Project/com/example/Studify/model/User.class
+Project/com/example/Studify/model/Organization.class
+Project/com/example/Studify/model/Course.class
+Project/com/example/Studify/model/Author.class
+Project/com/example/Studify/model/District.class
+Project/com/example/Studify/model/Certificate.class
+Project/com/example/Studify/enums/AccountStatus.class
+Project/com/example/Studify/model/BugReport.class
+Project/com/example/Studify/StudifyApplication.class
+Project/com/example/Studify/enums/Role.class
