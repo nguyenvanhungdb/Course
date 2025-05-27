@@ -1,20 +1,160 @@
 package Project.com.example.Studify.model;
 
-import jakarta.persistence.Entity;
+import Project.com.example.Studify.enums.AccountStatus;
+import Project.com.example.Studify.enums.GenderStatus;
+import Project.com.example.Studify.enums.RoleStatus;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.sql.Blob;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(name = "users")
 public class User {
-    private String id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
     private String email;
     private String password;
-    private Role role;
+    private List<RoleStatus> roles;
+    private LocalDate birthDate;
+    private String address;
+    private String phoneNumber;
+    private GenderStatus gender;
+    private String introduce;
+
+    @Lob
+    private Blob profileImage;
+
+    @Lob
+    private Blob thumbnailImage;
+
+    private String job;
+    private Long totalFollowers;
+    private LocalDateTime vipUpdatedAt;
+    private LocalDateTime vipEndAt;
+    private int totalMediaSizeUploaded;
+    private LocalDateTime learnerOnboardAt;
+    private LocalDateTime creatorOnboardEndAt;
+    private int totalCourse;
+    private int totalCourseBasicLearned;
+    private int totalCourseProLearned;
+    private int totalCourseCertLearned;
+    private int totalCourseCompleted;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private LocalDateTime deletedAt;
+    private AccountStatus status;
+    private LocalDateTime bannedAt;
+    private String bannedReason;
+    private List<RoleStatus> role;
+    private BigDecimal balance;
+
+    @OneToMany(mappedBy = "user")
+    private List<Course> courses;
+
+    @ManyToOne
+    @JoinColumn(name = "district_id")
+    private District district;
+
+    @OneToOne(mappedBy = "user")
+    private Author author;
+
+    @OneToMany(mappedBy = "user")
+    private List<BugReport> bugReports;
+
+    @OneToMany(mappedBy = "user")
+    private List<NotifyCourse> notifyCourses;
+
+    @OneToMany(mappedBy = "user")
+    private List<PaymentRequest> paymentRequests;
+
+    @OneToMany(mappedBy = "user")
+    private List<Transaction> transactions;
+
+    @OneToMany(mappedBy = "user")
+    private List<Certificate> certificates;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private UserCourseFollow userCourseFollows;
+
+    @OneToMany(mappedBy = "user")
+    private List<Comment> comments;
+
+    @OneToMany(mappedBy = "user")
+    private List<CommentReaction> commentReactions;
+
+    @OneToMany(mappedBy = "sender")
+    private List<NotifyComment> notifyCommentsSent;
+
+    @ManyToMany(mappedBy = "receivers")
+    private List<NotifyComment> notifyCommentsReceived;
+
+    @ManyToOne
+    @JoinColumn(name = "course_follow_id")
+    private CourseFollow courseFollow;
+
+    @OneToMany(mappedBy = "user")
+    private List<SectionProgress> sectionProgresses;
+
+    @ManyToMany
+    @JoinTable(
+            name = "users_messages",
+            joinColumns = @JoinColumn(name = "sender_id"),
+            inverseJoinColumns = @JoinColumn( name ="message_id")
+    )
+    private List<Message> messages;
+
+    @ManyToMany(mappedBy = "receiverId")
+    private List<Message> messagesReceived;
+
+    @OneToMany(mappedBy = "userReportedId")
+    private List<Report> reports;
+
+    @OneToOne(mappedBy = "targetId")
+    private Report report;
+
+    @OneToMany(mappedBy = "user")
+    private List<CourseRating> courseRating;
+
+    @OneToMany(mappedBy = "user")
+    private List<CourseNote> courseNote;
+
+    @ManyToOne
+    @JoinColumn(name = "user_course_id")
+    private UserCourse userCourse;
+
+    @ManyToOne
+    @JoinColumn(name = "province_id")
+    private Province province;
+
+    @ManyToOne
+    @JoinColumn(name = "lastViewCourse_id")
+    private Course lastViewCourse;
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_package",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "package_id")
+    )
+    private List<Package> packages;
+
+    @OneToMany(mappedBy = "user")
+    private List<Order> orders;
+
+
 }
