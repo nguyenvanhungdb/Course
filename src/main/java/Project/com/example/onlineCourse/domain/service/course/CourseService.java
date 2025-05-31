@@ -1,0 +1,164 @@
+package Project.com.example.onlineCourse.domain.service.course;
+
+import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
+import Project.com.example.onlineCourse.application.dto.response.course.CourseResponse;
+import Project.com.example.onlineCourse.domain.exception.NotFoundException;
+import Project.com.example.onlineCourse.domain.entity.Course;
+import Project.com.example.onlineCourse.domain.entity.User;
+import Project.com.example.onlineCourse.domain.repository.AuthorRepository;
+import Project.com.example.onlineCourse.domain.repository.CourseRepository;
+import Project.com.example.onlineCourse.domain.repository.UserRepository;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.CourseMapper;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CourseService implements ICourseService {
+     final CourseRepository courseRepository;
+     final UserRepository userRepository;
+     final AuthorRepository authorRepository;
+     private final CourseMapper courseMapper;
+
+    @Override
+    public Course create(CourseRequest courseRequest) {
+        Course course = courseMapper.toCourse(courseRequest);
+        return courseRepository.save(course);
+    }
+
+    @Override
+    @Transactional
+    public void deleteById(Long id) {
+        courseRepository.findById(id).ifPresentOrElse(courseRepository :: delete, () ->{
+            throw new NotFoundException("Course not found with id: " + id);
+        });
+    }
+
+    @Override
+    public Course updateById(Long id, CourseRequest courseRequest) {
+        Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found by id:"+ id));
+        course.setName(courseRequest.getName());
+        return courseRepository.save(course);
+    }
+
+    @Override
+    public List<Course> getAllCourse() {
+        return courseRepository.findAll();
+    }
+
+    @Override
+    public List<Course> getByUserId(Long id) {
+        User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found user with id: " + id));
+        return courseRepository.findByUser(user);
+    }
+
+    @Override
+    public List<Course> getByUsername(String name) {
+        User user = userRepository.findByName(name)
+                .orElseThrow(() -> new NotFoundException("Not found user with name: " + name));
+        List<Course> courses = courseRepository.findByUser(user);
+        if (courses.isEmpty()){
+            throw new NotFoundException("Not found course with user name: " + name);
+        }
+        return courses;
+    }
+
+    @Override
+    public Course getByCourseId(Long id) {
+        return courseRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Not found course with id: " + id));
+    }
+
+    @Override
+    public List<Course> getCourseByCourseName(String name) {
+        return courseRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    @Override
+    public List<Course> getByIdOrName(Long id, String name) {
+        if(id != null && name != null){
+            return courseRepository.findByIdOrNameContainingIgnoreCase(id,name);
+        }else if(id != null){
+            return courseRepository.findById(id).map(List::of).orElse(List.of());
+        }else if(name != null){
+            return courseRepository.findByNameContainingIgnoreCase(name);
+        }else{
+            return List.of();
+        }
+    }
+
+    @Override
+    public List<Course> getCourseByCourseDescription(String description) {
+        return courseRepository.findByDescriptionContainingIgnoreCase(description);
+
+    }
+
+    @Override
+    public List<Course> getCourseByCourseType(String courseType) {
+        return courseRepository.findByCourseTypeContainingIgnoreCase(courseType);
+    }
+
+    @Override
+    public List<Course> getCourseByCourseRating(Double averageRating) {
+        double minRating = Math.floor(averageRating);
+        double maxRating = minRating + 1;
+        if(maxRating > 5) maxRating = 5;
+        return courseRepository.findByAverageRatingBetween(averageRating, maxRating);
+    }
+
+    @Override
+    public List<Course> getCourseByAuthorId(Long id) {
+//        Author author = authorRepository.findById(id)
+//                .orElseThrow(() -> new NotFoundException("Not found author with id: " + id));
+        return courseRepository.findByAuthors_Id(id);
+    }
+
+    @Override
+    public List<Course> getCourseByAuthorName(String name) {
+        return courseRepository.findByAuthors_Name(name);
+    }
+
+    @Override
+    public List<Course> getCourseByAuthorIdAndAuthorName(Long id, String name) {
+        return List.of();
+    }
+
+    @Override
+    public Course getCourseByTagId(Long id) {
+        return null;
+    }
+
+    @Override
+    public List<Course> getCourseByTagName(String name) {
+        return List.of();
+    }
+
+    @Override
+    public List<Course> getCourseByTagIdAndTagName(Long id, String name) {
+        return List.of();
+    }
+
+    @Override
+    public List<Course> getCourseByPackageName(String name) {
+        return List.of();
+    }
+
+    @Override
+    public Course getCourseByPackageId(Long id) {
+        return null;
+    }
+
+    @Override
+    public List<Course> getCourseByPackageNameAndPackageId(String name, String id) {
+        return List.of();
+    }
+
+    @Override
+    public List<Course> getCourseByTime(Long createdAt) {
+        return List.of();
+    }
+}
