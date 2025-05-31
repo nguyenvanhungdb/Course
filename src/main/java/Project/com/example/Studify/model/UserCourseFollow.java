@@ -23,10 +23,10 @@ public class UserCourseFollow {
 //    private Long userId;
 //    private Long courseId;
 
-    @OneToMany(mappedBy = "userCourseFollows")
+    @OneToMany(mappedBy = "userCourseFollows", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Course> courses;
 
-    @OneToMany(mappedBy = "userCourseFollows")
+    @OneToMany(mappedBy = "userCourseFollows", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<User> user;
 
     private LocalDateTime followAt;

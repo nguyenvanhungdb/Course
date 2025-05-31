@@ -39,5 +39,6 @@ public class Order {
     @JoinColumn(name = "user_id")
     private User user;
 
-    private Long packageId;
+
+//    private Package packages;
 }

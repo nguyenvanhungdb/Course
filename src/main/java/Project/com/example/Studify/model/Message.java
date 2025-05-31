@@ -27,7 +27,7 @@ public class Message {
     private Long createdBy;
     private Long updatedBy;
 
-    @ManyToMany(mappedBy = "messages")
+    @ManyToMany(mappedBy = "messages", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<User> user;
 
     @ManyToMany

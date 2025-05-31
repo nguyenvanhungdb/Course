@@ -26,5 +26,7 @@ public class VideoAnswer1 {
     @JoinColumn(name = "vid_ques_id")
     private VideoQuestionSituation1 videoQuestionSituation1;
 
-    private Long vidQuesAnsId;
+    @ManyToOne
+    @JoinColumn(name = "video_question_id")
+    private VideoQuestion videoQuestion;
 }

@@ -10,5 +10,5 @@ public enum RoleStatus {
     CREATOR(1),
     USER(2);
 
-    private int value;
+    private final int value;
 }

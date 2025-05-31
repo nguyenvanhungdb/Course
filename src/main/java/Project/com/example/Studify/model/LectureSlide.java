@@ -43,18 +43,18 @@ public class LectureSlide {
     @JoinColumn(name = "section_id")
     private Section section;
 
-    @OneToMany(mappedBy = "lectureSlide")
+    @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<VideoQuestionFast> videoQuestionFast;
 
-    @OneToMany(mappedBy = "lectureSlide")
+    @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<VideoQuestionSituation1> videoQuestionSituation1s;
 
-    @OneToMany(mappedBy = "lectureSlide")
+    @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<VideoDiscover> videoDiscovers;
 
-    @OneToMany(mappedBy = "lectureSlide")
+    @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<LectureVideo> lectureVideos;
 
-    @OneToMany(mappedBy = "lectureSlide")
+    @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<VideoVoice> videoVoices;
 }

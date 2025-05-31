@@ -13,5 +13,5 @@ public enum ReportStatus {
     RESOLVED(4),
     IGNORED(5);
 
-    private int value;
+    private final int value;
 }

@@ -13,5 +13,5 @@ public enum AuthorStatus {
     DELETED(4),
     SUSPENDED(5);
 
-    private int value;
+    private final int value;
 }

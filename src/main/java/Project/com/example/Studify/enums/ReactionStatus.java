@@ -13,5 +13,5 @@ public enum ReactionStatus {
     WOW(4),
     ANGRY(5);
 
-    private int value;
+    private final int value;
 }

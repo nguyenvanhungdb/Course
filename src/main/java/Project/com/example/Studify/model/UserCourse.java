@@ -20,10 +20,10 @@ public class UserCourse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToMany(mappedBy = "userCourse")
+    @OneToMany(mappedBy = "userCourse", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<User> user;
 
-    @OneToMany(mappedBy = "userCourse")
+    @OneToMany(mappedBy = "userCourse", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Course> course;
 
     private LocalDateTime enrolledAt;

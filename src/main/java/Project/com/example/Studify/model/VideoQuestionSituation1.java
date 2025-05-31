@@ -26,10 +26,10 @@ public class VideoQuestionSituation1 {
     @JoinColumn(name = "lecture_video_question_id")
     private LectureVideo lectureVideo;
 
-    @OneToMany(mappedBy = "videoQuestionSituation1")
+    @OneToMany(mappedBy = "videoQuestionSituation1", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<VideoAnswer1> videoAnswer1s;
 
-    @OneToMany(mappedBy = "videoQuestionSituation1")
+    @OneToMany(mappedBy = "videoQuestionSituation1", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<VideoQuestion> videoQuestions;
 
     @ManyToOne

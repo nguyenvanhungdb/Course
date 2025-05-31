@@ -14,5 +14,5 @@ public enum OrderStatus {
     REFUNDED(5),
     EXPIRED(6);
 
-    private int value;
+    private final int value;
 }

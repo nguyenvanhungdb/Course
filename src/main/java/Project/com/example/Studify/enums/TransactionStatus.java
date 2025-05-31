@@ -14,5 +14,5 @@ public enum TransactionStatus {
     REFUNDED(5),
     PROCESSING(6);
 
-    private int value;
+    private final int value;
 }

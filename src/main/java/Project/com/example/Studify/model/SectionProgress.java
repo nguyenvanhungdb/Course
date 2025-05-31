@@ -1,6 +1,5 @@
 package Project.com.example.Studify.model;
 
-import Project.com.example.Studify.enums.Boolean;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,7 +20,7 @@ public class SectionProgress {
     private Long id;
     private int onboardSection;
     private int progress;
-    private Boolean isCompleted;
+    private int isCompleted;
     private LocalDateTime completedAt;
 
     @ManyToOne

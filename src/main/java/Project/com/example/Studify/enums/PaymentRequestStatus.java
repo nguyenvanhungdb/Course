@@ -13,5 +13,5 @@ public enum PaymentRequestStatus {
     CANCELLED(4),
     EXPIRED(5);
 
-    private int value;
+    private final int value;
 }

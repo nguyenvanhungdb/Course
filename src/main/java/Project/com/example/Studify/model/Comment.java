@@ -26,7 +26,7 @@ public class Comment {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "comment")
+    @OneToMany(mappedBy = "comment", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<CommentReaction> commentReactions;
 
     @ManyToOne
@@ -37,5 +37,12 @@ public class Comment {
     @JoinColumn(name = "user_id")
     private User user;
 
-    private Long parentCommentId;
+    @ManyToOne
+    @JoinColumn(name = "parent_comment_id")
+    private Comment parentComment;
+
+    @OneToMany(mappedBy = "parentComment", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Comment> childComments;
+
+//    private Long parentCommentId;
 }

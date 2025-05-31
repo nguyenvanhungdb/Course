@@ -9,5 +9,5 @@ public enum ResultStatus {
     TRUE(0),
     FALSE(1);
 
-    private int value;
+    private final int value;
 }

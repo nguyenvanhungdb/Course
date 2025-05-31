@@ -15,5 +15,5 @@ public enum AccountStatus {
     PENDING(6),
     REJECTED(7);
 
-    private int value;
+    private final int value;
 }

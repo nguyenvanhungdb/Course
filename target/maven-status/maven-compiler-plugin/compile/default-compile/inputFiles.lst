@@ -1,7 +1,8 @@
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/StudifyApplication.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/controller/CourseController.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/AccountStatus.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/ApiStatus.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/AuthorStatus.java
-/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/Boolean.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/GenderStatus.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/OrderStatus.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/PaymentRequestStatus.java
@@ -10,6 +11,7 @@
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/ResultStatus.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/RoleStatus.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/enums/TransactionStatus.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/exceptions/NotFoundException.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/model/Answer.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/model/Author.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/model/BugReport.java
@@ -51,3 +53,9 @@
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/model/VideoSegment.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/model/VideoVoice.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/model/WebhookLog.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/repository/AuthorRepository.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/repository/CourseRepository.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/repository/UserRepository.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/response/ApiResponse.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/service/course/CourseService.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/Studify/service/course/ICourseService.java

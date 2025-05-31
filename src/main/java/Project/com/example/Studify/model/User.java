@@ -62,52 +62,52 @@ public class User {
     private List<RoleStatus> role;
     private BigDecimal balance;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Course> courses;
 
     @ManyToOne
     @JoinColumn(name = "district_id")
     private District district;
 
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private Author author;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<BugReport> bugReports;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<NotifyCourse> notifyCourses;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<PaymentRequest> paymentRequests;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Transaction> transactions;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Certificate> certificates;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
     private UserCourseFollow userCourseFollows;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Comment> comments;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<CommentReaction> commentReactions;
 
-    @OneToMany(mappedBy = "sender")
+    @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<NotifyComment> notifyCommentsSent;
 
-    @ManyToMany(mappedBy = "receivers")
+    @ManyToMany(mappedBy = "receivers", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<NotifyComment> notifyCommentsReceived;
 
     @ManyToOne
     @JoinColumn(name = "course_follow_id")
     private CourseFollow courseFollow;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<SectionProgress> sectionProgresses;
 
     @ManyToMany
@@ -118,19 +118,19 @@ public class User {
     )
     private List<Message> messages;
 
-    @ManyToMany(mappedBy = "receiverId")
+    @ManyToMany(mappedBy = "receiverId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Message> messagesReceived;
 
-    @OneToMany(mappedBy = "userReportedId")
+    @OneToMany(mappedBy = "userReportedId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Report> reports;
 
-    @OneToOne(mappedBy = "targetId")
+    @OneToOne(mappedBy = "targetId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Report report;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<CourseRating> courseRating;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<CourseNote> courseNote;
 
     @ManyToOne
@@ -153,7 +153,7 @@ public class User {
     )
     private List<Package> packages;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Order> orders;
 
 

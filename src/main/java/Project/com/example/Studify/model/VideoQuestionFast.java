@@ -37,7 +37,9 @@ public class VideoQuestionFast {
     @OneToMany(mappedBy = "videoQuestionFast")
     private List<VideoAnswerFast> videoAnswerFast;
 
-    private Long lecVidQuesId;
+    @ManyToOne
+    @JoinColumn(name = "lecture_video_id")
+    private LectureVideo lectureVideo;
 
     @ManyToOne
     @JoinColumn(name = "lecture_slide_id")

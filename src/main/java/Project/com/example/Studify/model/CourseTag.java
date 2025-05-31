@@ -19,7 +19,7 @@ public class CourseTag {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToMany(mappedBy = "courseTag")
+    @OneToMany(mappedBy = "courseTag", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Course> courses;
 
     @ManyToOne

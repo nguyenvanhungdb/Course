@@ -37,8 +37,9 @@ public class LectureQuestion {
     @JoinColumn(name = "section_id")
     private Section section;
 
-    @OneToMany(mappedBy = "lectureQuestion")
+    @OneToMany(mappedBy = "lectureQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Answer> answers;
 
-
+    @OneToMany(mappedBy = "lectureQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<LectureVideo> lectureVideos;
 }

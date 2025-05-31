@@ -20,6 +20,6 @@ public class Tag {
     private Long id;
     private String name;
 
-    @OneToMany(mappedBy = "tag")
+    @OneToMany(mappedBy = "tag", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<CourseTag> courseTags;
 }

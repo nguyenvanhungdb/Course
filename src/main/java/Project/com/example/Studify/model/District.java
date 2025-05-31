@@ -23,10 +23,13 @@ public class District {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "district")
+    @OneToMany(mappedBy = "district", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<User> users;
 
 
     private Long gsoId;
-    private Long provinceId;
+
+    @ManyToOne
+    @JoinColumn(name = "province_id")
+    private Province provinces;
 }

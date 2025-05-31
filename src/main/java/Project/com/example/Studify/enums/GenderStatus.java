@@ -9,5 +9,5 @@ public enum GenderStatus {
     MALE(0),
     FEMALE(1);
 
-    private int value;
+    private final int value;
 }

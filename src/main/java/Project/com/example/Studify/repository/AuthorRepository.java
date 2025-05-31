@@ -1,4 +1,7 @@
 package Project.com.example.Studify.repository;
 
-public interface AuthorRepository {
+import Project.com.example.Studify.model.Author;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface AuthorRepository extends JpaRepository<Author, Long> {
 }
