@@ -1,0 +1,1306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="Project.com.example.Studify.StudifyApplicationTests" time="4.44" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="23"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/admin/Desktop/Studify/target/test-classes:/Users/admin/Desktop/Studify/target/classes:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/3.3.2/spring-boot-starter-data-jpa-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.3.2/spring-boot-starter-aop-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/spring-aop/6.1.11/spring-aop-6.1.11.jar:/Users/admin/.m2/repository/org/aspectj/aspectjweaver/1.9.22.1/aspectjweaver-1.9.22.1.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.3.2/spring-boot-starter-jdbc-3.3.2.jar:/Users/admin/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/Users/admin/.m2/repository/org/springframework/spring-jdbc/6.1.11/spring-jdbc-6.1.11.jar:/Users/admin/.m2/repository/org/hibernate/orm/hibernate-core/6.5.2.Final/hibernate-core-6.5.2.Final.jar:/Users/admin/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/Users/admin/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/admin/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/Users/admin/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/admin/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/admin/.m2/repository/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar:/Users/admin/.m2/repository/net/bytebuddy/byte-buddy/1.14.18/byte-buddy-1.14.18.jar:/Users/admin/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.jar:/Users/admin/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.jar:/Users/admin/.m2/repository/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.jar:/Users/admin/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/Users/admin/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/admin/.m2/repository/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar:/Users/admin/.m2/repository/org/springframework/data/spring-data-jpa/3.3.2/spring-data-jpa-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/data/spring-data-commons/3.3.2/spring-data-commons-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/spring-orm/6.1.11/spring-orm-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-context/6.1.11/spring-context-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-tx/6.1.11/spring-tx-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-beans/6.1.11/spring-beans-6.1.11.jar:/Users/admin/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/Users/admin/.m2/repository/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar:/Users/admin/.m2/repository/org/springframework/spring-aspects/6.1.11/spring-aspects-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-mail/3.3.2/spring-boot-starter-mail-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter/3.3.2/spring-boot-starter-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.3.2/spring-boot-starter-logging-3.3.2.jar:/Users/admin/.m2/repository/ch/qos/logback/logback-classic/1.5.6/logback-classic-1.5.6.jar:/Users/admin/.m2/repository/ch/qos/logback/logback-core/1.5.6/logback-core-1.5.6.jar:/Users/admin/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.23.1/log4j-to-slf4j-2.23.1.jar:/Users/admin/.m2/repository/org/apache/logging/log4j/log4j-api/2.23.1/log4j-api-2.23.1.jar:/Users/admin/.m2/repository/org/slf4j/jul-to-slf4j/2.0.13/jul-to-slf4j-2.0.13.jar:/Users/admin/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/Users/admin/.m2/repository/org/springframework/spring-context-support/6.1.11/spring-context-support-6.1.11.jar:/Users/admin/.m2/repository/org/eclipse/angus/jakarta.mail/2.0.3/jakarta.mail-2.0.3.jar:/Users/admin/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar:/Users/admin/.m2/repository/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.3.2/spring-boot-starter-validation-3.3.2.jar:/Users/admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.26/tomcat-embed-el-10.1.26.jar:/Users/admin/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.1.Final/hibernate-validator-8.0.1.Final.jar:/Users/admin/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.3.2/spring-boot-starter-web-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.3.2/spring-boot-starter-json-3.3.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.17.2/jackson-datatype-jdk8-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.17.2/jackson-datatype-jsr310-2.17.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.3.2/spring-boot-starter-tomcat-3.3.2.jar:/Users/admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.26/tomcat-embed-core-10.1.26.jar:/Users/admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.26/tomcat-embed-websocket-10.1.26.jar:/Users/admin/.m2/repository/org/springframework/spring-web/6.1.11/spring-web-6.1.11.jar:/Users/admin/.m2/repository/io/micrometer/micrometer-observation/1.13.2/micrometer-observation-1.13.2.jar:/Users/admin/.m2/repository/io/micrometer/micrometer-commons/1.13.2/micrometer-commons-1.13.2.jar:/Users/admin/.m2/repository/org/springframework/spring-webmvc/6.1.11/spring-webmvc-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-expression/6.1.11/spring-expression-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-devtools/3.3.2/spring-boot-devtools-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot/3.3.2/spring-boot-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.3.2/spring-boot-autoconfigure-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-docker-compose/3.3.2/spring-boot-docker-compose-3.3.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.17.2/jackson-module-parameter-names-2.17.2.jar:/Users/admin/.m2/repository/org/postgresql/postgresql/42.7.3/postgresql-42.7.3.jar:/Users/admin/.m2/repository/org/checkerframework/checker-qual/3.42.0/checker-qual-3.42.0.jar:/Users/admin/.m2/repository/org/projectlombok/lombok/1.18.34/lombok-1.18.34.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.3.2/spring-boot-starter-test-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-test/3.3.2/spring-boot-test-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.3.2/spring-boot-test-autoconfigure-3.3.2.jar:/Users/admin/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/Users/admin/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar:/Users/admin/.m2/repository/net/minidev/json-smart/2.5.1/json-smart-2.5.1.jar:/Users/admin/.m2/repository/net/minidev/accessors-smart/2.5.1/accessors-smart-2.5.1.jar:/Users/admin/.m2/repository/org/ow2/asm/asm/9.6/asm-9.6.jar:/Users/admin/.m2/repository/org/assertj/assertj-core/3.25.3/assertj-core-3.25.3.jar:/Users/admin/.m2/repository/org/awaitility/awaitility/4.2.1/awaitility-4.2.1.jar:/Users/admin/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.3/junit-jupiter-5.10.3.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.3/junit-jupiter-api-5.10.3.jar:/Users/admin/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/admin/.m2/repository/org/junit/platform/junit-platform-commons/1.10.3/junit-platform-commons-1.10.3.jar:/Users/admin/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.3/junit-jupiter-params-5.10.3.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.3/junit-jupiter-engine-5.10.3.jar:/Users/admin/.m2/repository/org/junit/platform/junit-platform-engine/1.10.3/junit-platform-engine-1.10.3.jar:/Users/admin/.m2/repository/org/mockito/mockito-core/5.11.0/mockito-core-5.11.0.jar:/Users/admin/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.18/byte-buddy-agent-1.14.18.jar:/Users/admin/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/admin/.m2/repository/org/mockito/mockito-junit-jupiter/5.11.0/mockito-junit-jupiter-5.11.0.jar:/Users/admin/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/Users/admin/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/Users/admin/.m2/repository/org/springframework/spring-core/6.1.11/spring-core-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-jcl/6.1.11/spring-jcl-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-test/6.1.11/spring-test-6.1.11.jar:/Users/admin/.m2/repository/org/xmlunit/xmlunit-core/2.9.1/xmlunit-core-2.9.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-test/6.3.1/spring-security-test-6.3.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-core/6.3.1/spring-security-core-6.3.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-crypto/6.3.1/spring-security-crypto-6.3.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-web/6.3.1/spring-security-web-6.3.1.jar:/Users/admin/.m2/repository/io/jsonwebtoken/jjwt-api/0.11.5/jjwt-api-0.11.5.jar:/Users/admin/.m2/repository/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.jar:/Users/admin/.m2/repository/io/jsonwebtoken/jjwt-jackson/0.11.5/jjwt-jackson-0.11.5.jar:/Users/admin/.m2/repository/io/github/cdimascio/java-dotenv/5.2.2/java-dotenv-5.2.2.jar:/Users/admin/.m2/repository/org/jetbrains/kotlin/kotlin-stdlib/1.9.24/kotlin-stdlib-1.9.24.jar:/Users/admin/.m2/repository/org/jetbrains/annotations/13.0/annotations-13.0.jar:"/>
+    <property name="java.vm.vendor" value="Homebrew"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="user.timezone" value="Asia/Ho_Chi_Minh"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="23"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="VN"/>
+    <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk/23.0.2/libexec/openjdk.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/admin/Desktop/Studify/target/surefire/surefirebooter-20250528171236841_3.jar /Users/admin/Desktop/Studify/target/surefire 2025-05-28T17-12-36_795-jvmRun1 surefire-20250528171236841_1tmp surefire_0-20250528171236841_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/admin/Desktop/Studify/target/test-classes:/Users/admin/Desktop/Studify/target/classes:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/3.3.2/spring-boot-starter-data-jpa-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.3.2/spring-boot-starter-aop-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/spring-aop/6.1.11/spring-aop-6.1.11.jar:/Users/admin/.m2/repository/org/aspectj/aspectjweaver/1.9.22.1/aspectjweaver-1.9.22.1.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.3.2/spring-boot-starter-jdbc-3.3.2.jar:/Users/admin/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/Users/admin/.m2/repository/org/springframework/spring-jdbc/6.1.11/spring-jdbc-6.1.11.jar:/Users/admin/.m2/repository/org/hibernate/orm/hibernate-core/6.5.2.Final/hibernate-core-6.5.2.Final.jar:/Users/admin/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/Users/admin/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/admin/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/Users/admin/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/admin/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/admin/.m2/repository/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar:/Users/admin/.m2/repository/net/bytebuddy/byte-buddy/1.14.18/byte-buddy-1.14.18.jar:/Users/admin/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.jar:/Users/admin/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.jar:/Users/admin/.m2/repository/org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.jar:/Users/admin/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar:/Users/admin/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/admin/.m2/repository/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar:/Users/admin/.m2/repository/org/springframework/data/spring-data-jpa/3.3.2/spring-data-jpa-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/data/spring-data-commons/3.3.2/spring-data-commons-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/spring-orm/6.1.11/spring-orm-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-context/6.1.11/spring-context-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-tx/6.1.11/spring-tx-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-beans/6.1.11/spring-beans-6.1.11.jar:/Users/admin/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/Users/admin/.m2/repository/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar:/Users/admin/.m2/repository/org/springframework/spring-aspects/6.1.11/spring-aspects-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-mail/3.3.2/spring-boot-starter-mail-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter/3.3.2/spring-boot-starter-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.3.2/spring-boot-starter-logging-3.3.2.jar:/Users/admin/.m2/repository/ch/qos/logback/logback-classic/1.5.6/logback-classic-1.5.6.jar:/Users/admin/.m2/repository/ch/qos/logback/logback-core/1.5.6/logback-core-1.5.6.jar:/Users/admin/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.23.1/log4j-to-slf4j-2.23.1.jar:/Users/admin/.m2/repository/org/apache/logging/log4j/log4j-api/2.23.1/log4j-api-2.23.1.jar:/Users/admin/.m2/repository/org/slf4j/jul-to-slf4j/2.0.13/jul-to-slf4j-2.0.13.jar:/Users/admin/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/Users/admin/.m2/repository/org/springframework/spring-context-support/6.1.11/spring-context-support-6.1.11.jar:/Users/admin/.m2/repository/org/eclipse/angus/jakarta.mail/2.0.3/jakarta.mail-2.0.3.jar:/Users/admin/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar:/Users/admin/.m2/repository/org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.3.2/spring-boot-starter-validation-3.3.2.jar:/Users/admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.26/tomcat-embed-el-10.1.26.jar:/Users/admin/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.1.Final/hibernate-validator-8.0.1.Final.jar:/Users/admin/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.3.2/spring-boot-starter-web-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.3.2/spring-boot-starter-json-3.3.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.17.2/jackson-datatype-jdk8-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.17.2/jackson-datatype-jsr310-2.17.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.3.2/spring-boot-starter-tomcat-3.3.2.jar:/Users/admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.26/tomcat-embed-core-10.1.26.jar:/Users/admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.26/tomcat-embed-websocket-10.1.26.jar:/Users/admin/.m2/repository/org/springframework/spring-web/6.1.11/spring-web-6.1.11.jar:/Users/admin/.m2/repository/io/micrometer/micrometer-observation/1.13.2/micrometer-observation-1.13.2.jar:/Users/admin/.m2/repository/io/micrometer/micrometer-commons/1.13.2/micrometer-commons-1.13.2.jar:/Users/admin/.m2/repository/org/springframework/spring-webmvc/6.1.11/spring-webmvc-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-expression/6.1.11/spring-expression-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-devtools/3.3.2/spring-boot-devtools-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot/3.3.2/spring-boot-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.3.2/spring-boot-autoconfigure-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-docker-compose/3.3.2/spring-boot-docker-compose-3.3.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.17.2/jackson-databind-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.17.2/jackson-annotations-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.17.2/jackson-core-2.17.2.jar:/Users/admin/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.17.2/jackson-module-parameter-names-2.17.2.jar:/Users/admin/.m2/repository/org/postgresql/postgresql/42.7.3/postgresql-42.7.3.jar:/Users/admin/.m2/repository/org/checkerframework/checker-qual/3.42.0/checker-qual-3.42.0.jar:/Users/admin/.m2/repository/org/projectlombok/lombok/1.18.34/lombok-1.18.34.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.3.2/spring-boot-starter-test-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-test/3.3.2/spring-boot-test-3.3.2.jar:/Users/admin/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.3.2/spring-boot-test-autoconfigure-3.3.2.jar:/Users/admin/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/Users/admin/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar:/Users/admin/.m2/repository/net/minidev/json-smart/2.5.1/json-smart-2.5.1.jar:/Users/admin/.m2/repository/net/minidev/accessors-smart/2.5.1/accessors-smart-2.5.1.jar:/Users/admin/.m2/repository/org/ow2/asm/asm/9.6/asm-9.6.jar:/Users/admin/.m2/repository/org/assertj/assertj-core/3.25.3/assertj-core-3.25.3.jar:/Users/admin/.m2/repository/org/awaitility/awaitility/4.2.1/awaitility-4.2.1.jar:/Users/admin/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.3/junit-jupiter-5.10.3.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.3/junit-jupiter-api-5.10.3.jar:/Users/admin/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/admin/.m2/repository/org/junit/platform/junit-platform-commons/1.10.3/junit-platform-commons-1.10.3.jar:/Users/admin/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.3/junit-jupiter-params-5.10.3.jar:/Users/admin/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.3/junit-jupiter-engine-5.10.3.jar:/Users/admin/.m2/repository/org/junit/platform/junit-platform-engine/1.10.3/junit-platform-engine-1.10.3.jar:/Users/admin/.m2/repository/org/mockito/mockito-core/5.11.0/mockito-core-5.11.0.jar:/Users/admin/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.18/byte-buddy-agent-1.14.18.jar:/Users/admin/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/admin/.m2/repository/org/mockito/mockito-junit-jupiter/5.11.0/mockito-junit-jupiter-5.11.0.jar:/Users/admin/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/Users/admin/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/Users/admin/.m2/repository/org/springframework/spring-core/6.1.11/spring-core-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-jcl/6.1.11/spring-jcl-6.1.11.jar:/Users/admin/.m2/repository/org/springframework/spring-test/6.1.11/spring-test-6.1.11.jar:/Users/admin/.m2/repository/org/xmlunit/xmlunit-core/2.9.1/xmlunit-core-2.9.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-test/6.3.1/spring-security-test-6.3.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-core/6.3.1/spring-security-core-6.3.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-crypto/6.3.1/spring-security-crypto-6.3.1.jar:/Users/admin/.m2/repository/org/springframework/security/spring-security-web/6.3.1/spring-security-web-6.3.1.jar:/Users/admin/.m2/repository/io/jsonwebtoken/jjwt-api/0.11.5/jjwt-api-0.11.5.jar:/Users/admin/.m2/repository/io/jsonwebtoken/jjwt-impl/0.11.5/jjwt-impl-0.11.5.jar:/Users/admin/.m2/repository/io/jsonwebtoken/jjwt-jackson/0.11.5/jjwt-jackson-0.11.5.jar:/Users/admin/.m2/repository/io/github/cdimascio/java-dotenv/5.2.2/java-dotenv-5.2.2.jar:/Users/admin/.m2/repository/org/jetbrains/kotlin/kotlin-stdlib/1.9.24/kotlin-stdlib-1.9.24.jar:/Users/admin/.m2/repository/org/jetbrains/annotations/13.0/annotations-13.0.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/admin"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-01-21"/>
+    <property name="java.home" value="/opt/homebrew/Cellar/openjdk/23.0.2/libexec/openjdk.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/admin/Desktop/Studify"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/admin/Desktop/Studify/target/surefire/surefirebooter-20250528171236841_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="23.0.2"/>
+    <property name="user.name" value="admin"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="15.4.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Homebrew"/>
+    <property name="localRepository" value="/Users/admin/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/0t/d7k625rj3vv97wgsqd8k94c80000gn/T/"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="23.0.2"/>
+    <property name="user.dir" value="/Users/admin/Desktop/Studify"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="91708"/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/admin/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Homebrew"/>
+    <property name="java.vm.version" value="23.0.2"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="67.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[Studify] "/>
+  </properties>
+  <testcase name="contextLoads" classname="Project.com.example.Studify.StudifyApplicationTests" time="0.313">
+    <system-out><![CDATA[17:12:37.212 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [Project.com.example.Studify.StudifyApplicationTests]: StudifyApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:12:37.262 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration Project.com.example.Studify.StudifyApplication for test class Project.com.example.Studify.StudifyApplicationTests
+17:12:37.341 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.2)
+
+2025-05-28T17:12:37.442+07:00  INFO 91708 --- [Studify] [           main] P.c.e.Studify.StudifyApplicationTests    : Starting StudifyApplicationTests using Java 23.0.2 with PID 91708 (started by admin in /Users/admin/Desktop/Studify)
+2025-05-28T17:12:37.443+07:00  INFO 91708 --- [Studify] [           main] P.c.e.Studify.StudifyApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2025-05-28T17:12:37.758+07:00  INFO 91708 --- [Studify] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-05-28T17:12:37.782+07:00  INFO 91708 --- [Studify] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 21 ms. Found 1 JPA repository interface.
+2025-05-28T17:12:37.984+07:00  INFO 91708 --- [Studify] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-05-28T17:12:38.009+07:00  INFO 91708 --- [Studify] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2025-05-28T17:12:38.022+07:00  INFO 91708 --- [Studify] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-05-28T17:12:38.160+07:00  INFO 91708 --- [Studify] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-05-28T17:12:38.172+07:00  INFO 91708 --- [Studify] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-05-28T17:12:38.291+07:00  INFO 91708 --- [Studify] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1f39269d
+2025-05-28T17:12:38.291+07:00  INFO 91708 --- [Studify] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-05-28T17:12:39.904+07:00  INFO 91708 --- [Studify] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table if exists answers 
+       drop constraint if exists FK91e70yk2hgfpx9ctqra8r8oxs
+2025-05-28T17:12:39.913+07:00  INFO 91708 --- [Studify] [           main] org.hibernate.orm.connections.access     : HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@3e283f1a] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+Hibernate: 
+    alter table if exists authors 
+       drop constraint if exists FK6g6ireq6qd4nxohq9ldidxfin
+Hibernate: 
+    alter table if exists authors_courses 
+       drop constraint if exists FK2kd957xg5cod7dkk1jrg3pwx7
+Hibernate: 
+    alter table if exists authors_courses 
+       drop constraint if exists FK5s86ehcil3ifiv7o8ndkthj68
+Hibernate: 
+    alter table if exists bug_reports 
+       drop constraint if exists FKl6a3gc1iveddfoun1v7g0dfch
+Hibernate: 
+    alter table if exists certificates 
+       drop constraint if exists FKo6rxxttqx8ujykyk351a16ecs
+Hibernate: 
+    alter table if exists certificates 
+       drop constraint if exists FKs5rftqrsgkog7h4piv3f7a9s6
+Hibernate: 
+    alter table if exists certificates 
+       drop constraint if exists FKd3f6enpb3p3xovee9klklf05r
+Hibernate: 
+    alter table if exists comment_reactions 
+       drop constraint if exists FKfb7jmhiih0qcj4sykg2pcip35
+Hibernate: 
+    alter table if exists comment_reactions 
+       drop constraint if exists FK2t2mv78fm49m4lni9gih7kkaa
+Hibernate: 
+    alter table if exists comments 
+       drop constraint if exists FK7ktrfqv6fgfuw6fvwludvibu4
+Hibernate: 
+    alter table if exists comments 
+       drop constraint if exists FK7h839m3lkvhbyv3bcdv7sm4fj
+Hibernate: 
+    alter table if exists comments 
+       drop constraint if exists FK8omq0tc18jd43bu5tjh6jvraq
+Hibernate: 
+    alter table if exists course_faqs 
+       drop constraint if exists FKb2p0vsevamqtfhsbh28tcgw0r
+Hibernate: 
+    alter table if exists course_faqs 
+       drop constraint if exists FKp5a8qqgmheup1l2i9x367boor
+Hibernate: 
+    alter table if exists course_notes 
+       drop constraint if exists FKpow6yhy66oiwhum6p5chh1l0c
+Hibernate: 
+    alter table if exists course_notes 
+       drop constraint if exists FK4mrnmsbu5my92jy64hff7s7a8
+Hibernate: 
+    alter table if exists course_notes 
+       drop constraint if exists FKh59kecptcptevmufn8mdv0tsy
+Hibernate: 
+    alter table if exists course_ratings 
+       drop constraint if exists FK9cftxmmqr9mjf2wtf9dtc8fia
+Hibernate: 
+    alter table if exists course_ratings 
+       drop constraint if exists FK77ds5a0qnatbo6qy70ncmovbk
+Hibernate: 
+    alter table if exists course_tags 
+       drop constraint if exists FKle4e0o8293pd96wrrfl77ij42
+Hibernate: 
+    alter table if exists courses 
+       drop constraint if exists FKhqmrabn92bew9nqiqhjo2y4j5
+Hibernate: 
+    alter table if exists courses 
+       drop constraint if exists FK41cb4qiokhcf4ohagcikctgdm
+Hibernate: 
+    alter table if exists courses 
+       drop constraint if exists FK5mjqbeuws5qs4xo7almjwso7i
+Hibernate: 
+    alter table if exists courses 
+       drop constraint if exists FK51k53m6m5gi9n91fnlxkxgpmv
+Hibernate: 
+    alter table if exists courses 
+       drop constraint if exists FKt4k9pwgflmtrsi8d53ebb0m3l
+Hibernate: 
+    alter table if exists courses 
+       drop constraint if exists FK10tryj9n4ea9q3dg7mlynfpgn
+Hibernate: 
+    alter table if exists districts 
+       drop constraint if exists FK82doq1t64jhly7a546lpvnu2c
+Hibernate: 
+    alter table if exists lecture_questions 
+       drop constraint if exists FKjir6fbh7krekshohy3q7sr3dp
+Hibernate: 
+    alter table if exists lecture_slides 
+       drop constraint if exists FKgc5k5ajmtutj11v7ywle95wrs
+Hibernate: 
+    alter table if exists lecture_videos 
+       drop constraint if exists FKmm9t8d395fumdrik0fdnytmon
+Hibernate: 
+    alter table if exists lecture_videos 
+       drop constraint if exists FKs79v2w7fi8wn52h9de22fusd1
+Hibernate: 
+    alter table if exists message_receivers 
+       drop constraint if exists FK51p0xxfkxbb5y0x9s9vdowqtd
+Hibernate: 
+    alter table if exists message_receivers 
+       drop constraint if exists FKqo0ye7kcad9rwk3al53u9m17
+Hibernate: 
+    alter table if exists notify_comment_receivers 
+       drop constraint if exists FKjoit1prastpmf4tg62d83fieh
+Hibernate: 
+    alter table if exists notify_comment_receivers 
+       drop constraint if exists FKu0m9p16h4k128mj0ntq43r8w
+Hibernate: 
+    alter table if exists notify_comments 
+       drop constraint if exists FK7fnlimcwk7x8jv8dx80qjjp3m
+Hibernate: 
+    alter table if exists notify_courses 
+       drop constraint if exists FK4ud26vhemhss8lv706urd55nq
+Hibernate: 
+    alter table if exists notify_courses 
+       drop constraint if exists FKmgbapgnxfwi0r681jqkkx2fn7
+Hibernate: 
+    alter table if exists orders 
+       drop constraint if exists FK32ql8ubntj5uh44ph9659tiih
+Hibernate: 
+    alter table if exists payment_requests 
+       drop constraint if exists FK6m9ncvhkl77l1r0bsitcckt36
+Hibernate: 
+    alter table if exists reports 
+       drop constraint if exists FKl4vla93dheuj69dxjs0kh3bjb
+Hibernate: 
+    alter table if exists reports 
+       drop constraint if exists FK2o32rer9hfweeylg7x8ut8rj2
+Hibernate: 
+    alter table if exists section_progress 
+       drop constraint if exists FKcefj0xwh30gjbq8h3f5vn5msa
+Hibernate: 
+    alter table if exists section_progress 
+       drop constraint if exists FKdaju08koi9n0y419g1eho5e9h
+Hibernate: 
+    alter table if exists section_progress 
+       drop constraint if exists FK1fwqq33oikl6dyal32fjf1984
+Hibernate: 
+    alter table if exists sections 
+       drop constraint if exists FK7ty9cevpq04d90ohtso1q8312
+Hibernate: 
+    alter table if exists transactions 
+       drop constraint if exists FKqwv7rmvc8va8rep7piikrojds
+Hibernate: 
+    alter table if exists user_package 
+       drop constraint if exists FKnnxakv3ipi8t323ob40y1ucya
+Hibernate: 
+    alter table if exists user_package 
+       drop constraint if exists FK23wrg2jabxivswndr07og5q0y
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists FKb6hcm3nx1st7asgk2x4jt1kur
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists FKj30hhy45scxdgcj0usq90504r
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists FKdkyqeje9du1g3rsld9q3akgn7
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists FKmvmjqjo6wsc7b3594dlohbo2y
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists FKhe1k5o2u5j8keh0tnwi668o4o
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists FKd36sttxm3y7xxsyym7uq5rsdn
+Hibernate: 
+    alter table if exists users_messages 
+       drop constraint if exists FK2edvk9o2iq91cf62w5heqjxk0
+Hibernate: 
+    alter table if exists users_messages 
+       drop constraint if exists FKnxicect7c8bg48i497sborth1
+Hibernate: 
+    alter table if exists video_answer_fasts 
+       drop constraint if exists FKekejehhymow0nk5rnmrbch7h7
+Hibernate: 
+    alter table if exists video_answers_1 
+       drop constraint if exists FK8iljw6lmtrcqxm9tpa71fk1bu
+Hibernate: 
+    alter table if exists video_answers_2 
+       drop constraint if exists FKf3g82c3lhm58y0wd3wqd1pwc5
+Hibernate: 
+    alter table if exists video_discovers 
+       drop constraint if exists FKjhpjof0b17jguljrqfs3xie3a
+Hibernate: 
+    alter table if exists video_discovers 
+       drop constraint if exists FK9q0g75mmfirejjguf0gw9b6b8
+Hibernate: 
+    alter table if exists video_question_fasts 
+       drop constraint if exists FKgovs2apyi1fr9ni4v828k30pu
+Hibernate: 
+    alter table if exists video_question_situations_1 
+       drop constraint if exists FKb38rmcep32j34yai4w73kw8oh
+Hibernate: 
+    alter table if exists video_question_situations_1 
+       drop constraint if exists FK4yuil1jihpxv3nt772u5h1x40
+Hibernate: 
+    alter table if exists video_questions 
+       drop constraint if exists FKjafpx0poa9g4l6ro1us5kefu3
+Hibernate: 
+    alter table if exists video_segments 
+       drop constraint if exists FK52t343jvjpyqca2ew0lnginm7
+Hibernate: 
+    alter table if exists video_voices 
+       drop constraint if exists FK7n7nyocjvljc20anb2psl0muw
+Hibernate: 
+    alter table if exists video_voices 
+       drop constraint if exists FK7tkh3u2dnf91b2798d6ivwb8o
+Hibernate: 
+    drop table if exists answers cascade
+Hibernate: 
+    drop table if exists authors cascade
+Hibernate: 
+    drop table if exists authors_courses cascade
+Hibernate: 
+    drop table if exists bug_reports cascade
+Hibernate: 
+    drop table if exists certificates cascade
+Hibernate: 
+    drop table if exists comment_reactions cascade
+Hibernate: 
+    drop table if exists comments cascade
+Hibernate: 
+    drop table if exists course_faqs cascade
+Hibernate: 
+    drop table if exists course_follows cascade
+Hibernate: 
+    drop table if exists course_notes cascade
+Hibernate: 
+    drop table if exists course_ratings cascade
+Hibernate: 
+    drop table if exists course_tags cascade
+Hibernate: 
+    drop table if exists courses cascade
+Hibernate: 
+    drop table if exists districts cascade
+Hibernate: 
+    drop table if exists lecture_questions cascade
+Hibernate: 
+    drop table if exists lecture_slides cascade
+Hibernate: 
+    drop table if exists lecture_videos cascade
+Hibernate: 
+    drop table if exists message_receivers cascade
+Hibernate: 
+    drop table if exists messages cascade
+Hibernate: 
+    drop table if exists notify_comment_receivers cascade
+Hibernate: 
+    drop table if exists notify_comments cascade
+Hibernate: 
+    drop table if exists notify_courses cascade
+Hibernate: 
+    drop table if exists orders cascade
+Hibernate: 
+    drop table if exists packages cascade
+Hibernate: 
+    drop table if exists payment_requests cascade
+Hibernate: 
+    drop table if exists provinces cascade
+Hibernate: 
+    drop table if exists reports cascade
+Hibernate: 
+    drop table if exists section_progress cascade
+Hibernate: 
+    drop table if exists sections cascade
+Hibernate: 
+    drop table if exists tags cascade
+Hibernate: 
+    drop table if exists transactions cascade
+Hibernate: 
+    drop table if exists user_course_follows cascade
+Hibernate: 
+    drop table if exists user_courses cascade
+Hibernate: 
+    drop table if exists user_package cascade
+Hibernate: 
+    drop table if exists users cascade
+Hibernate: 
+    drop table if exists users_messages cascade
+Hibernate: 
+    drop table if exists video_answer_fasts cascade
+Hibernate: 
+    drop table if exists video_answers_1 cascade
+Hibernate: 
+    drop table if exists video_answers_2 cascade
+Hibernate: 
+    drop table if exists video_discovers cascade
+Hibernate: 
+    drop table if exists video_question_fasts cascade
+Hibernate: 
+    drop table if exists video_question_situations_1 cascade
+Hibernate: 
+    drop table if exists video_questions cascade
+Hibernate: 
+    drop table if exists video_segments cascade
+Hibernate: 
+    drop table if exists video_voices cascade
+Hibernate: 
+    drop table if exists webhook_logs cascade
+Hibernate: 
+    create table answers (
+        status smallint check (status between 0 and 1),
+        id bigint generated by default as identity,
+        lecture_question_id bigint,
+        answer varchar(255),
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        image oid,
+        primary key (id)
+    )
+2025-05-28T17:12:40.171+07:00  INFO 91708 --- [Studify] [           main] org.hibernate.orm.connections.access     : HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@1c1ee02b] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+Hibernate: 
+    create table authors (
+        status smallint check (status between 0 and 5),
+        total_course integer not null,
+        created_at timestamp(6),
+        created_by bigint,
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        updated_by bigint,
+        user_id bigint unique,
+        introduce varchar(255),
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table authors_courses (
+        author_id bigint not null,
+        course_id bigint not null
+    )
+Hibernate: 
+    create table bug_reports (
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        user_id bigint,
+        file_name varchar(255),
+        file_type varchar(255),
+        file_url varchar(255),
+        function_error varchar(255),
+        message varchar(255),
+        url varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table certificates (
+        author_id bigint,
+        course_id bigint unique,
+        created_at timestamp(6),
+        created_by bigint,
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        updated_by bigint,
+        user_id bigint,
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        name varchar(255),
+        image oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table comment_reactions (
+        reaction smallint check (reaction between 0 and 5),
+        comment_id bigint,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table comments (
+        sort_index integer not null,
+        course_id bigint,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        parent_comment_id bigint,
+        pinned_at timestamp(6),
+        updated_at timestamp(6),
+        user_id bigint,
+        active varchar(255),
+        text varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table course_faqs (
+        author_id bigint,
+        course_id bigint,
+        created_at timestamp(6),
+        created_by bigint,
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        updated_by bigint,
+        answer varchar(255),
+        question varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table course_follows (
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        primary key (id)
+    )
+Hibernate: 
+    create table course_notes (
+        time_course numeric(21,0),
+        course_id bigint,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        section_id bigint,
+        updated_at timestamp(6),
+        user_id bigint,
+        text varchar(255),
+        title varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table course_ratings (
+        rating float(53),
+        course_id bigint,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table course_tags (
+        id bigint generated by default as identity,
+        tag_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table courses (
+        active smallint check (active between 0 and 1),
+        average_rating float(53),
+        copyright integer not null,
+        count_felling1 integer not null,
+        count_felling2 integer not null,
+        count_felling3 integer not null,
+        count_felling4 integer not null,
+        duration numeric(21,0),
+        is_sequential smallint check (is_sequential between 0 and 1),
+        published smallint check (published between 0 and 1),
+        rating float(53),
+        sort_index integer not null,
+        total_rating integer not null,
+        total_rating1 integer not null,
+        total_rating2 integer not null,
+        total_rating3 integer not null,
+        total_rating4 integer not null,
+        total_rating5 integer not null,
+        total_section integer not null,
+        course_follow_id bigint,
+        courses bigint,
+        created_at timestamp(6),
+        created_by bigint,
+        id bigint generated by default as identity,
+        package_id bigint unique,
+        total_learners bigint,
+        updated_at timestamp(6),
+        updated_by bigint,
+        user_course_follow_id bigint,
+        user_course_id bigint,
+        user_id bigint,
+        course_type varchar(255),
+        description varchar(255),
+        name varchar(255),
+        thumbnail oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table districts (
+        created_at timestamp(6),
+        gso_id bigint,
+        id bigint generated by default as identity,
+        province_id bigint,
+        updated_at timestamp(6),
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table lecture_questions (
+        duration numeric(21,0),
+        limit_time numeric(21,0),
+        mini_ques_correct integer not null,
+        id bigint generated by default as identity,
+        section_id bigint,
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        question varchar(255),
+        image oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table lecture_slides (
+        id bigint generated by default as identity,
+        section_id bigint,
+        background_color varchar(255),
+        download_url_thumb varchar(255),
+        download_urlbg varchar(255),
+        file_name_thumb varchar(255),
+        file_namebg varchar(255),
+        file_type_thumb varchar(255),
+        file_typebg varchar(255),
+        name varchar(255),
+        background_image oid,
+        layout oid,
+        thumbnail_slide oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table lecture_videos (
+        duration numeric(21,0),
+        position integer not null,
+        id bigint generated by default as identity,
+        lec_ques_id bigint,
+        lecture_slide_id bigint,
+        section_id bigint,
+        description varchar(255),
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table message_receivers (
+        message_id bigint not null,
+        receiver_id bigint not null
+    )
+Hibernate: 
+    create table messages (
+        created_at timestamp(6),
+        created_by bigint,
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        updated_by bigint,
+        content varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table notify_comment_receivers (
+        notify_comment_id bigint not null,
+        receiver_id bigint not null
+    )
+Hibernate: 
+    create table notify_comments (
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        sender_id bigint,
+        updated_at timestamp(6),
+        action_type varchar(255),
+        text varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table notify_courses (
+        author_id bigint,
+        id bigint generated by default as identity,
+        user_id bigint,
+        text varchar(255),
+        title varchar(255),
+        avatar oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table orders (
+        discount numeric(38,2),
+        order_status_code smallint check (order_status_code between 0 and 6),
+        origin_price numeric(38,2),
+        payment_value numeric(38,2),
+        transaction_fee numeric(38,2),
+        activated_at timestamp(6),
+        create_by bigint,
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        package_id bigint,
+        update_by bigint,
+        updated_at timestamp(6),
+        user_id bigint,
+        note varchar(255),
+        order_code varchar(255),
+        order_status_name varchar(255),
+        payment_unit varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table packages (
+        is_vip smallint check (is_vip between 0 and 1),
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        description varchar(255),
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table payment_requests (
+        amount numeric(38,2),
+        status smallint check (status between 0 and 5),
+        created_at timestamp(6),
+        expired_at timestamp(6),
+        id bigint generated by default as identity,
+        user_id bigint,
+        description varchar(255),
+        qr_image_url varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table provinces (
+        created_at timestamp(6),
+        gso_id bigint,
+        id bigint generated by default as identity,
+        updated_at timestamp(6),
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table reports (
+        status smallint check (status between 0 and 5),
+        created_at timestamp(6),
+        id bigint generated by default as identity,
+        target_id bigint unique,
+        user_id bigint,
+        reason varchar(255),
+        type varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table section_progress (
+        is_completed smallint check (is_completed between 0 and 1),
+        onboard_section integer not null,
+        progress integer not null,
+        completed_at timestamp(6),
+        course_id bigint unique,
+        id bigint generated by default as identity,
+        section_id bigint,
+        user_id bigint,
+        primary key (id)
+    )
+Hibernate: 
+    create table sections (
+        position integer not null,
+        course_id bigint,
+        id bigint generated by default as identity,
+        name varchar(255),
+        type varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table tags (
+        id bigint generated by default as identity,
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table transactions (
+        amount numeric(38,2),
+        status smallint check (status between 0 and 6),
+        bank_transaction_id bigint,
+        id bigint generated by default as identity,
+        payment_request_id bigint,
+        transaction_at timestamp(6),
+        user_id bigint,
+        note varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table user_course_follows (
+        follow_at timestamp(6),
+        id bigint generated by default as identity,
+        primary key (id)
+    )
+Hibernate: 
+    create table user_courses (
+        enrolled_at timestamp(6),
+        id bigint generated by default as identity,
+        primary key (id)
+    )
+Hibernate: 
+    create table user_package (
+        package_id bigint not null,
+        user_id bigint not null
+    )
+Hibernate: 
+    create table users (
+        balance numeric(38,2),
+        birth_date date,
+        gender smallint check (gender between 0 and 1),
+        status smallint check (status between 0 and 7),
+        total_course integer not null,
+        total_course_basic_learned integer not null,
+        total_course_cert_learned integer not null,
+        total_course_completed integer not null,
+        total_course_pro_learned integer not null,
+        total_media_size_uploaded integer not null,
+        banned_at timestamp(6),
+        course_follow_id bigint,
+        created_at timestamp(6),
+        creator_onboard_end_at timestamp(6),
+        deleted_at timestamp(6),
+        district_id bigint,
+        id bigint generated by default as identity,
+        last_view_course_id bigint,
+        learner_onboard_at timestamp(6),
+        province_id bigint,
+        total_followers bigint,
+        updated_at timestamp(6),
+        user_course_id bigint,
+        user_id bigint,
+        vip_end_at timestamp(6),
+        vip_updated_at timestamp(6),
+        address varchar(255),
+        banned_reason varchar(255),
+        email varchar(255),
+        introduce varchar(255),
+        job varchar(255),
+        name varchar(255),
+        password varchar(255),
+        phone_number varchar(255),
+        profile_image oid,
+        role smallint array,
+        roles smallint array,
+        thumbnail_image oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table users_messages (
+        message_id bigint not null,
+        sender_id bigint not null
+    )
+Hibernate: 
+    create table video_answer_fasts (
+        status smallint check (status between 0 and 1),
+        id bigint generated by default as identity,
+        video_question_fast_id bigint,
+        answer varchar(255),
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        image oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table video_answers_1 (
+        cor_answer integer not null,
+        id bigint generated by default as identity,
+        vid_ques_ans_id bigint,
+        vid_ques_id bigint,
+        answer_1 varchar(255),
+        answer_2 varchar(255),
+        description varchar(255),
+        question varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table video_answers_2 (
+        id bigint generated by default as identity,
+        video_question_id bigint unique,
+        answer varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table video_discovers (
+        time_appear integer not null,
+        id bigint generated by default as identity,
+        lec_vid_ques_id bigint,
+        lecture_slide_id bigint,
+        lecture_video_id bigint,
+        background_color varchar(255),
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        font_color varchar(255),
+        font_family varchar(255),
+        font_size varchar(255),
+        font_weight varchar(255),
+        text varchar(255),
+        text_alight varchar(255),
+        text_style varchar(255),
+        attach_image oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table video_question_fasts (
+        skip_time integer not null,
+        time_appear integer not null,
+        id bigint generated by default as identity,
+        lec_vid_ques_id bigint,
+        lecture_slide_id bigint,
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        question varchar(255),
+        res_correct varchar(255),
+        res_false varchar(255),
+        image oid,
+        primary key (id)
+    )
+Hibernate: 
+    create table video_question_situations_1 (
+        time_appear integer not null,
+        id bigint generated by default as identity,
+        lecture_slide_question_id bigint,
+        lecture_video_question_id bigint,
+        color_thumbnail varchar(255),
+        title varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table video_questions (
+        id bigint generated by default as identity,
+        vid_ques_id bigint,
+        vid_ques_situa1_id bigint,
+        question varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table video_segments (
+        begin_at timestamp(6),
+        end_at timestamp(6),
+        id bigint generated by default as identity,
+        lec_video_id bigint,
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table video_voices (
+        id bigint generated by default as identity,
+        lecture_slide_id bigint,
+        lecture_video_id bigint,
+        download_url varchar(255),
+        file_name varchar(255),
+        file_type varchar(255),
+        name varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table webhook_logs (
+        id bigint generated by default as identity,
+        received_at timestamp(6),
+        raw_data varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists answers 
+       add constraint FK91e70yk2hgfpx9ctqra8r8oxs 
+       foreign key (lecture_question_id) 
+       references lecture_questions
+Hibernate: 
+    alter table if exists authors 
+       add constraint FK6g6ireq6qd4nxohq9ldidxfin 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists authors_courses 
+       add constraint FK2kd957xg5cod7dkk1jrg3pwx7 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists authors_courses 
+       add constraint FK5s86ehcil3ifiv7o8ndkthj68 
+       foreign key (author_id) 
+       references authors
+Hibernate: 
+    alter table if exists bug_reports 
+       add constraint FKl6a3gc1iveddfoun1v7g0dfch 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists certificates 
+       add constraint FKo6rxxttqx8ujykyk351a16ecs 
+       foreign key (author_id) 
+       references authors
+Hibernate: 
+    alter table if exists certificates 
+       add constraint FKs5rftqrsgkog7h4piv3f7a9s6 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists certificates 
+       add constraint FKd3f6enpb3p3xovee9klklf05r 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists comment_reactions 
+       add constraint FKfb7jmhiih0qcj4sykg2pcip35 
+       foreign key (comment_id) 
+       references comments
+Hibernate: 
+    alter table if exists comment_reactions 
+       add constraint FK2t2mv78fm49m4lni9gih7kkaa 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists comments 
+       add constraint FK7ktrfqv6fgfuw6fvwludvibu4 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists comments 
+       add constraint FK7h839m3lkvhbyv3bcdv7sm4fj 
+       foreign key (parent_comment_id) 
+       references comments
+Hibernate: 
+    alter table if exists comments 
+       add constraint FK8omq0tc18jd43bu5tjh6jvraq 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists course_faqs 
+       add constraint FKb2p0vsevamqtfhsbh28tcgw0r 
+       foreign key (author_id) 
+       references authors
+Hibernate: 
+    alter table if exists course_faqs 
+       add constraint FKp5a8qqgmheup1l2i9x367boor 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists course_notes 
+       add constraint FKpow6yhy66oiwhum6p5chh1l0c 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists course_notes 
+       add constraint FK4mrnmsbu5my92jy64hff7s7a8 
+       foreign key (section_id) 
+       references sections
+Hibernate: 
+    alter table if exists course_notes 
+       add constraint FKh59kecptcptevmufn8mdv0tsy 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists course_ratings 
+       add constraint FK9cftxmmqr9mjf2wtf9dtc8fia 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists course_ratings 
+       add constraint FK77ds5a0qnatbo6qy70ncmovbk 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists course_tags 
+       add constraint FKle4e0o8293pd96wrrfl77ij42 
+       foreign key (tag_id) 
+       references tags
+Hibernate: 
+    alter table if exists courses 
+       add constraint FKhqmrabn92bew9nqiqhjo2y4j5 
+       foreign key (package_id) 
+       references packages
+Hibernate: 
+    alter table if exists courses 
+       add constraint FK41cb4qiokhcf4ohagcikctgdm 
+       foreign key (course_follow_id) 
+       references course_follows
+Hibernate: 
+    alter table if exists courses 
+       add constraint FK5mjqbeuws5qs4xo7almjwso7i 
+       foreign key (courses) 
+       references course_tags
+Hibernate: 
+    alter table if exists courses 
+       add constraint FK51k53m6m5gi9n91fnlxkxgpmv 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists courses 
+       add constraint FKt4k9pwgflmtrsi8d53ebb0m3l 
+       foreign key (user_course_id) 
+       references user_courses
+Hibernate: 
+    alter table if exists courses 
+       add constraint FK10tryj9n4ea9q3dg7mlynfpgn 
+       foreign key (user_course_follow_id) 
+       references user_course_follows
+Hibernate: 
+    alter table if exists districts 
+       add constraint FK82doq1t64jhly7a546lpvnu2c 
+       foreign key (province_id) 
+       references provinces
+Hibernate: 
+    alter table if exists lecture_questions 
+       add constraint FKjir6fbh7krekshohy3q7sr3dp 
+       foreign key (section_id) 
+       references sections
+Hibernate: 
+    alter table if exists lecture_slides 
+       add constraint FKgc5k5ajmtutj11v7ywle95wrs 
+       foreign key (section_id) 
+       references sections
+Hibernate: 
+    alter table if exists lecture_videos 
+       add constraint FKmm9t8d395fumdrik0fdnytmon 
+       foreign key (lecture_slide_id) 
+       references lecture_slides
+Hibernate: 
+    alter table if exists lecture_videos 
+       add constraint FKs79v2w7fi8wn52h9de22fusd1 
+       foreign key (section_id) 
+       references sections
+Hibernate: 
+    alter table if exists message_receivers 
+       add constraint FK51p0xxfkxbb5y0x9s9vdowqtd 
+       foreign key (receiver_id) 
+       references users
+Hibernate: 
+    alter table if exists message_receivers 
+       add constraint FKqo0ye7kcad9rwk3al53u9m17 
+       foreign key (message_id) 
+       references messages
+Hibernate: 
+    alter table if exists notify_comment_receivers 
+       add constraint FKjoit1prastpmf4tg62d83fieh 
+       foreign key (receiver_id) 
+       references users
+Hibernate: 
+    alter table if exists notify_comment_receivers 
+       add constraint FKu0m9p16h4k128mj0ntq43r8w 
+       foreign key (notify_comment_id) 
+       references notify_comments
+Hibernate: 
+    alter table if exists notify_comments 
+       add constraint FK7fnlimcwk7x8jv8dx80qjjp3m 
+       foreign key (sender_id) 
+       references users
+Hibernate: 
+    alter table if exists notify_courses 
+       add constraint FK4ud26vhemhss8lv706urd55nq 
+       foreign key (author_id) 
+       references authors
+Hibernate: 
+    alter table if exists notify_courses 
+       add constraint FKmgbapgnxfwi0r681jqkkx2fn7 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists orders 
+       add constraint FK32ql8ubntj5uh44ph9659tiih 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists payment_requests 
+       add constraint FK6m9ncvhkl77l1r0bsitcckt36 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists reports 
+       add constraint FKl4vla93dheuj69dxjs0kh3bjb 
+       foreign key (target_id) 
+       references users
+Hibernate: 
+    alter table if exists reports 
+       add constraint FK2o32rer9hfweeylg7x8ut8rj2 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists section_progress 
+       add constraint FKcefj0xwh30gjbq8h3f5vn5msa 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists section_progress 
+       add constraint FKdaju08koi9n0y419g1eho5e9h 
+       foreign key (section_id) 
+       references sections
+Hibernate: 
+    alter table if exists section_progress 
+       add constraint FK1fwqq33oikl6dyal32fjf1984 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists sections 
+       add constraint FK7ty9cevpq04d90ohtso1q8312 
+       foreign key (course_id) 
+       references courses
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FKqwv7rmvc8va8rep7piikrojds 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists user_package 
+       add constraint FKnnxakv3ipi8t323ob40y1ucya 
+       foreign key (package_id) 
+       references packages
+Hibernate: 
+    alter table if exists user_package 
+       add constraint FK23wrg2jabxivswndr07og5q0y 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists users 
+       add constraint FKb6hcm3nx1st7asgk2x4jt1kur 
+       foreign key (course_follow_id) 
+       references course_follows
+Hibernate: 
+    alter table if exists users 
+       add constraint FKj30hhy45scxdgcj0usq90504r 
+       foreign key (district_id) 
+       references districts
+Hibernate: 
+    alter table if exists users 
+       add constraint FKdkyqeje9du1g3rsld9q3akgn7 
+       foreign key (last_view_course_id) 
+       references courses
+Hibernate: 
+    alter table if exists users 
+       add constraint FKmvmjqjo6wsc7b3594dlohbo2y 
+       foreign key (province_id) 
+       references provinces
+Hibernate: 
+    alter table if exists users 
+       add constraint FKhe1k5o2u5j8keh0tnwi668o4o 
+       foreign key (user_course_id) 
+       references user_courses
+Hibernate: 
+    alter table if exists users 
+       add constraint FKd36sttxm3y7xxsyym7uq5rsdn 
+       foreign key (user_id) 
+       references user_course_follows
+Hibernate: 
+    alter table if exists users_messages 
+       add constraint FK2edvk9o2iq91cf62w5heqjxk0 
+       foreign key (message_id) 
+       references messages
+Hibernate: 
+    alter table if exists users_messages 
+       add constraint FKnxicect7c8bg48i497sborth1 
+       foreign key (sender_id) 
+       references users
+Hibernate: 
+    alter table if exists video_answer_fasts 
+       add constraint FKekejehhymow0nk5rnmrbch7h7 
+       foreign key (video_question_fast_id) 
+       references video_question_fasts
+Hibernate: 
+    alter table if exists video_answers_1 
+       add constraint FK8iljw6lmtrcqxm9tpa71fk1bu 
+       foreign key (vid_ques_id) 
+       references video_question_situations_1
+Hibernate: 
+    alter table if exists video_answers_2 
+       add constraint FKf3g82c3lhm58y0wd3wqd1pwc5 
+       foreign key (video_question_id) 
+       references video_questions
+Hibernate: 
+    alter table if exists video_discovers 
+       add constraint FKjhpjof0b17jguljrqfs3xie3a 
+       foreign key (lecture_slide_id) 
+       references lecture_slides
+Hibernate: 
+    alter table if exists video_discovers 
+       add constraint FK9q0g75mmfirejjguf0gw9b6b8 
+       foreign key (lecture_video_id) 
+       references lecture_videos
+Hibernate: 
+    alter table if exists video_question_fasts 
+       add constraint FKgovs2apyi1fr9ni4v828k30pu 
+       foreign key (lecture_slide_id) 
+       references lecture_slides
+Hibernate: 
+    alter table if exists video_question_situations_1 
+       add constraint FKb38rmcep32j34yai4w73kw8oh 
+       foreign key (lecture_slide_question_id) 
+       references lecture_slides
+Hibernate: 
+    alter table if exists video_question_situations_1 
+       add constraint FK4yuil1jihpxv3nt772u5h1x40 
+       foreign key (lecture_video_question_id) 
+       references lecture_videos
+Hibernate: 
+    alter table if exists video_questions 
+       add constraint FKjafpx0poa9g4l6ro1us5kefu3 
+       foreign key (vid_ques_situa1_id) 
+       references video_question_situations_1
+Hibernate: 
+    alter table if exists video_segments 
+       add constraint FK52t343jvjpyqca2ew0lnginm7 
+       foreign key (lec_video_id) 
+       references lecture_videos
+Hibernate: 
+    alter table if exists video_voices 
+       add constraint FK7n7nyocjvljc20anb2psl0muw 
+       foreign key (lecture_slide_id) 
+       references lecture_slides
+Hibernate: 
+    alter table if exists video_voices 
+       add constraint FK7tkh3u2dnf91b2798d6ivwb8o 
+       foreign key (lecture_video_id) 
+       references lecture_videos
+2025-05-28T17:12:40.539+07:00  INFO 91708 --- [Studify] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-05-28T17:12:41.075+07:00  WARN 91708 --- [Studify] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-05-28T17:12:41.250+07:00  INFO 91708 --- [Studify] [           main] P.c.e.Studify.StudifyApplicationTests    : Started StudifyApplicationTests in 3.913 seconds (process running for 4.364)
+]]></system-out>
+    <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/Users/admin/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.18/byte-buddy-agent-1.14.18.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+  </testcase>
+</testsuite>
