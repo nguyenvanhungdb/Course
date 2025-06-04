@@ -15,8 +15,9 @@ import java.math.BigDecimal;
 public class CourseRequest {
   String name;
   String description;
+  String courseType;
   String instructor;
   BigDecimal price;
-  Integer duration;
+  int duration;
   String category;
 }

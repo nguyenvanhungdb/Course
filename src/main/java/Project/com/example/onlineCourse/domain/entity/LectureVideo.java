@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Duration;
 import java.util.List;
 
 @Entity
@@ -25,7 +24,7 @@ public class LectureVideo {
      String fileType;
      String downloadUrl;
      int position;
-     Duration duration;
+     int duration;
 
   //   String status;
 

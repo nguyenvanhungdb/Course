@@ -1,7 +1,6 @@
 package Project.com.example.onlineCourse.domain.service.course;
 
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
-import Project.com.example.onlineCourse.application.dto.response.course.CourseResponse;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.entity.User;
@@ -13,7 +12,6 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -94,7 +92,6 @@ public class CourseService implements ICourseService {
     @Override
     public List<Course> getCourseByCourseDescription(String description) {
         return courseRepository.findByDescriptionContainingIgnoreCase(description);
-
     }
 
     @Override
@@ -112,8 +109,6 @@ public class CourseService implements ICourseService {
 
     @Override
     public List<Course> getCourseByAuthorId(Long id) {
-//        Author author = authorRepository.findById(id)
-//                .orElseThrow(() -> new NotFoundException("Not found author with id: " + id));
         return courseRepository.findByAuthors_Id(id);
     }
 
