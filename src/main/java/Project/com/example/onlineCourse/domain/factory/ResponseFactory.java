@@ -24,6 +24,7 @@ public class ResponseFactory {
         .message(message)
         .statusCode(statusCode.orElse(status))
         .code("")
+        .timestamp(Optional.of(new Timestamp(System.currentTimeMillis())))
         .data(data)
         .build());
   }

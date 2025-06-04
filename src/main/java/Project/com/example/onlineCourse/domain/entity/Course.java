@@ -3,10 +3,8 @@ package Project.com.example.onlineCourse.domain.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 
 import java.sql.Blob;
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -24,7 +22,7 @@ public class Course {
      String name;
      String description;
      String courseType;
-     Duration duration;
+     int duration;
      String copyright;
      int isSequential;
      int sortIndex;

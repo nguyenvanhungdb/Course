@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.sql.Blob;
-import java.time.Duration;
 import java.util.List;
 
 @Entity
@@ -28,8 +27,8 @@ public class LectureQuestion {
      String fileType;
      String downloadUrl;
      int miniQuesCorrect;
-     Duration limitTime;
-     Duration duration;
+     int limitTime;
+     int duration;
 
    //  String status;
 

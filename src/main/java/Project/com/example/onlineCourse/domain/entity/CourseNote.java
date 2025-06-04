@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
 
 @Entity
@@ -21,7 +20,7 @@ public class CourseNote {
      Long id;
      String title;
      String text;
-     Duration timeCourse;
+     int timeCourse;
      LocalDateTime createdAt;
      LocalDateTime updatedAt;
 

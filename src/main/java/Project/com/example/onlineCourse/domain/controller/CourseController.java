@@ -19,8 +19,8 @@ import static Project.com.example.onlineCourse.domain.enums.ApiStatus.FAILED;
 @RequiredArgsConstructor
 @RequestMapping("${api.prefix}/courses")
 public class CourseController {
-     final CourseService courseService;
-     private final ResponseFactory responseFactory;
+    final CourseService courseService;
+    private final ResponseFactory responseFactory;
 
     @RequestMapping("/create")
     public ResponseEntity<ApiResponse<Object>> createCourse(@RequestBody CourseRequest req) {
@@ -41,105 +41,64 @@ public class CourseController {
     }
 
     @GetMapping("/getAll")
-    public ResponseEntity<ApiResponse<Object>> getAllCourse(){
+    public ResponseEntity<ApiResponse<Object>> getAllCourse() {
         List<Course> courses = courseService.getAllCourse();
         return responseFactory.successResponseFactory(courses, "get all courses success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
     }
 
     @GetMapping("/getByAuthorId/{id}")
-    public ResponseEntity<ApiResponse<Object>> getCourseByUserId(@PathVariable Long id){
-        List<Course> courses = courseService.getByUserId(id);
+    public ResponseEntity<ApiResponse<Object>> getCourseByAuthorId(@PathVariable Long id) {
+        List<Course> courses = courseService.getCourseByAuthorId(id);
         return responseFactory.successResponseFactory(courses, "get courses by author success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
     }
 
 //    @GetMapping("/getByUsername/{name}")
-//    public ResponseEntity<ApiResponse<List<Course>>> getByUsername(@PathVariable("name") String name) {
-//        try {
-//            List<Course> courses = courseService.getByUsername(name);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
+//    public ResponseEntity<ApiResponse<Object>> getByUsername(@PathVariable("name") String name) {
+//        List<Course> courses = courseService.getByUsername(name);
+//        return responseFactory.successResponseFactory(courses, "get courses by username success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
 //    }
-//
-//    @GetMapping("/getByCourseId/{id}")
-//    public ResponseEntity<ApiResponse<Course>> getCourseById(@PathVariable Long id) {
-//        try {
-//            Course course = courseService.getByCourseId(id);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", course));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/getByCourseName/{name}")
-//    public ResponseEntity<ApiResponse<List<Course>>> getByCourseName(@PathVariable String name) {
-//        try {
-//            List<Course> courses = courseService.getCourseByCourseName(name);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/search")
-//    public ResponseEntity<ApiResponse<List<Course>>> getCourseByIdAndName(@RequestParam(required = false) Long id, @RequestParam(required = false) String name) {
-//        try {
-//            List<Course> courses = courseService.getByIdOrName(id, name);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/getByDescription")
-//    public ResponseEntity<ApiResponse<List<Course>>> getCourseByDescription(@RequestParam String description) {
-//        try {
-//            List<Course> courses = courseService.getCourseByCourseDescription(description);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/getByCourseType")
-//    public ResponseEntity<ApiResponse<List<Course>>> getCourseByType(@RequestParam String courseType) {
-//        try {
-//            List<Course> courses = courseService.getCourseByCourseType(courseType);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/getByRating")
-//    public ResponseEntity<ApiResponse<List<Course>>> getCourseByRating(@RequestParam double averageRating) {
-//        try {
-//            List<Course> courses = courseService.getCourseByCourseRating(averageRating);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/getByAuthorId/{id}")
-//    public ResponseEntity<ApiResponse<List<Course>>> getCourseByAuthorId(@PathVariable Long id) {
-//        try {
-//            List<Course> courses = courseService.getCourseByAuthorId(id);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
-//
-//    @GetMapping("/getByAuthorName")
-//    public ResponseEntity<ApiResponse<List<Course>>> getCourseByAuthorName(@RequestParam String name) {
-//        try {
-//            List<Course> courses = courseService.getCourseByAuthorName(name);
-//            return ResponseEntity.ok(new ApiResponse<>(ApiStatus.SUCCESS, "get all success", courses));
-//        } catch (NotFoundException e) {
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse<>(ApiStatus.NOT_FOUND, e.getMessage(), null));
-//        }
-//    }
+
+    @GetMapping("/getByCourseId/{id}")
+    public ResponseEntity<ApiResponse<Object>> getCourseById(@PathVariable Long id) {
+        Course course = courseService.getByCourseId(id);
+        return responseFactory.successResponseFactory(course, "get course by id success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+
+    @GetMapping("/getByCourseName/{name}")
+    public ResponseEntity<ApiResponse<Object>> getByCourseName(@PathVariable String name) {
+        List<Course> courses = courseService.getCourseByCourseName(name);
+        return responseFactory.successResponseFactory(courses, "get course by name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<Object>> getCourseByIdAndName(@RequestParam(required = false) Long id, @RequestParam(required = false) String name) {
+        List<Course> courses = courseService.getByIdOrName(id, name);
+        return responseFactory.successResponseFactory(courses, "get course by id or name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+
+    @GetMapping("/getByDescription")
+    public ResponseEntity<ApiResponse<Object>> getCourseByDescription(@RequestParam String description) {
+        List<Course> courses = courseService.getCourseByCourseDescription(description);
+        return responseFactory.successResponseFactory(courses, "get course by description success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+    
+
+    @GetMapping("/getByCourseType")
+    public ResponseEntity<ApiResponse<Object>> getCourseByType(@RequestParam String courseType) {
+        List<Course> courses = courseService.getCourseByCourseType(courseType);
+        return responseFactory.successResponseFactory(courses, "get course by type success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+
+    @GetMapping("/getByRating")
+    public ResponseEntity<ApiResponse<Object>> getCourseByRating(@RequestParam double averageRating) {
+        List<Course> courses = courseService.getCourseByCourseRating(averageRating);
+        return responseFactory.successResponseFactory(courses, "get course by rating success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+
+    @GetMapping("/getByAuthorName")
+    public ResponseEntity<ApiResponse<Object>> getCourseByAuthorName(@RequestParam String name) {
+        List<Course> courses = courseService.getCourseByAuthorName(name);
+        return responseFactory.successResponseFactory(courses, "get course by author name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
 
 }

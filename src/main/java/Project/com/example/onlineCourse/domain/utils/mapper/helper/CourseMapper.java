@@ -8,5 +8,5 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring", uses={CourseMapperHelper.class})
 public interface CourseMapper {
   Course toCourse(CourseRequest courseRequest);
-  CourseResponse toCourseResponse(Course courseResponse);
+  CourseResponse toCourseResponse(Course course);
 }

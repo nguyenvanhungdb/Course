@@ -16,7 +16,7 @@ public class CourseResponse {
   String description;
   String instructor;
   BigDecimal price;
-  Integer duration;
+  int duration;
   String category;
   String status;
   LocalDateTime createdAt;
