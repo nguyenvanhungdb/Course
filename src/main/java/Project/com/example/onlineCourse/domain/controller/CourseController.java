@@ -81,7 +81,7 @@ public class CourseController {
         List<Course> courses = courseService.getCourseByCourseDescription(description);
         return responseFactory.successResponseFactory(courses, "get course by description success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
     }
-    
+
 
     @GetMapping("/getByCourseType")
     public ResponseEntity<ApiResponse<Object>> getCourseByType(@RequestParam String courseType) {
