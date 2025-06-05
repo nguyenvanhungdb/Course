@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-06-04T13:46:58+0700",
+    date = "2025-06-05T06:48:40+0700",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 23.0.2 (Homebrew)"
 )
 @Component
@@ -26,6 +26,7 @@ public class CourseMapperImpl implements CourseMapper {
         course.setDescription( courseRequest.getDescription() );
         course.setCourseType( courseRequest.getCourseType() );
         course.setDuration( courseRequest.getDuration() );
+        course.setAverageRating( (double) courseRequest.getAverageRating() );
 
         return course;
     }

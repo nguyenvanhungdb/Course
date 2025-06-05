@@ -101,4 +101,13 @@ public class CourseController {
         return responseFactory.successResponseFactory(courses, "get course by author name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
     }
 
+    @GetMapping("/getByAuthorIdOrAuthorName")
+    public ResponseEntity<ApiResponse<Object>> getCourseByAuthorIdOrAuthorName(@RequestParam(required = false) Long id, @RequestParam(required = false) String name){
+        List<Course> courses = courseService.findCourseByAuthorsIdOrNameContainingIgnoreCase(id, name);
+        return responseFactory.successResponseFactory(courses, "get course by author id or name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
+
+    public ResponseEntity<ApiResponse<Object>> getCourseByTagName(@RequestParam String tagName) {
+
+    }
 }

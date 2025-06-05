@@ -1,13 +1,11 @@
 package Project.com.example.onlineCourse.domain.repository;
 
 import Project.com.example.onlineCourse.domain.entity.Course;
-import Project.com.example.onlineCourse.domain.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
 public interface CourseRepository extends JpaRepository<Course, Long> {
-    List<Course> findByUser(User user);
 
     List<Course> findByNameContainingIgnoreCase(String name);
     List<Course> findByIdOrNameContainingIgnoreCase(Long id, String name);
@@ -21,4 +19,11 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     List<Course> findByAuthors_Id(Long id);
 
     List<Course> findByAuthors_Name(String name);
+
+    List<Course> findByTags_Name(String name);
+
+
+//    List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
+
+
 }

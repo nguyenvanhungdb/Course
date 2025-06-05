@@ -14,8 +14,8 @@ public interface ICourseService {
 
     List<Course> getAllCourse();
 
-    List<Course> getByUserId(Long id);
-    List<Course> getByUsername(String name);
+//    List<Course> getByUserId(Long id);
+//    List<Course> getByUsername(String name);
 
     Course getByCourseId(Long id);
     List<Course> getCourseByCourseName(String name);
@@ -28,9 +28,9 @@ public interface ICourseService {
 
     List<Course> getCourseByAuthorId(Long id);
     List<Course> getCourseByAuthorName(String name);
-    List<Course> getCourseByAuthorIdAndAuthorName(Long id, String name);
+    List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
 
-    Course getCourseByTagId(Long id);
+//    Course getCourseByTagId(Long id);
     List<Course> getCourseByTagName(String name);
     List<Course> getCourseByTagIdAndTagName(Long id, String name);
 

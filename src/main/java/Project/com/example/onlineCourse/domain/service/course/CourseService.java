@@ -48,22 +48,22 @@ public class CourseService implements ICourseService {
         return courseRepository.findAll();
     }
 
-    @Override
-    public List<Course> getByUserId(Long id) {
-        User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found user with id: " + id));
-        return courseRepository.findByUser(user);
-    }
+//    @Override
+//    public List<Course> getByUserId(Long id) {
+//        User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found user with id: " + id));
+//        return courseRepository.findByUser(user);
+//    }
 
-    @Override
-    public List<Course> getByUsername(String name) {
-        User user = userRepository.findByName(name)
-                .orElseThrow(() -> new NotFoundException("Not found user with name: " + name));
-        List<Course> courses = courseRepository.findByUser(user);
-        if (courses.isEmpty()){
-            throw new NotFoundException("Not found course with user name: " + name);
-        }
-        return courses;
-    }
+//    @Override
+//    public List<Course> getByUsername(String name) {
+//        User user = userRepository.findByName(name)
+//                .orElseThrow(() -> new NotFoundException("Not found user with name: " + name));
+//        List<Course> courses = courseRepository.findByUser(user);
+//        if (courses.isEmpty()){
+//            throw new NotFoundException("Not found course with user name: " + name);
+//        }
+//        return courses;
+//    }
 
     @Override
     public Course getByCourseId(Long id) {
@@ -118,18 +118,26 @@ public class CourseService implements ICourseService {
     }
 
     @Override
-    public List<Course> getCourseByAuthorIdAndAuthorName(Long id, String name) {
+    public List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name) {
+        if(id != null){
+            return courseRepository.findByAuthors_Id(id);
+        }
+        if(name != null){
+            return courseRepository.findByAuthors_Name(name);
+        }
         return List.of();
     }
-
-    @Override
-    public Course getCourseByTagId(Long id) {
-        return null;
-    }
+//
+//    @Override
+//    public Course getCourseByTagId(Long id) {
+//        return courseRepository.findByTags_Id(id)
+//                .orElseThrow(() -> new NotFoundException("Not found course with tag id: " + id));
+//    }
 
     @Override
     public List<Course> getCourseByTagName(String name) {
-        return List.of();
+        return courseRepository.findByTags_Name(name);
+//        return List.of();
     }
 
     @Override

@@ -19,5 +19,6 @@ public class CourseRequest {
   String instructor;
   BigDecimal price;
   int duration;
-  String category;
+//  String courseType;
+  int averageRating;
 }
