@@ -14,25 +14,21 @@ public interface ICourseService {
 
     List<Course> getAllCourse();
 
-//    List<Course> getByUserId(Long id);
-//    List<Course> getByUsername(String name);
-
     Course getByCourseId(Long id);
     List<Course> getCourseByCourseName(String name);
     List<Course> getByIdOrName(Long id, String name);
     List<Course> getCourseByCourseDescription(String description);
     List<Course> getCourseByCourseType(String courseType);
 
-//    List<Course> getCourseByCopyright(String copyright);
     List<Course> getCourseByCourseRating(Double averageRating);
 
     List<Course> getCourseByAuthorId(Long id);
     List<Course> getCourseByAuthorName(String name);
     List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
 
-//    Course getCourseByTagId(Long id);
-    List<Course> getCourseByTagName(String name);
-    List<Course> getCourseByTagIdAndTagName(Long id, String name);
+    List<Course> getCourseByTagName(String courseTag);
+
+    Course updateCourseAllVariablesById(Long id, Course courseUpdate);
 
     List<Course> getCourseByPackageName(String name);
     Course getCourseByPackageId(Long id);

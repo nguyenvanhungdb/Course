@@ -3,7 +3,6 @@ package Project.com.example.onlineCourse.domain.service.course;
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.entity.Course;
-import Project.com.example.onlineCourse.domain.entity.User;
 import Project.com.example.onlineCourse.domain.repository.AuthorRepository;
 import Project.com.example.onlineCourse.domain.repository.CourseRepository;
 import Project.com.example.onlineCourse.domain.repository.UserRepository;
@@ -42,6 +41,8 @@ public class CourseService implements ICourseService {
         course.setName(courseRequest.getName());
         return courseRepository.save(course);
     }
+
+
 
     @Override
     public List<Course> getAllCourse() {
@@ -119,31 +120,53 @@ public class CourseService implements ICourseService {
 
     @Override
     public List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name) {
-        if(id != null){
+        if (id != null) {
             return courseRepository.findByAuthors_Id(id);
         }
-        if(name != null){
+        if (name != null) {
             return courseRepository.findByAuthors_Name(name);
         }
         return List.of();
     }
-//
-//    @Override
-//    public Course getCourseByTagId(Long id) {
-//        return courseRepository.findByTags_Id(id)
-//                .orElseThrow(() -> new NotFoundException("Not found course with tag id: " + id));
-//    }
 
     @Override
     public List<Course> getCourseByTagName(String name) {
         return courseRepository.findByTags_Name(name);
-//        return List.of();
     }
 
     @Override
-    public List<Course> getCourseByTagIdAndTagName(Long id, String name) {
-        return List.of();
+    public Course updateCourseAllVariablesById(Long id, Course courseUpdate) {
+        Course course = courseRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found course with id: " + id));
+        course.setName(courseUpdate.getName());
+        course.setDescription(courseUpdate.getDescription());
+        course.setCourseType(courseUpdate.getCourseType());
+        course.setDuration(courseUpdate.getDuration());
+        course.setCopyright(courseUpdate.getCopyright());
+        course.setIsSequential(courseUpdate.getIsSequential());
+        course.setSortIndex(courseUpdate.getSortIndex());
+        course.setPublished(courseUpdate.getPublished());
+        course.setActive(courseUpdate.getActive());
+        course.setCreatedAt(courseUpdate.getCreatedAt());
+        course.setUpdatedAt(courseUpdate.getUpdatedAt());
+        course.setCreatedBy(courseUpdate.getCreatedBy());
+        course.setUpdatedBy(courseUpdate.getUpdatedBy());
+        course.setTotalRating(courseUpdate.getTotalRating());
+        course.setTotalRating5(courseUpdate.getTotalRating5());
+        course.setTotalRating4(courseUpdate.getTotalRating4());
+        course.setTotalRating3(courseUpdate.getTotalRating3());
+        course.setTotalRating2(courseUpdate.getTotalRating2());
+        course.setTotalRating1(courseUpdate.getTotalRating1());
+        course.setAverageRating(courseUpdate.getAverageRating());
+        course.setTotalLearners(courseUpdate.getTotalLearners());
+        course.setTotalSection(courseUpdate.getTotalSection());
+        course.setCountFelling1(courseUpdate.getCountFelling1());
+        course.setCountFelling2(courseUpdate.getCountFelling2());
+        course.setCountFelling3(courseUpdate.getCountFelling3());
+        course.setCountFelling4(courseUpdate.getCountFelling4());
+        course.setCourseRatings(courseUpdate.getCourseRatings());
+        return courseRepository.save(course);
     }
+
 
     @Override
     public List<Course> getCourseByPackageName(String name) {
