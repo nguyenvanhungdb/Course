@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.application.dto.request.course;
+package Project.com.example.onlineCourse.application.dto.request;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;

@@ -28,7 +28,11 @@ public class User {
      String name;
      String email;
      String password;
+
+     @ElementCollection(fetch = FetchType.EAGER)
+     @Enumerated(EnumType.ORDINAL)
      List<RoleStatus> roles;
+
      LocalDate birthDate;
      String address;
      String phoneNumber;

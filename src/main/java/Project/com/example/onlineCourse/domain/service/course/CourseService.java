@@ -1,6 +1,6 @@
 package Project.com.example.onlineCourse.domain.service.course;
 
-import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
+import Project.com.example.onlineCourse.application.dto.request.CourseRequest;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.repository.AuthorRepository;

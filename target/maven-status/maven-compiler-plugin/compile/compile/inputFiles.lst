@@ -1,8 +1,11 @@
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/OnlineCourseApplication.java
-/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/request/course/CourseRequest.java
-/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/response/course/ApiResponse.java
-/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/response/course/CourseResponse.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/request/CourseRequest.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/request/UserRequest.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/response/ApiResponse.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/response/CourseResponse.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/application/dto/response/UserResponse.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/controller/CourseController.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/controller/UserController.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/Answer.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/Author.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/BugReport.java
@@ -14,7 +17,6 @@
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/CourseFollow.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/CourseNote.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/CourseRating.java
-/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/CourseTag.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/District.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/LectureQuestion.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/entity/LectureSlide.java
@@ -64,5 +66,9 @@
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/repository/UserRepository.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/service/course/CourseService.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/service/course/ICourseService.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/service/user/IUserService.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/service/user/UserService.java
 /Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/utils/mapper/helper/CourseMapper.java
-/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/utils/mapper/helper/CourseMapperHelper.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/utils/mapper/helper/UserMapper.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/utils/mapper/helper/course/CourseMapperHelper.java
+/Users/admin/Desktop/Studify/src/main/java/Project/com/example/onlineCourse/domain/utils/mapper/helper/user/UserMapperHelper.java

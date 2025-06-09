@@ -1,6 +1,6 @@
 package Project.com.example.onlineCourse.domain.factory;
 
-import Project.com.example.onlineCourse.application.dto.response.course.ApiResponse;
+import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.domain.enums.ApiErrorCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;

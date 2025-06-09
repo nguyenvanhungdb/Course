@@ -1,7 +1,7 @@
 package Project.com.example.onlineCourse.domain.controller;
 
-import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
-import Project.com.example.onlineCourse.application.dto.response.course.ApiResponse;
+import Project.com.example.onlineCourse.application.dto.request.CourseRequest;
+import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.course.CourseService;
@@ -12,8 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-
-import static Project.com.example.onlineCourse.domain.enums.ApiStatus.FAILED;
 
 @RestController
 @RequiredArgsConstructor
@@ -107,7 +105,15 @@ public class CourseController {
         return responseFactory.successResponseFactory(courses, "get course by author id or name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
     }
 
-    public ResponseEntity<ApiResponse<Object>> getCourseByTagName(@RequestParam String tagName) {
+    @GetMapping("/getByTagName")
+    public ResponseEntity<ApiResponse<Object>> getCourseByTagName(@RequestParam String name) {
+        List<Course> courses = courseService.getCourseByTagName(name);
+        return responseFactory.successResponseFactory(courses, "get course by tag name success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
+    }
 
+    @PostMapping("/updateAllVariables/{id}")
+    public ResponseEntity<ApiResponse<Object>> updateCourseAllVariablesById(@PathVariable Long id, @RequestBody Course request) {
+        Course course = courseService.updateCourseAllVariablesById(id, request);
+        return responseFactory.successResponseFactory(course, "update course success", HttpStatus.OK.value(), Optional.of(HttpStatus.OK.value()));
     }
 }

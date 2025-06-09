@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.application.dto.response.course;
+package Project.com.example.onlineCourse.application.dto.response;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;

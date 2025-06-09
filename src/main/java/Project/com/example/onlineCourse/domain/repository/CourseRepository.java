@@ -20,10 +20,12 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     List<Course> findByAuthors_Name(String name);
 
+
     List<Course> findByTags_Name(String name);
 
 
-//    List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
+
+
 
 
 }

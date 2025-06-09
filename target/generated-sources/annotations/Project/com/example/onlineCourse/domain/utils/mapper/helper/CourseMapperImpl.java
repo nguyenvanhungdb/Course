@@ -1,14 +1,14 @@
 package Project.com.example.onlineCourse.domain.utils.mapper.helper;
 
-import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
-import Project.com.example.onlineCourse.application.dto.response.course.CourseResponse;
+import Project.com.example.onlineCourse.application.dto.request.CourseRequest;
+import Project.com.example.onlineCourse.application.dto.response.CourseResponse;
 import Project.com.example.onlineCourse.domain.entity.Course;
 import javax.annotation.processing.Generated;
 import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-06-05T06:48:40+0700",
+    date = "2025-06-08T22:49:29+0700",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 23.0.2 (Homebrew)"
 )
 @Component

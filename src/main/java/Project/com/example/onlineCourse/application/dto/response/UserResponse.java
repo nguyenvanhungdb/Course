@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.application.dto.response.course;
+package Project.com.example.onlineCourse.application.dto.response;
 
 import Project.com.example.onlineCourse.domain.enums.GenderStatus;
 import lombok.AllArgsConstructor;
