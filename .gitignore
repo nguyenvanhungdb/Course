@@ -1,8 +1,9 @@
 .env
-#src/main/resources/application.properties
+src/main/resources/application.properties
 src/main/docker-compose.yml
 docker-compose.yml
 src/main/env/local.env
+target/
 #.env
 env/local.env
 

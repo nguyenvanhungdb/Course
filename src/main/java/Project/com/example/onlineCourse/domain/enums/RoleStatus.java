@@ -7,14 +7,14 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public enum RoleStatus {
-    ADMIN(0),
-    CREATOR(1),
-    USER(2);
+  ADMIN(0),
+  CREATOR(1),
+  USER(2);
 
-    private final int value;
+  private final int value;
 
-    @JsonValue
-    public int toValue() {
-        return value;
-    }
+  @JsonValue
+  public int toValue() {
+    return value;
+  }
 }
