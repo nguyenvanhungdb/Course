@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.application.dto.request;
+package Project.com.example.onlineCourse.application.dto.request.course;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
+import java.sql.Blob;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -15,10 +17,15 @@ import java.math.BigDecimal;
 public class CourseRequest {
   String name;
   String description;
-  String courseType;
+  Long courseTypeId;
+  Long courseLevelId;
+  List<Long> authorIds;
+  List<Long> tagIds;
+  List<Long> faqIds;
+  int isSequential;
   String instructor;
   BigDecimal price;
+  Blob thumbnail;
   int duration;
-//  String courseType;
   int averageRating;
 }

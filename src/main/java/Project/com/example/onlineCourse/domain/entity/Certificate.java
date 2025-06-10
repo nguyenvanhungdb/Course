@@ -16,30 +16,30 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "certificates")
 public class Certificate {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String name;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String name;
 
-    @Lob
-     Blob image;
-     String fileName;
-     String fileType;
-     String downloadUrl;
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
-     Long createdBy;
-     Long updatedBy;
+  @Lob
+  Blob image;
+  String fileName;
+  String fileType;
+  String downloadUrl;
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
+  Long createdBy;
+  Long updatedBy;
 
-    @OneToOne
-    @JoinColumn(name = "course_id")
-     Course course;
+  @OneToOne
+  @JoinColumn(name = "course_id")
+  Course course;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-     User user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  User user;
 
-    @ManyToOne
-    @JoinColumn(name = "author_id")
-     Author author;
+  @ManyToOne
+  @JoinColumn(name = "author_id")
+  Author author;
 }

@@ -19,19 +19,20 @@ import java.util.List;
 @AllArgsConstructor
 @ControllerAdvice
 @FieldDefaults(level = AccessLevel.PUBLIC)
-public class GloballyExceptionHandler extends Exception{
+public class GloballyExceptionHandler extends Exception {
   private final ResponseFactory responseFactory;
+
   /*
-  * ResourceNotFoundException – Không tìm thấy tài nguyên
-  * */
+   * ResourceNotFoundException – Không tìm thấy tài nguyên
+   * */
   @ExceptionHandler(value = NoResourceFoundException.class)
   ResponseEntity<ApiResponse<Object>> handleResourceNotFoundException(Exception exception) {
     return responseFactory.failedResponseFactory(ApiErrorCode.RESOURCE_NOT_FOUND, null);
   }
 
- /*
- MethodArgumentNotValidException – Lỗi validation đầu vào
- */
+  /*
+  MethodArgumentNotValidException – Lỗi validation đầu vào
+  */
   @ExceptionHandler(value = MethodArgumentNotValidException.class)
   ResponseEntity<ApiResponse<Object>> handleMethodArgumentNotFoundValidException(MethodArgumentNotValidException exception) {
     List<String> errors = exception.getBindingResult().getFieldErrors()
@@ -40,15 +41,15 @@ public class GloballyExceptionHandler extends Exception{
         .toList();
 
     return ResponseEntity.status(HttpStatus.BAD_REQUEST.value()).body(ApiResponse.builder()
-            .code(exception.getMessage())
-            .message(exception.getMessage())
-            .data(errors)
-            .statusCode(HttpStatus.BAD_REQUEST.value())
+        .code(exception.getMessage())
+        .message(exception.getMessage())
+        .data(errors)
+        .statusCode(HttpStatus.BAD_REQUEST.value())
         .build());
   }
 
   /*
-  * ConstraintViolationException – Validation ở @PathVariable hoặc @RequestParam
+   * ConstraintViolationException – Validation ở @PathVariable hoặc @RequestParam
    */
   @ExceptionHandler(value = ConstraintViolationException.class)
   ResponseEntity<ApiResponse<Object>> handleConstraintViolationException(ConstraintViolationException exception) {
@@ -58,10 +59,10 @@ public class GloballyExceptionHandler extends Exception{
         .toList();
 
     return ResponseEntity.status(HttpStatus.BAD_REQUEST.value()).body(ApiResponse.builder()
-            .code(exception.getMessage())
-            .message(exception.getMessage())
-            .statusCode(HttpStatus.BAD_REQUEST.value())
-            .data(errors)
+        .code(exception.getMessage())
+        .message(exception.getMessage())
+        .statusCode(HttpStatus.BAD_REQUEST.value())
+        .data(errors)
         .build());
   }
 }

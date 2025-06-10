@@ -4,6 +4,8 @@ src/main/docker-compose.yml
 docker-compose.yml
 src/main/env/local.env
 target/
+application.properties
+
 #.env
 env/local.env
 

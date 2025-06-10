@@ -15,18 +15,18 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "course_ratings")
 public class CourseRating {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-     User user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  User user;
 
-    @ManyToOne
-    @JoinColumn(name = "course_id")
-     Course course;
+  @ManyToOne
+  @JoinColumn(name = "course_id")
+  Course course;
 
-     Double rating;
-     LocalDateTime createdAt;
+  Double rating;
+  LocalDateTime createdAt;
 }

@@ -1,38 +1,46 @@
 package Project.com.example.onlineCourse.domain.service.course;
 
-import Project.com.example.onlineCourse.application.dto.request.CourseRequest;
+import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.domain.entity.Course;
 
 import java.util.List;
 
 public interface ICourseService {
-    Course create(CourseRequest request);
+  Course create(CourseRequest request);
 
-    void deleteById(Long id);
+  void deleteById(Long id);
 
-    Course updateById(Long id, CourseRequest req);
+  Course updateById(Long id, CourseRequest req);
 
-    List<Course> getAllCourse();
+  List<Course> getAllCourse();
 
-    Course getByCourseId(Long id);
-    List<Course> getCourseByCourseName(String name);
-    List<Course> getByIdOrName(Long id, String name);
-    List<Course> getCourseByCourseDescription(String description);
-    List<Course> getCourseByCourseType(String courseType);
+  Course getByCourseId(Long id);
 
-    List<Course> getCourseByCourseRating(Double averageRating);
+  List<Course> getCourseByCourseName(String name);
 
-    List<Course> getCourseByAuthorId(Long id);
-    List<Course> getCourseByAuthorName(String name);
-    List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
+  List<Course> getByIdOrName(Long id, String name);
 
-    List<Course> getCourseByTagName(String courseTag);
+  List<Course> getCourseByCourseDescription(String description);
 
-    Course updateCourseAllVariablesById(Long id, Course courseUpdate);
+//  List<Course> getCourseByCourseType(String courseType);
 
-    List<Course> getCourseByPackageName(String name);
-    Course getCourseByPackageId(Long id);
-    List<Course> getCourseByPackageNameAndPackageId(String name, String id);
+  List<Course> getCourseByCourseRating(Double averageRating);
 
-    List<Course> getCourseByTime(Long createdAt);
+  List<Course> getCourseByAuthorId(Long id);
+
+  List<Course> getCourseByAuthorName(String name);
+
+  List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
+
+  List<Course> getCourseByTagName(String courseTag);
+
+  Course updateCourseAllVariablesById(Long id, Course courseUpdate);
+
+  List<Course> getCourseByPackageName(String name);
+
+  Course getCourseByPackageId(Long id);
+
+  List<Course> getCourseByPackageNameAndPackageId(String name, String id);
+
+  List<Course> getCourseByTime(Long createdAt);
 }
