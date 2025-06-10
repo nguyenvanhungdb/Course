@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: Project.com.example.onlineCourse.OnlineCourseApplicationTests
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.386 s -- in Project.com.example.onlineCourse.OnlineCourseApplicationTests
