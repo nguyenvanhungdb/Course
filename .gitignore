@@ -3,7 +3,7 @@ src/main/resources/application.properties
 src/main/docker-compose.yml
 docker-compose.yml
 src/main/env/local.env
-#target/
+target/
 application.properties
 
 #.env
