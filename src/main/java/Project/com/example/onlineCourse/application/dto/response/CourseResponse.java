@@ -69,5 +69,4 @@ public class CourseResponse {
     private String name;
   }
 
-
 }
