@@ -2,6 +2,7 @@ package Project.com.example.onlineCourse.domain.service.course;
 
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.domain.entity.Course;
+import Project.com.example.onlineCourse.domain.entity.CoursesAuthors;
 
 import java.util.List;
 
@@ -28,11 +29,11 @@ public interface ICourseService {
 
   List<Course> getCourseByAuthorId(Long id);
 
-  List<Course> getCourseByAuthorName(String name);
+//  List<Course> getCourseByAuthorName(String name);
 
   List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name);
 
-  List<Course> getCourseByTagName(String courseTag);
+  List<Course> getCourseByTag(Long id);
 
   Course updateCourseAllVariablesById(Long id, Course courseUpdate);
 

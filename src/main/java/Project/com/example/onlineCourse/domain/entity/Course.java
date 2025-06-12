@@ -68,8 +68,11 @@ public class Course {
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<Section> sections;
 
-  @ManyToMany(mappedBy = "courses", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<Author> authors;
+  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<CoursesAuthors> coursesAuthors;
+
+  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<CoursesTags> coursesTags;
 
   @ManyToOne
   @JoinColumn(name = "user_course_follow_id")
@@ -85,16 +88,6 @@ public class Course {
   @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   SectionProgress sectionProgress;
 
-  @ManyToMany
-  @JoinTable(
-      name = "course_tags",
-      joinColumns = @JoinColumn(name = "course_id"),
-      inverseJoinColumns = @JoinColumn(name = "tag_id")
-  )
-  List<Tag> tags;
-
-//    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
-//    private List<CourseTag> courseTags;
 
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseFaq> courseFaqs;

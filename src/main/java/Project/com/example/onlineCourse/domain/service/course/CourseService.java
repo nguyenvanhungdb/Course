@@ -1,29 +1,61 @@
 package Project.com.example.onlineCourse.domain.service.course;
 
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
+import Project.com.example.onlineCourse.domain.entity.*;
+import Project.com.example.onlineCourse.domain.repository.*;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
-import Project.com.example.onlineCourse.domain.entity.Course;
-import Project.com.example.onlineCourse.domain.repository.AuthorRepository;
-import Project.com.example.onlineCourse.domain.repository.CourseRepository;
-import Project.com.example.onlineCourse.domain.repository.UserRepository;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.CourseMapper;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class CourseService implements ICourseService {
-  final CourseRepository courseRepository;
-  final UserRepository userRepository;
-  final AuthorRepository authorRepository;
+  private final CourseRepository courseRepository;
+  private final UserRepository userRepository;
+  private final AuthorRepository authorRepository;
+  private final CoursesAuthorsRepository coursesAuthorsRepository;
+  private final CourseLevelRepository courseLevelRepository;
   private final CourseMapper courseMapper;
+  private final CourseTypeRepository courseTypeRepository;
+  private final CoursesTagsRepository coursesTagsRepository;
 
+  //  thêm transactional để quản lý việc lỗi ở bất cứ step nào sẽ rollback data ở DB
+  @Transactional
   @Override
   public Course create(CourseRequest courseRequest) {
     Course course = courseMapper.toCourse(courseRequest);
+
+    if (courseRequest.getCourseTypeId() != null) {
+      CourseType courseType = courseTypeRepository.findById(courseRequest.getCourseTypeId())
+          .orElseThrow(() -> new RuntimeException("CourseType not found"));
+      course.setCourseType(courseType);
+    }
+    if (courseRequest.getCourseLevelId() != null) {
+      CourseLevel courseLevel = courseLevelRepository.findById(courseRequest.getCourseLevelId()).orElseThrow(() -> new RuntimeException("CourseLevel not found"));
+      course.setCourseLevel(courseLevel);
+    }
+
+//    tạo data vào trong bảng trung gian CoursesAuthors
+    if (courseRequest.getAuthorIds() != null) {
+      List<Author> authors = authorRepository.findAllById(courseRequest.getAuthorIds());
+      List<CoursesAuthors> coursesAuthors = authors.stream().map(author -> {
+            CoursesAuthors ca = new CoursesAuthors();
+            ca.setAuthor(author);
+            ca.setCourse(course);
+            return ca;
+          })
+          .collect(Collectors.toList());
+
+      course.setCoursesAuthors(coursesAuthors);
+    }
+
     return courseRepository.save(course);
   }
 
@@ -108,29 +140,29 @@ public class CourseService implements ICourseService {
   }
 
   @Override
-  public List<Course> getCourseByAuthorId(Long id) {
-    return courseRepository.findByAuthors_Id(id);
+  public List<Course> getCourseByAuthorId(Long authorId) {
+    return coursesAuthorsRepository.findCoursesByAuthorId(authorId);
   }
 
-  @Override
-  public List<Course> getCourseByAuthorName(String name) {
-    return courseRepository.findByAuthors_Name(name);
-  }
+//  @Override
+//  public List<Course> getCourseByAuthorName(String name) {
+//    return courseRepository.findByAuthors_Name(name);
+//  }
 
   @Override
   public List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name) {
     if (id != null) {
-      return courseRepository.findByAuthors_Id(id);
+      return coursesAuthorsRepository.findCoursesByAuthorId(id);
     }
     if (name != null) {
-      return courseRepository.findByAuthors_Name(name);
+      return coursesAuthorsRepository.findCoursesByAuthorName(name);
     }
     return List.of();
   }
 
   @Override
-  public List<Course> getCourseByTagName(String name) {
-    return courseRepository.findByTags_Name(name);
+  public List<Course> getCourseByTag(Long tagId) {
+    return coursesTagsRepository.findCoursesByTagId(tagId);
   }
 
   @Override

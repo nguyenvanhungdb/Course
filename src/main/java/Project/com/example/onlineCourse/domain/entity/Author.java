@@ -33,13 +33,8 @@ public class Author {
   @JoinColumn(name = "user_id")
   User user;
 
-  @ManyToMany
-  @JoinTable(
-      name = "authors_courses",
-      joinColumns = @JoinColumn(name = "author_id"),
-      inverseJoinColumns = @JoinColumn(name = "course_id")
-  )
-  List<Course> courses;
+  @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<CoursesAuthors> coursesAuthors;
 
   @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<Certificate> certificates;
