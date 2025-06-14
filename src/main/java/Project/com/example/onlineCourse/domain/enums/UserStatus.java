@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @AllArgsConstructor
 @Getter
-public enum AuthorStatus {
+public enum UserStatus {
   ACTIVE(0),
   INACTIVE(1),
   PENDING_APPROVAL(2),
@@ -20,5 +20,4 @@ public enum AuthorStatus {
   public int toValue() {
     return value;
   }
-
 }

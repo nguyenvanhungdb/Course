@@ -20,6 +20,8 @@ public interface IUserService {
 
   User updateDetails(Long id, UserRequest request);
 
+  User updateRoles(Long id, List<RoleStatus> roles);
+
   User getUserByEmail(String email);
 
   User addRole(Long id, List<RoleStatus> role);
