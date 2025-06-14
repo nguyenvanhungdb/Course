@@ -3,6 +3,7 @@ package Project.com.example.onlineCourse.domain.entity;
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.GenderStatus;
 import Project.com.example.onlineCourse.domain.enums.RoleStatus;
+import Project.com.example.onlineCourse.domain.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,143 +23,144 @@ import java.util.List;
 @NoArgsConstructor
 @Table(name = "users")
 public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String name;
-     String email;
-     String password;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String name;
+  String email;
+  String password;
 
-     @ElementCollection(fetch = FetchType.EAGER)
-     @Enumerated(EnumType.ORDINAL)
-     List<RoleStatus> roles;
+  @ElementCollection(fetch = FetchType.EAGER)
+  @Enumerated(EnumType.ORDINAL)
+  List<RoleStatus> roles;
 
-     LocalDate birthDate;
-     String address;
-     String phoneNumber;
-     GenderStatus gender;
-     String introduce;
+  LocalDate birthDate;
+  String address;
+  String phoneNumber;
+  GenderStatus gender;
+  String introduce;
 
-    @Lob
-     Blob profileImage;
+  @Lob
+  Blob profileImage;
 
-    @Lob
-     Blob thumbnailImage;
+  @Lob
+  Blob thumbnailImage;
 
-     String job;
-     Long totalFollowers;
-     LocalDateTime vipUpdatedAt;
-     LocalDateTime vipEndAt;
-     int totalMediaSizeUploaded;
-     LocalDateTime learnerOnboardAt;
-     LocalDateTime creatorOnboardEndAt;
-     int totalCourse;
-     int totalCourseBasicLearned;
-     int totalCourseProLearned;
-     int totalCourseCertLearned;
-     int totalCourseCompleted;
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
-     LocalDateTime deletedAt;
-     AccountStatus status;
-     LocalDateTime bannedAt;
-     String bannedReason;
-     List<RoleStatus> role;
-     BigDecimal balance;
+  String job;
+  Long totalFollowers;
+  LocalDateTime vipUpdatedAt;
+  LocalDateTime vipEndAt;
+  int totalMediaSizeUploaded;
+  LocalDateTime learnerOnboardAt;
+  LocalDateTime creatorOnboardEndAt;
+  int totalCourse;
+  int totalCourseBasicLearned;
+  int totalCourseProLearned;
+  int totalCourseCertLearned;
+  int totalCourseCompleted;
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
+  LocalDateTime deletedAt;
+  AccountStatus status;
+  LocalDateTime bannedAt;
+  String bannedReason;
+  List<RoleStatus> role;
+  List<UserStatus> userStatus;
+  BigDecimal balance;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Course> courses;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<Course> courses;
 
-    @ManyToOne
-    @JoinColumn(name = "district_id")
-     District district;
+  @ManyToOne
+  @JoinColumn(name = "district_id")
+  District district;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     Author author;
+  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  Author author;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<BugReport> bugReports;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<BugReport> bugReports;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<NotifyCourse> notifyCourses;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<NotifyCourse> notifyCourses;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<PaymentRequest> paymentRequests;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<PaymentRequest> paymentRequests;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Transaction> transactions;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<Transaction> transactions;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Certificate> certificates;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<Certificate> certificates;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-     UserCourseFollow userCourseFollows;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  UserCourseFollow userCourseFollows;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<Comment> comments;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<Comment> comments;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<CommentReaction> commentReactions;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<CommentReaction> commentReactions;
 
-    @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<NotifyComment> notifyCommentsSent;
+  @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<NotifyComment> notifyCommentsSent;
 
-    @ManyToMany(mappedBy = "receivers", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<NotifyComment> notifyCommentsReceived;
+  @ManyToMany(mappedBy = "receivers", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<NotifyComment> notifyCommentsReceived;
 
-    @ManyToOne
-    @JoinColumn(name = "course_follow_id")
-     CourseFollow courseFollow;
+  @ManyToOne
+  @JoinColumn(name = "course_follow_id")
+  CourseFollow courseFollow;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<SectionProgress> sectionProgresses;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<SectionProgress> sectionProgresses;
 
-    @ManyToMany
-    @JoinTable(
-            name = "users_messages",
-            joinColumns = @JoinColumn(name = "sender_id"),
-            inverseJoinColumns = @JoinColumn( name ="message_id")
-    )
-     List<Message> messages;
+  @ManyToMany
+  @JoinTable(
+          name = "users_messages",
+          joinColumns = @JoinColumn(name = "sender_id"),
+          inverseJoinColumns = @JoinColumn(name = "message_id")
+  )
+  List<Message> messages;
 
-    @ManyToMany(mappedBy = "receiverId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Message> messagesReceived;
+  @ManyToMany(mappedBy = "receiverId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<Message> messagesReceived;
 
-    @OneToMany(mappedBy = "userReportedId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Report> reports;
+  @OneToMany(mappedBy = "userReportedId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<Report> reports;
 
-    @OneToOne(mappedBy = "targetId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     Report report;
+  @OneToOne(mappedBy = "targetId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  Report report;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<CourseRating> courseRating;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<CourseRating> courseRating;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<CourseNote> courseNote;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<CourseNote> courseNote;
 
-    @ManyToOne
-    @JoinColumn(name = "user_course_id")
-     UserCourse userCourse;
+  @ManyToOne
+  @JoinColumn(name = "user_course_id")
+  UserCourse userCourse;
 
-    @ManyToOne
-    @JoinColumn(name = "province_id")
-     Province province;
+  @ManyToOne
+  @JoinColumn(name = "province_id")
+  Province province;
 
-    @ManyToOne
-    @JoinColumn(name = "lastViewCourse_id")
-     Course lastViewCourse;
+  @ManyToOne
+  @JoinColumn(name = "lastViewCourse_id")
+  Course lastViewCourse;
 
-    @ManyToMany
-    @JoinTable(
-            name = "user_package",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "package_id")
-    )
-     List<Package> packages;
+  @ManyToMany
+  @JoinTable(
+          name = "user_package",
+          joinColumns = @JoinColumn(name = "user_id"),
+          inverseJoinColumns = @JoinColumn(name = "package_id")
+  )
+  List<Package> packages;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Order> orders;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<Order> orders;
 
 
 }

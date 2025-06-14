@@ -1,6 +1,5 @@
 package Project.com.example.onlineCourse.domain.entity;
 
-import Project.com.example.onlineCourse.domain.enums.AuthorStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,7 +26,6 @@ public class Author {
   LocalDateTime updatedAt;
   Long createdBy;
   Long updatedBy;
-  AuthorStatus status;
 
   @OneToOne
   @JoinColumn(name = "user_id")

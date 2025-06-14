@@ -15,11 +15,10 @@ import java.util.List;
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserRequest {
-    String name;
-    String email;
-    String password;
-    List<RoleStatus> roles; // Assuming roles are passed as a comma-separated string
-    LocalDate birthDate; // Format: YYYY-MM-DD
-    String address;
-    String phoneNumber;
+  String name;
+  String email;
+  String password;
+  LocalDate birthDate; // Format: YYYY-MM-DD
+  String address;
+  String phoneNumber;
 }
