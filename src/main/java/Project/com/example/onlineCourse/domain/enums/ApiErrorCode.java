@@ -11,18 +11,18 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 @Getter
 public enum ApiErrorCode {
-  /*
-   * COMMON*/
-  UNAUTHENTICATED(HttpStatus.UNAUTHORIZED, "User not authenticated", "10"),
-  FORBIDDEN(HttpStatus.FORBIDDEN, "User not authorized", "11"),
-  RESOURCE_NOT_FOUND(HttpStatus.BAD_REQUEST, "Resource not found", "15"),
+    /*
+     * COMMON*/
+    UNAUTHENTICATED(HttpStatus.UNAUTHORIZED, "User not authenticated", "10"),
+    FORBIDDEN(HttpStatus.FORBIDDEN, "User not authorized", "11"),
+    RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND, "Resource not found", "15"),
 
-  /*
-   * COURSE*/
-  COURSE_NOT_FOUND(HttpStatus.NOT_FOUND, "Course not found", "1001"),
-  COURSE_EXIST(HttpStatus.BAD_REQUEST, "Course is exist", "1002");
+    /*
+     * COURSE*/
+    COURSE_NOT_FOUND(HttpStatus.NOT_FOUND, "Course not found", "1001"),
+    COURSE_EXIST(HttpStatus.BAD_REQUEST, "Course is exist", "1002");
 
-  final HttpStatus status;
-  final String message;
-  final String code;
+    final HttpStatus status;
+    final String message;
+    final String code;
 }
