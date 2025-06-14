@@ -1,5 +1,6 @@
 package Project.com.example.onlineCourse.domain.controller;
 
+import Project.com.example.onlineCourse.application.dto.request.Tag.TagRequest;
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.domain.entity.Tag;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
@@ -26,20 +27,20 @@ public class TagController {
   }
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createTag(@RequestBody Tag currentTag) {
-    Tag tag = tagService.createTag(currentTag.getName());
-    return responseFactory.successResponseFactory(tag, "create tag success", HttpStatus.CREATED.value(), Optional.of(HttpStatus.CREATED.value()));
+  public ResponseEntity<ApiResponse<Object>> createTag(@RequestBody TagRequest tagRequest) {
+    Tag tag = tagService.createTag(tagRequest.getName());
+    return responseFactory.successResponseFactory(tag, "create tag success", HttpStatus.OK.value(), Optional.of(HttpStatus.CREATED.value()));
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateTag(@RequestBody Tag currentTag, @PathVariable Long id) {
-    Tag tag = tagService.updateTag(currentTag, id);
-    return responseFactory.successResponseFactory(tag, "update tag success", HttpStatus.CREATED.value(), Optional.of(HttpStatus.CREATED.value()));
+  public ResponseEntity<ApiResponse<Object>> updateTag(@RequestBody TagRequest tagRequest, @PathVariable Long id) {
+    Tag tag = tagService.updateTag(tagRequest, id);
+    return responseFactory.successResponseFactory(tag, "update tag success", HttpStatus.OK.value(), Optional.of(HttpStatus.CREATED.value()));
   }
 
   @DeleteMapping("/{id}")
   public ResponseEntity<ApiResponse<Object>> deleteTag(@PathVariable Long id) {
     tagService.deleteTag(id);
-    return responseFactory.successResponseFactory(null, "delete tag success", HttpStatus.CREATED.value(), Optional.of(HttpStatus.CREATED.value()));
+    return responseFactory.successResponseFactory(null, "delete tag success", HttpStatus.OK.value(), Optional.of(HttpStatus.CREATED.value()));
   }
 }

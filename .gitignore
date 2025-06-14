@@ -5,6 +5,7 @@ docker-compose.yml
 src/main/env/local.env
 target/
 application.properties
+compiler.xml
 
 #.env
 env/local.env
