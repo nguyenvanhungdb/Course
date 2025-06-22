@@ -12,6 +12,15 @@ public enum RoleStatus {
 
   private final int value;
 
+//  public static RoleStatus fromValue(int value) {
+//    for (RoleStatus role : RoleStatus.values()) {
+//      if (role.value == value) {
+//        return role;
+//      }
+//    }
+//    throw new IllegalArgumentException("Invalid RoleStatus value: " + value);
+//  }
+
   @JsonValue
   public int toValue() {
     return value;
