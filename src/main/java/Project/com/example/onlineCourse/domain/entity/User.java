@@ -3,7 +3,6 @@ package Project.com.example.onlineCourse.domain.entity;
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.GenderStatus;
 import Project.com.example.onlineCourse.domain.enums.RoleStatus;
-import Project.com.example.onlineCourse.domain.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,6 +31,7 @@ public class User {
 
   @ElementCollection(fetch = FetchType.EAGER)
   @Enumerated(EnumType.ORDINAL)
+  @Column(nullable = false)
   List<RoleStatus> roles;
 
   LocalDate birthDate;
@@ -60,12 +60,9 @@ public class User {
   int totalCourseCompleted;
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
-  LocalDateTime deletedAt;
   AccountStatus status;
   LocalDateTime bannedAt;
   String bannedReason;
-  List<RoleStatus> role;
-  List<UserStatus> userStatus;
   BigDecimal balance;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)

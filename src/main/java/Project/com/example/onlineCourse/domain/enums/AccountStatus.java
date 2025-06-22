@@ -7,7 +7,13 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public enum AccountStatus {
-  ACTIVE(0), INACTIVE(1), BANNED(2), SUSPENDED(3), LOOKED(4), DELETED(5), PENDING(6), REJECTED(7);
+  ACTIVE(0),
+  INACTIVE(1),
+  BANNED(2),
+  SUSPENDED(3),
+  LOOKED(4),
+  DELETED(5),
+  REJECTED(6);
 
   final int value;
 
