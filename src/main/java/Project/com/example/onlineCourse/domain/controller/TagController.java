@@ -23,24 +23,24 @@ public class TagController {
   @GetMapping("")
   public ResponseEntity<ApiResponse<Object>> getTags() {
     Set<Tag> tags = tagService.getTags();
-    return responseFactory.successResponseFactory(tags, "get tags success", HttpStatus.CREATED.value(), Optional.of(HttpStatus.CREATED.value()));
+    return responseFactory.successResponseFactory(tags, "get tags success", HttpStatus.CREATED.value());
   }
 
   @PostMapping("")
   public ResponseEntity<ApiResponse<Object>> createTag(@RequestBody TagRequest tagRequest) {
     Tag tag = tagService.createTag(tagRequest.getName());
-    return responseFactory.successResponseFactory(tag, "create tag success", HttpStatus.OK.value(), Optional.of(HttpStatus.CREATED.value()));
+    return responseFactory.successResponseFactory(tag, "create tag success", HttpStatus.OK.value());
   }
 
   @PutMapping("/{id}")
   public ResponseEntity<ApiResponse<Object>> updateTag(@RequestBody TagRequest tagRequest, @PathVariable Long id) {
     Tag tag = tagService.updateTag(tagRequest, id);
-    return responseFactory.successResponseFactory(tag, "update tag success", HttpStatus.OK.value(), Optional.of(HttpStatus.CREATED.value()));
+    return responseFactory.successResponseFactory(tag, "update tag success", HttpStatus.OK.value());
   }
 
   @DeleteMapping("/{id}")
   public ResponseEntity<ApiResponse<Object>> deleteTag(@PathVariable Long id) {
     tagService.deleteTag(id);
-    return responseFactory.successResponseFactory(null, "delete tag success", HttpStatus.OK.value(), Optional.of(HttpStatus.CREATED.value()));
+    return responseFactory.successResponseFactory(null, "delete tag success", HttpStatus.OK.value());
   }
 }

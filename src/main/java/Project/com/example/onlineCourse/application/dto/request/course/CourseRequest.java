@@ -1,5 +1,8 @@
 package Project.com.example.onlineCourse.application.dto.request.course;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -23,7 +26,6 @@ public class CourseRequest {
   List<Long> tagIds;
   List<Long> faqIds;
   int isSequential;
-  String instructor;
   BigDecimal price;
   Blob thumbnail;
   int duration;
