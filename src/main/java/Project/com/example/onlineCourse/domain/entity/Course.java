@@ -69,7 +69,7 @@ public class Course {
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<Section> sections;
 
-  //  @JsonIgnore
+  @JsonIgnore
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<CoursesAuthors> coursesAuthors;
 
@@ -91,6 +91,7 @@ public class Course {
   SectionProgress sectionProgress;
 
 
+  @JsonIgnore
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseFaq> courseFaqs;
 

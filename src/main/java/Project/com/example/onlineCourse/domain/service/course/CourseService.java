@@ -4,7 +4,7 @@ import Project.com.example.onlineCourse.application.dto.request.course.CourseReq
 import Project.com.example.onlineCourse.domain.entity.*;
 import Project.com.example.onlineCourse.domain.repository.*;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
-import Project.com.example.onlineCourse.domain.utils.mapper.helper.CourseMapper;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.course.CourseMapper;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
