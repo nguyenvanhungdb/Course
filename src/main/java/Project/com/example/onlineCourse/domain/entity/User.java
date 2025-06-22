@@ -31,6 +31,7 @@ public class User {
 
   @ElementCollection(fetch = FetchType.EAGER)
   @Enumerated(EnumType.ORDINAL)
+  @Column(nullable = false)
   List<RoleStatus> roles;
 
   LocalDate birthDate;
@@ -59,11 +60,9 @@ public class User {
   int totalCourseCompleted;
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
-  LocalDateTime deletedAt;
   AccountStatus status;
   LocalDateTime bannedAt;
   String bannedReason;
-  List<RoleStatus> role;
   BigDecimal balance;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
@@ -116,9 +115,9 @@ public class User {
 
   @ManyToMany
   @JoinTable(
-      name = "users_messages",
-      joinColumns = @JoinColumn(name = "sender_id"),
-      inverseJoinColumns = @JoinColumn(name = "message_id")
+          name = "users_messages",
+          joinColumns = @JoinColumn(name = "sender_id"),
+          inverseJoinColumns = @JoinColumn(name = "message_id")
   )
   List<Message> messages;
 
@@ -151,9 +150,9 @@ public class User {
 
   @ManyToMany
   @JoinTable(
-      name = "user_package",
-      joinColumns = @JoinColumn(name = "user_id"),
-      inverseJoinColumns = @JoinColumn(name = "package_id")
+          name = "user_package",
+          joinColumns = @JoinColumn(name = "user_id"),
+          inverseJoinColumns = @JoinColumn(name = "package_id")
   )
   List<Package> packages;
 
