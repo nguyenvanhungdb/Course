@@ -1,5 +1,6 @@
 package Project.com.example.onlineCourse.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,6 +26,7 @@ public class CourseFaq {
   LocalDateTime updatedAt;
 
   @ManyToOne
+  @JsonIgnore
   @JoinColumn(name = "course_id")
   Course course;
 }

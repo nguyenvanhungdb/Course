@@ -7,7 +7,7 @@ import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.RoleStatus;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.UserRepository;
-import Project.com.example.onlineCourse.domain.utils.mapper.helper.UserMapper;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.user.UserMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -77,7 +77,7 @@ public class UserService implements IUserService {
   @Override
   public UserResponse updateRoles(Long id, List<RoleStatus> roles) {
     User user = userRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
+        .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
     user.setRoles(roles);
     userRepository.save(user);
     return userMapper.toUserResponse(user);
@@ -86,7 +86,7 @@ public class UserService implements IUserService {
   @Override
   public UserResponse getUserByEmail(String email) {
     User user = userRepository.findByEmail(email)
-            .orElseThrow(() -> new NotFoundException("User not found with email: " + email));
+        .orElseThrow(() -> new NotFoundException("User not found with email: " + email));
     return userMapper.toUserResponse(user);
   }
 

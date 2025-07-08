@@ -1,0 +1,10 @@
+package Project.com.example.onlineCourse.application.dto.response;
+
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class TopicResponse {
+  private String name;
+}
