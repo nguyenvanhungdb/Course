@@ -7,7 +7,7 @@ import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.RoleStatus;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.UserRepository;
-import Project.com.example.onlineCourse.domain.utils.mapper.helper.UserMapper;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.user.UserMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

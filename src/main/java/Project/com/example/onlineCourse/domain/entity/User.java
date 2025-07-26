@@ -29,7 +29,7 @@ public class User {
   String email;
   String password;
 
-  @ElementCollection(fetch = FetchType.EAGER)
+  @ElementCollection(fetch = FetchType.LAZY)
   @Enumerated(EnumType.ORDINAL)
   @Column(nullable = false)
   List<RoleStatus> roles;
