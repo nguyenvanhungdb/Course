@@ -18,7 +18,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CourseService implements ICourseService {
   private final CourseRepository courseRepository;
-  private final UserRepository userRepository;
   private final AuthorRepository authorRepository;
   private final CoursesAuthorsRepository coursesAuthorsRepository;
   private final CourseLevelRepository courseLevelRepository;
@@ -34,7 +33,7 @@ public class CourseService implements ICourseService {
 
     if (courseRequest.getCourseTypeId() != null) {
       CourseType courseType = courseTypeRepository.findById(courseRequest.getCourseTypeId())
-          .orElseThrow(() -> new RuntimeException("CourseType not found"));
+              .orElseThrow(() -> new RuntimeException("CourseType not found"));
       course.setCourseType(courseType);
     }
     if (courseRequest.getCourseLevelId() != null) {
@@ -46,12 +45,12 @@ public class CourseService implements ICourseService {
     if (courseRequest.getAuthorIds() != null) {
       List<Author> authors = authorRepository.findAllById(courseRequest.getAuthorIds());
       List<CoursesAuthors> coursesAuthors = authors.stream().map(author -> {
-            CoursesAuthors ca = new CoursesAuthors();
-            ca.setAuthor(author);
-            ca.setCourse(course);
-            return ca;
-          })
-          .collect(Collectors.toList());
+                CoursesAuthors ca = new CoursesAuthors();
+                ca.setAuthor(author);
+                ca.setCourse(course);
+                return ca;
+              })
+              .collect(Collectors.toList());
 
       course.setCoursesAuthors(coursesAuthors);
     }
@@ -100,7 +99,7 @@ public class CourseService implements ICourseService {
   @Override
   public Course getByCourseId(Long id) {
     return courseRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("Not found course with id: " + id));
+            .orElseThrow(() -> new NotFoundException("Not found course with id: " + id));
   }
 
   @Override

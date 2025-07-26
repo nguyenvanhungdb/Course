@@ -1,5 +1,7 @@
 package Project.com.example.onlineCourse.domain.entity;
 
+import Project.com.example.onlineCourse.domain.enums.SectionType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,29 +17,34 @@ import java.util.List;
 @Setter
 @Table(name = "sections")
 public class Section {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String name;;
-     String type;
-     int position;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String name;
 
-    @OneToMany(mappedBy = "section")
-     List<LectureVideo> lectureVideos;
+  @Enumerated(EnumType.ORDINAL)
+  SectionType type;
 
-    @ManyToOne
-    @JoinColumn(name = "course_id")
-     Course course;
+  int position;
 
-    @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<LectureQuestion> lectureQuestions;
+  @JsonIgnore
+  @OneToMany(mappedBy = "section")
+  List<LectureVideo> lectureVideos;
 
-    @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<LectureSlide> lectureSlides;
+  @ManyToOne
+  @JsonIgnore
+  @JoinColumn(name = "course_id")
+  Course course;
 
-    @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<SectionProgress> sectionProgresses;
+  @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<LectureQuestion> lectureQuestions;
 
-    @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<CourseNote> courseNotes;
+  @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<LectureSlide> lectureSlides;
+
+  @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<SectionProgress> sectionProgresses;
+
+  @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<CourseNote> courseNotes;
 }
