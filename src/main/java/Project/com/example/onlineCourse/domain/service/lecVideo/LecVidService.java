@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.service.LecVideo;
+package Project.com.example.onlineCourse.domain.service.lecVideo;
 
 import Project.com.example.onlineCourse.application.dto.request.lecture_video.LecVidRequest;
 import Project.com.example.onlineCourse.application.dto.request.lecture_video.VideoRequest;

@@ -5,7 +5,7 @@ import Project.com.example.onlineCourse.application.dto.request.lecture_video.Vi
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.LecVidResponse;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
-import Project.com.example.onlineCourse.domain.service.LecVideo.LecVidService;
+import Project.com.example.onlineCourse.domain.service.lecVideo.LecVidService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
