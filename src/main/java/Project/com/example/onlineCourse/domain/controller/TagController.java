@@ -1,6 +1,6 @@
 package Project.com.example.onlineCourse.domain.controller;
 
-import Project.com.example.onlineCourse.application.dto.request.Tag.TagRequest;
+import Project.com.example.onlineCourse.application.dto.request.tag.TagRequest;
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.domain.entity.Tag;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
@@ -10,7 +10,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Optional;
 import java.util.Set;
 
 @RestController

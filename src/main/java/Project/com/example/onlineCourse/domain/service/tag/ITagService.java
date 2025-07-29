@@ -1,6 +1,6 @@
 package Project.com.example.onlineCourse.domain.service.tag;
 
-import Project.com.example.onlineCourse.application.dto.request.Tag.TagRequest;
+import Project.com.example.onlineCourse.application.dto.request.tag.TagRequest;
 import Project.com.example.onlineCourse.domain.entity.Tag;
 
 import java.util.Set;

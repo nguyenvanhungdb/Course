@@ -1,10 +1,9 @@
 package Project.com.example.onlineCourse.domain.service.tag;
 
-import Project.com.example.onlineCourse.application.dto.request.Tag.TagRequest;
+import Project.com.example.onlineCourse.application.dto.request.tag.TagRequest;
 import Project.com.example.onlineCourse.domain.entity.Tag;
 import Project.com.example.onlineCourse.domain.repository.TagRepository;
 import jakarta.transaction.Transactional;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
