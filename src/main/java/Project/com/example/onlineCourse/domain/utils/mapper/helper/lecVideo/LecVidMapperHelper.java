@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.utils.mapper.helper.LecVideo;
+package Project.com.example.onlineCourse.domain.utils.mapper.helper.lecVideo;
 
 import org.springframework.stereotype.Component;
 

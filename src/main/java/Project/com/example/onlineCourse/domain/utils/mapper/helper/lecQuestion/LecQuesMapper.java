@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.utils.mapper.helper.LecQuestion;
+package Project.com.example.onlineCourse.domain.utils.mapper.helper.lecQuestion;
 
 import Project.com.example.onlineCourse.application.dto.request.lecture_question.LecQuesRequest;
 import Project.com.example.onlineCourse.application.dto.response.LecQuesResponse;

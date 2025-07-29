@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.utils.mapper.helper.LecVideo;
+package Project.com.example.onlineCourse.domain.utils.mapper.helper.lecVideo;
 
 import Project.com.example.onlineCourse.application.dto.request.lecture_video.LecVidRequest;
 import Project.com.example.onlineCourse.application.dto.response.LecVidResponse;
