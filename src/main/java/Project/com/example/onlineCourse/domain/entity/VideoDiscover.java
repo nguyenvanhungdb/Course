@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Blob;
-
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,32 +13,30 @@ import java.sql.Blob;
 @Setter
 @Table(name = "video_discovers")
 public class VideoDiscover {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String text;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String text;
+  String attachImage;
+  String fileName;
+  String fileType;
+  String downloadUrl;
+  String textAlight;
+  String fontFamily;
+  String fontWeight;
+  String fontSize;
+  String fontColor;
+  String textStyle;
+  String backgroundColor;
+  int timeAppear;
 
-    @Lob
-     Blob attachImage;
-     String fileName;
-     String fileType;
-     String downloadUrl;
-     String textAlight;
-     String fontFamily;
-     String fontWeight;
-     String fontSize;
-     String fontColor;
-     String textStyle;
-     String backgroundColor;
-     int timeAppear;
+  @ManyToOne
+  @JoinColumn(name = "lecture_video_id")
+  LectureVideo lectureVideo;
 
-    @ManyToOne
-    @JoinColumn(name = "lecture_video_id")
-     LectureVideo lectureVideo;
-
-    @ManyToOne
-    @JoinColumn(name = "lecture_slide_id")
-     LectureSlide lectureSlide;
+  @ManyToOne
+  @JoinColumn(name = "lecture_slide_id")
+  LectureSlide lectureSlide;
 
 
 }
