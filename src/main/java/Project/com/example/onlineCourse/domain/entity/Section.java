@@ -42,8 +42,6 @@ public class Section {
   @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<LectureSlide> lectureSlides;
 
-  @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<SectionProgress> sectionProgresses;
 
   @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseNote> courseNotes;

@@ -1,11 +1,15 @@
 package Project.com.example.onlineCourse.domain.service.user;
 
+import Project.com.example.onlineCourse.application.dto.request.user.AccountStatusRequest;
 import Project.com.example.onlineCourse.application.dto.request.user.UserRequest;
+import Project.com.example.onlineCourse.application.dto.request.user.UserRoleRequest;
 import Project.com.example.onlineCourse.application.dto.response.UserResponse;
+import Project.com.example.onlineCourse.domain.entity.Role;
 import Project.com.example.onlineCourse.domain.entity.User;
+import Project.com.example.onlineCourse.domain.entity.UserRole;
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
-import Project.com.example.onlineCourse.domain.enums.RoleStatus;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
+import Project.com.example.onlineCourse.domain.repository.RoleRepository;
 import Project.com.example.onlineCourse.domain.repository.UserRepository;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.user.UserMapper;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +18,6 @@ import org.springframework.stereotype.Service;
 
 import java.sql.Blob;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j
@@ -23,17 +26,25 @@ import java.util.List;
 public class UserService implements IUserService {
   private final UserRepository userRepository;
   private final UserMapper userMapper;
+  private final RoleRepository roleRepository;
 
   @Override
-  public UserResponse createUser(UserRequest userRequest) {
-    User newUser = userMapper.toUser(userRequest);
-    List<RoleStatus> defaultRoles = new ArrayList<RoleStatus>();
-    defaultRoles.add(RoleStatus.USER);
-    newUser.setRoles(defaultRoles);
+  public UserResponse createUser(UserRequest request) {
+    User newUser = userMapper.toUser(request);
+    if (userRepository.existsByEmail(newUser.getEmail())) {
+      throw new IllegalArgumentException("Email already exists: " + newUser.getEmail());
+    }
     newUser.setStatus(AccountStatus.ACTIVE);
+    Role memberRole = roleRepository.findByName("MEMBER")
+            .orElseThrow(() -> new RuntimeException("Role not found"));
+    UserRole userRole = new UserRole();
+    userRole.setUser(newUser);
+    userRole.setRole(memberRole);
+    newUser.setRole(List.of(userRole));
     userRepository.save(newUser);
     return userMapper.toUserResponse(newUser);
   }
+
 
   @Override
   public UserResponse getUserById(Long id) {
@@ -42,43 +53,22 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public UserResponse updateTotalUser(Long id, User userUpdate) {
-    User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setName(userUpdate.getName());
-    user.setEmail(userUpdate.getEmail());
-    user.setRoles(userUpdate.getRoles());
-    user.setBirthDate(userUpdate.getBirthDate());
-    user.setAddress(userUpdate.getAddress());
-    user.setPhoneNumber(userUpdate.getPhoneNumber());
-    user.setGender(userUpdate.getGender());
-    user.setIntroduce(userUpdate.getIntroduce());
-//    user.setProfileImage(userUpdate.getProfileImage());
-//    user.setThumbnailImage(userUpdate.getThumbnailImage());
-    user.setStatus(userUpdate.getStatus());
-    user.setBannedReason(userUpdate.getBannedReason());
-    user.setBannedAt(userUpdate.getBannedAt());
-    userRepository.save(user);
-    return userMapper.toUserResponse(user);
-  }
-
-  @Override
-  public UserResponse updateDetails(Long id, UserRequest request) {
-    User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setName(request.getName());
-    user.setEmail(request.getEmail());
-    user.setPassword(request.getPassword());
-    user.setBirthDate(request.getBirthDate());
-    user.setAddress(request.getAddress());
-    user.setPhoneNumber(request.getPhoneNumber());
-    userRepository.save(user);
-    return userMapper.toUserResponse(user);
-  }
-
-  @Override
-  public UserResponse updateRoles(Long id, List<RoleStatus> roles) {
+  public UserResponse updateTotalUser(Long id, UserRequest request) {
     User user = userRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setRoles(roles);
+    userMapper.updateUserFromRequest(request, user);
+    return userMapper.toUserResponse(userRepository.save(user));
+  }
+
+  @Override
+  public UserResponse updateRoles(Long id, UserRoleRequest request) {
+    User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
+    Role currentRole = roleRepository.findById(request.getRoleId())
+            .orElseThrow(() -> new NotFoundException("Role not found with name: " + request.getRoleId()));
+    UserRole userRole = new UserRole();
+    userRole.setUser(user);
+    userRole.setRole(currentRole);
     userRepository.save(user);
     return userMapper.toUserResponse(user);
   }
@@ -99,10 +89,10 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public UserResponse updateAccountStatus(Long id, AccountStatus status, String bannedReason, LocalDateTime bannedAt) {
+  public UserResponse updateAccountStatus(Long id, AccountStatusRequest request) {
     User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setStatus(status);
-    user.setBannedReason(bannedReason);
+    user.setStatus(request.getStatus());
+    user.setBannedReason(request.getBannedReason());
     user.setBannedAt(LocalDateTime.now());
     userRepository.save(user);
     return userMapper.toUserResponse(user);
@@ -110,17 +100,27 @@ public class UserService implements IUserService {
 
   @Override
   public UserResponse updateProfileImage(Long id, Blob profileImage) {
-    User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setProfileImage(profileImage);
-    userRepository.save(user);
-    return userMapper.toUserResponse(user);
+    return null;
   }
 
   @Override
   public UserResponse updateThumbnailImage(Long id, Blob thumbnailImage) {
-    User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setThumbnailImage(thumbnailImage);
-    userRepository.save(user);
-    return userMapper.toUserResponse(user);
+    return null;
   }
+
+//  @Override
+//  public UserResponse updateProfileImage(Long id, Blob profileImage) {
+//    User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
+//    user.setProfileImage(profileImage);
+//    userRepository.save(user);
+//    return userMapper.toUserResponse(user);
+//  }
+
+//  @Override
+//  public UserResponse updateThumbnailImage(Long id, Blob thumbnailImage) {
+//    User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
+//    user.setThumbnailImage(thumbnailImage);
+//    userRepository.save(user);
+//    return userMapper.toUserResponse(user);
+//  }
 }

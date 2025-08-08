@@ -18,16 +18,13 @@ import java.time.LocalDateTime;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
 public class VidSegmentRequest {
 
-  @NotBlank
   @NotNull
   @Size(min = 1, max = 255, message = "Name must be between 1 and 255 characters")
   String name;
 
-  @NotBlank
   @NotNull
   LocalDateTime beginAt;
 
-  @NotBlank
   @NotNull
   LocalDateTime endAt;
 

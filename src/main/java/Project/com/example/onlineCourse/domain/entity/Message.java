@@ -16,26 +16,25 @@ import java.util.List;
 @Setter
 @Table(name = "messages")
 public class Message {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
 
-     String content;
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
+  String content;
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
 
-     Long createdBy;
-     Long updatedBy;
+  Long createdBy;
+  Long updatedBy;
 
-    @ManyToMany(mappedBy = "messages", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<User> user;
+  Long senderId;
+  Long receiverId;
 
-    @ManyToMany
-    @JoinTable(
-            name = "message_receivers",
-            joinColumns = @JoinColumn(name = "message_id"),
-            inverseJoinColumns = @JoinColumn(name = "receiver_id")
-    )
-     List<User> receiverId;
+  @OneToMany(mappedBy = "messages", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<UserMessage> userMessage;
+
+  @ManyToOne
+  @JoinColumn(name = "group_id", nullable = false)
+  Group group;
 
 }

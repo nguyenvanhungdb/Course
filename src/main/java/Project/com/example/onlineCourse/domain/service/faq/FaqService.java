@@ -80,8 +80,8 @@ public class FaqService implements IFaqService {
 
     List<CourseFaq> courseFaqsExits = faqRepository.findCourseFaqByCourseId(courseId);
     Set<Long> courseFaqIds = courseFaqsExits.stream()
-        .map(CourseFaq::getId)
-        .collect(Collectors.toSet());
+            .map(CourseFaq::getId)
+            .collect(Collectors.toSet());
     Course currentCourse = courseRepository.findById(courseId).orElseThrow(() -> new NotFoundException("Course not found"));
 
     List<CourseFaq> courseFaqs = faqRequests.getFaqs().stream().map(faqReq -> {

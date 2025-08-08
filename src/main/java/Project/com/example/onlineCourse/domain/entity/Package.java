@@ -16,20 +16,20 @@ import java.util.List;
 @Setter
 @Table(name = "packages")
 public class Package {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String name;
-     String description;
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
-     int isVip;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String name;
+  String description;
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
+  int isVip;
 
-    @ManyToMany(mappedBy = "packages", cascade = CascadeType.ALL)
-     List<User> users;
+  @OneToMany(mappedBy = "aPackage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<UserPackage> userPackages;
 
-    @OneToOne(mappedBy = "aPackage")
-     Course course;
+  @OneToOne(mappedBy = "aPackage")
+  Course course;
 
 
 }
