@@ -46,6 +46,9 @@ public class User {
   BigDecimal balance;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<RefreshToken> refreshToken;
+
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<Course> courses;
 
   @ManyToOne

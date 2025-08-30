@@ -14,9 +14,9 @@ import Project.com.example.onlineCourse.domain.repository.UserRepository;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.user.UserMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.sql.Blob;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -27,6 +27,7 @@ public class UserService implements IUserService {
   private final UserRepository userRepository;
   private final UserMapper userMapper;
   private final RoleRepository roleRepository;
+  private final PasswordEncoder passwordEncoder;
 
   @Override
   public UserResponse createUser(UserRequest request) {
@@ -34,8 +35,9 @@ public class UserService implements IUserService {
     if (userRepository.existsByEmail(newUser.getEmail())) {
       throw new IllegalArgumentException("Email already exists: " + newUser.getEmail());
     }
+    newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
     newUser.setStatus(AccountStatus.ACTIVE);
-    Role memberRole = roleRepository.findByName("MEMBER")
+    Role memberRole = roleRepository.findByName("ROLE_MEMBER")
             .orElseThrow(() -> new RuntimeException("Role not found"));
     UserRole userRole = new UserRole();
     userRole.setUser(newUser);
@@ -83,7 +85,7 @@ public class UserService implements IUserService {
   @Override
   public UserResponse updatePassword(Long id, String newPassword) {
     User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-    user.setPassword(newPassword);
+    user.setPassword(passwordEncoder.encode(newPassword));
     userRepository.save(user);
     return userMapper.toUserResponse(user);
   }
@@ -99,12 +101,12 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public UserResponse updateProfileImage(Long id, Blob profileImage) {
+  public UserResponse updateProfileImage(Long id, String profileImage) {
     return null;
   }
 
   @Override
-  public UserResponse updateThumbnailImage(Long id, Blob thumbnailImage) {
+  public UserResponse updateThumbnailImage(Long id, String thumbnailImage) {
     return null;
   }
 

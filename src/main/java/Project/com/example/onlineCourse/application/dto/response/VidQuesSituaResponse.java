@@ -12,6 +12,7 @@ import lombok.Setter;
 public class VidQuesSituaResponse {
   Long id;
   String title;
+  String description;
   String colorThumbnail;
   int timeAppear;
   Long lectureVideoId;

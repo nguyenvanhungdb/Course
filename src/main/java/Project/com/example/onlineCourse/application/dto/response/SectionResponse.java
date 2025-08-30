@@ -1,9 +1,10 @@
 package Project.com.example.onlineCourse.application.dto.response;
 
-import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.enums.SectionType;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
+import java.util.List;
 
 @Setter
 @Getter
@@ -15,5 +16,9 @@ public class SectionResponse {
   String name;
   SectionType type;
   int position;
-  Course course;
+  Long courseId;
+  List<Long> lectureQuestionIds;
+  List<Long> lectureVideoIds;
+  List<Long> lectureSlideIds;
+  List<Long> courseNoteIds;
 }

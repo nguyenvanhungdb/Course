@@ -22,8 +22,8 @@ public interface IUserService {
 
   UserResponse updateAccountStatus(Long id, AccountStatusRequest request);
 
-  UserResponse updateProfileImage(Long id, Blob profileImage);
+  UserResponse updateProfileImage(Long id, String profileImage);
 
-  UserResponse updateThumbnailImage(Long id, Blob thumbnailImage);
+  UserResponse updateThumbnailImage(Long id, String thumbnailImage);
 
 }

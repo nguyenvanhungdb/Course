@@ -15,20 +15,19 @@ import java.sql.Blob;
 @Setter
 @Table(name = "notify_courses")
 public class NotifyCourse {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
 
-    @Lob
-     Blob avatar;
-     String title;
-     String text;
+  String avatar;
+  String title;
+  String text;
 
-    @ManyToOne
-    @JoinColumn(name = "author_id")
-     Author author;
+  @ManyToOne
+  @JoinColumn(name = "author_id")
+  Author author;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-     User user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  User user;
 }

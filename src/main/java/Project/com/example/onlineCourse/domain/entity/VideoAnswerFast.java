@@ -16,19 +16,17 @@ import java.sql.Blob;
 @Setter
 @Table(name = "video_answer_fasts")
 public class VideoAnswerFast {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String answer;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String answer;
+  String image;
+  String fileName;
+  String fileType;
+  String downloadUrl;
+  ResultStatus status;
 
-    @Lob
-     Blob image;
-     String fileName;
-     String fileType;
-     String downloadUrl;
-     ResultStatus status;
-
-    @ManyToOne
-    @JoinColumn(name = "video_question_fast_id")
-     VideoQuestionFast videoQuestionFast;
+  @ManyToOne
+  @JoinColumn(name = "video_question_fast_id")
+  VideoQuestionFast videoQuestionFast;
 }

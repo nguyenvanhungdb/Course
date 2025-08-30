@@ -11,6 +11,10 @@ import java.util.List;
 
 @Mapper(componentModel = "spring", uses = {LecVidMapperHelper.class})
 public interface LecVidMapper {
+
+  @Mapping(source = "sectionId", target = "section.id")
+  @Mapping(source = "lectureQuestionId", target = "lectureQuestion.id")
+  @Mapping(source = "lectureSlideId", target = "lectureSlide.id")
   LectureVideo toLectureVideo(LecVidRequest lecVidRequest);
 
   @Mapping(source = "section.id", target = "sectionId")

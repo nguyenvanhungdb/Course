@@ -6,7 +6,7 @@ import Project.com.example.onlineCourse.domain.entity.VideoAnswer1;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.VidQuesSituaRepository;
 import Project.com.example.onlineCourse.domain.repository.VideoAnswer1Repository;
-import Project.com.example.onlineCourse.domain.utils.mapper.helper.VidAnswer1.VidAnswer1Mapper;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.vidAnswer1.VidAnswer1Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

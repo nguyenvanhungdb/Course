@@ -15,8 +15,7 @@ public class LecQuesResponse {
   Long id;
   String question;
 
-  @Lob
-  Blob image;
+  String image;
   String fileName;
   String fileType;
   String downloadUrl;

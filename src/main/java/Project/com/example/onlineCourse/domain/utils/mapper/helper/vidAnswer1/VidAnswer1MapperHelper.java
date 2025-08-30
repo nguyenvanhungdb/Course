@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.utils.mapper.helper.VidAnswer1;
+package Project.com.example.onlineCourse.domain.utils.mapper.helper.vidAnswer1;
 
 import org.springframework.stereotype.Component;
 
