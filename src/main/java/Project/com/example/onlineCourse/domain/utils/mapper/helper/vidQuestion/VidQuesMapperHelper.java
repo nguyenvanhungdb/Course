@@ -5,10 +5,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class VidQuesMapperHelper {
 
-//  @Named("toVideoQuestionSituation1")
-//  public VideoQuestionSituation1 toVideoQuestionSituation1(Long id) {
+//  @Named("toVideoQuestionSituation")
+//  public VideoQuestionSituation toVideoQuestionSituation(Long id) {
 //    if (id == null) return null;
-//    VideoQuestionSituation1 situa = new VideoQuestionSituation1();
+//    VideoQuestionSituation situa = new VideoQuestionSituation();
 //    situa.setId(id);
 //    return situa;
 //  }

@@ -44,8 +44,8 @@ public class VidQuesController {
   }
 
   @GetMapping("/video-question-situation-1/{id}")
-  public ResponseEntity<ApiResponse<Object>> getAllByVideoQuestionSituation1Id(@PathVariable Long id) {
+  public ResponseEntity<ApiResponse<Object>> getAllByVideoQuestionSituationId(@PathVariable Long id) {
     List<VidQuesResponse> responses = vidQuesService.getAllVidQuesBySituationId(id);
-    return responseFactory.successResponseFactory(responses, "get all video questions by videoQuestionSituation1 id success", 200);
+    return responseFactory.successResponseFactory(responses, "get all video questions by videoQuestionSituation id success", 200);
   }
 }

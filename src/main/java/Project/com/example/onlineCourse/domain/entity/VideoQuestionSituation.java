@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.FieldDefaults;
 
 import java.util.List;
 
@@ -13,8 +14,9 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
-@Table(name = "video_question_situations_1")
-public class VideoQuestionSituation1 {
+@FieldDefaults(level = lombok.AccessLevel.PRIVATE)
+@Table(name = "video_question_situations")
+public class VideoQuestionSituation {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
@@ -27,15 +29,13 @@ public class VideoQuestionSituation1 {
   @JoinColumn(name = "lecture_video_question_id")
   LectureVideo lectureVideo;
 
-  @OneToMany(mappedBy = "videoQuestionSituation1", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<VideoAnswer1> videoAnswer1s;
+  @OneToMany(mappedBy = "videoQuestionSituation", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<VideoAnswer> videoAnswers;
 
-  @OneToMany(mappedBy = "videoQuestionSituation1", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "videoQuestionSituation", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<VideoQuestion> videoQuestions;
 
   @ManyToOne
   @JoinColumn(name = "lecture_slide_question_id")
   LectureSlide lectureSlide;
-
-
 }

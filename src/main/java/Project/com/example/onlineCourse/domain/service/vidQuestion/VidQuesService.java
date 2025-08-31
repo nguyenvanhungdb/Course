@@ -46,7 +46,7 @@ public class VidQuesService implements IVidQuesService {
 
   @Override
   public List<VidQuesResponse> getAllVidQuesBySituationId(Long situationId) {
-    List<VideoQuestion> videos = vidQuesRepository.findAllByVideoQuestionSituation1Id(situationId);
+    List<VideoQuestion> videos = vidQuesRepository.findAllByVideoQuestionSituationId(situationId);
     return vidQuesMapper.toVidQuesResponseList(videos);
   }
 
