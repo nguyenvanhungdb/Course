@@ -38,5 +38,6 @@ public class VideoAnswerRequest {
   @NotNull
   int corAnswer;
 
+  @NotNull
   Long videoQuestionSituationId;
 }
