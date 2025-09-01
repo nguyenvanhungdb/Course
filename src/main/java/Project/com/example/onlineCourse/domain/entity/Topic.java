@@ -16,7 +16,6 @@ public class Topic {
   Long id;
 
   String name;
-  String description;
 
   @OneToOne
   @JoinColumn(name = "course_id", nullable = false)
