@@ -5,6 +5,7 @@ import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.VidSegmentResponse;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.videoSegment.VidSegmentService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,13 +26,13 @@ public class VidSegmentController {
   }
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createVidSegment(@RequestBody VidSegmentRequest request) {
+  public ResponseEntity<ApiResponse<Object>> createVidSegment(@RequestBody @Valid VidSegmentRequest request) {
     VidSegmentResponse vidSegmentResponse = vidSegmentService.createVidSegment(request);
     return responseFactory.successResponseFactory(vidSegmentResponse, "create video segment success", 201);
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateVidSegment(@PathVariable Long id, @RequestBody VidSegmentRequest request) {
+  public ResponseEntity<ApiResponse<Object>> updateVidSegment(@PathVariable Long id, @RequestBody @Valid VidSegmentRequest request) {
     VidSegmentResponse vidSegmentResponse = vidSegmentService.updateVidSegment(id, request);
     return responseFactory.successResponseFactory(vidSegmentResponse, "update video segment success", 200);
   }

@@ -5,6 +5,7 @@ import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.LecQuesResponse;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.lecQuesion.LecQuesService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -27,13 +28,13 @@ public class LecQuesController {
   }
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createLecQues(@RequestBody LecQuesRequest request) {
+  public ResponseEntity<ApiResponse<Object>> createLecQues(@RequestBody @Valid LecQuesRequest request) {
     LecQuesResponse lecQuesResponse = lecQuesService.createLecQues(request);
     return responseFactory.successResponseFactory(lecQuesResponse, "create lecture question success", 201);
   }
 
   @PostMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateLecQues(@PathVariable Long id, @RequestBody LecQuesRequest request) {
+  public ResponseEntity<ApiResponse<Object>> updateLecQues(@PathVariable Long id, @RequestBody @Valid LecQuesRequest request) {
     LecQuesResponse lecQuesResponse = lecQuesService.updateLecQues(id, request);
     return responseFactory.successResponseFactory(lecQuesResponse, "update lecture question success", 200);
   }

@@ -5,6 +5,7 @@ import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.LecSlideResponse;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.lecSlide.LecSlideService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -27,13 +28,13 @@ public class LecSlideController {
   }
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createLecSlide(@RequestBody LecSlideRequest request) {
+  public ResponseEntity<ApiResponse<Object>> createLecSlide(@RequestBody @Valid LecSlideRequest request) {
     LecSlideResponse lecSlideResponse = lecSlideService.createLecSlide(request);
     return responseFactory.successResponseFactory(lecSlideResponse, "create lecture slide success", 201);
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateLecSlide(@PathVariable Long id, @RequestBody LecSlideRequest request) {
+  public ResponseEntity<ApiResponse<Object>> updateLecSlide(@PathVariable Long id, @RequestBody @Valid LecSlideRequest request) {
     LecSlideResponse lecSlideResponse = lecSlideService.updateLecSlide(id, request);
     return responseFactory.successResponseFactory(lecSlideResponse, "update lecture slide success", 200);
   }
