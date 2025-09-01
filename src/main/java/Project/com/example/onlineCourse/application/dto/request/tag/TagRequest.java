@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.application.dto.request.Tag;
+package Project.com.example.onlineCourse.application.dto.request.tag;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
