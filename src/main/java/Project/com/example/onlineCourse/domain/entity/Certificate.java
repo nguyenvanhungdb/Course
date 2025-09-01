@@ -20,9 +20,7 @@ public class Certificate {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
   String name;
-
-  @Lob
-  Blob image;
+  String image;
   String fileName;
   String fileType;
   String downloadUrl;

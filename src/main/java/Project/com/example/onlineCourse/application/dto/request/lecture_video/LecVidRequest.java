@@ -41,7 +41,7 @@ public class LecVidRequest {
 
   @NotNull(message = "sectionId must not be null")
   Long sectionId;
-  
-  Long LectureQuestionId;
-  Long LectureSlideId;
+
+  Long lectureQuestionId;
+  Long lectureSlideId;
 }

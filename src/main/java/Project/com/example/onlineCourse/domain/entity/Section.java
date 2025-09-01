@@ -37,12 +37,15 @@ public class Section {
   Course course;
 
   @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  @JsonIgnore
   List<LectureQuestion> lectureQuestions;
 
   @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  @JsonIgnore
   List<LectureSlide> lectureSlides;
 
 
   @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  @JsonIgnore
   List<CourseNote> courseNotes;
 }

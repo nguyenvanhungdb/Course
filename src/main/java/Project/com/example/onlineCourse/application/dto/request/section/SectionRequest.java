@@ -1,6 +1,5 @@
 package Project.com.example.onlineCourse.application.dto.request.section;
 
-import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.enums.SectionType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -27,4 +26,9 @@ public class SectionRequest {
 
   @NotNull(message = "Course ID cannot be null")
   Long courseId;
+
+  Long lectureQuestionId;
+  Long lectureSlideId;
+  Long lectureVideoId;
+  Long courseNoteId;
 }

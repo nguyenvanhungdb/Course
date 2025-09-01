@@ -20,6 +20,6 @@ public class LecVidResponse {
   int duration;
 
   Long sectionId;
-  Long LectureQuestionId;
-  Long LectureSlideId;
+  Long lectureQuestionId;
+  Long lectureSlideId;
 }

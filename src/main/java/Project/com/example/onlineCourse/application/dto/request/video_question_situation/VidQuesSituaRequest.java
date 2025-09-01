@@ -21,6 +21,11 @@ public class VidQuesSituaRequest {
   @Size(min = 1, max = 255, message = "Title must be between 1 and 255 characters")
   String title;
 
+  @NotBlank
+  @NotNull
+  @Size(min = 1, max = 255, message = "Title must be between 1 and 255 characters")
+  String description;
+
   String colorThumbnail;
   int timeAppear;
 
