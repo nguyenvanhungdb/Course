@@ -11,8 +11,12 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
-public class VideoAnswer2Response {
+public class VideoAnswerResponse {
   Long id;
-  String answer;
-  Long videoQuestionId;
+  String question;
+  String description;
+  String answer_1;
+  String answer_2;
+  int corAnswer;
+  Long videoQuestionSituationId;
 }

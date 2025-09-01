@@ -44,7 +44,7 @@ public class LectureSlide {
   List<VideoQuestionFast> videoQuestionFast;
 
   @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<VideoQuestionSituation1> videoQuestionSituation1s;
+  List<VideoQuestionSituation> videoQuestionSituations;
 
   @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<VideoDiscover> videoDiscovers;

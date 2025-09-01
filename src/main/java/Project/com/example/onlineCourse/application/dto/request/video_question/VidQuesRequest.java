@@ -17,9 +17,14 @@ import lombok.experimental.FieldDefaults;
 public class VidQuesRequest {
   @NotBlank
   @NotNull
-  @Size(min = 1, max = 255, message = "Text must be between 1 and 255 characters")
+  @Size(min = 1, max = 255, message = "Question must be between 1 and 255 characters")
   String question;
 
+  @NotBlank
   @NotNull
-  Long vidQuesSitua1Id;
+  @Size(min = 1, max = 255, message = "Answer must be between 1 and 255 characters")
+  String answer;
+
+  @NotNull
+  Long vidQuesSituaId;
 }

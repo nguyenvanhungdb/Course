@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.application.dto.request.video_answer_1;
+package Project.com.example.onlineCourse.application.dto.request.video_answer;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -14,7 +14,7 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
-public class VideoAnswer1Request {
+public class VideoAnswerRequest {
   @NotBlank
   @NotNull
   @Size(min = 1, max = 255, message = "Question must be between 1 and 255 characters")
@@ -38,5 +38,5 @@ public class VideoAnswer1Request {
   @NotNull
   int corAnswer;
 
-  Long videoQuestionSituation1Id;
+  Long videoQuestionSituationId;
 }

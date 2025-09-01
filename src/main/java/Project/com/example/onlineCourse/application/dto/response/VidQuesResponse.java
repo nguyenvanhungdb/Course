@@ -1,6 +1,5 @@
 package Project.com.example.onlineCourse.application.dto.response;
 
-import Project.com.example.onlineCourse.domain.entity.VideoAnswer2;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,6 +14,6 @@ import lombok.experimental.FieldDefaults;
 public class VidQuesResponse {
   Long id;
   String question;
-  Long vidQuesSitua1Id;
-  VideoAnswer2 videoAnswer2;
+  String answer;
+  Long vidQuesSituaId;
 }

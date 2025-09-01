@@ -2,7 +2,7 @@ package Project.com.example.onlineCourse.domain.service.videoQuesSitua;
 
 import Project.com.example.onlineCourse.application.dto.request.video_question_situation.VidQuesSituaRequest;
 import Project.com.example.onlineCourse.application.dto.response.VidQuesSituaResponse;
-import Project.com.example.onlineCourse.domain.entity.VideoQuestionSituation1;
+import Project.com.example.onlineCourse.domain.entity.VideoQuestionSituation;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.LecSlideRepository;
 import Project.com.example.onlineCourse.domain.repository.LecVidRepository;
@@ -24,21 +24,21 @@ public class VidQuesSituaService implements IVidQuesSituaService {
 
   @Override
   public VidQuesSituaResponse getVidQuesSituaById(Long id) {
-    VideoQuestionSituation1 video = vidQuesSituaRepository.findById(id)
+    VideoQuestionSituation video = vidQuesSituaRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Video Question Situation not found"));
     return vidQuesSituaMapper.toVidQuesSituaResponse(video);
   }
 
   @Override
   public VidQuesSituaResponse createVidQuesSitua(VidQuesSituaRequest request) {
-    VideoQuestionSituation1 situation = vidQuesSituaMapper.toVideoQuestionSituation1(request);
+    VideoQuestionSituation situation = vidQuesSituaMapper.toVideoQuestionSituation(request);
     setLectureVideoIfPresent(request, situation);
     setLectureSlideIfPresent(request, situation);
-    VideoQuestionSituation1 saved = vidQuesSituaRepository.save(situation);
+    VideoQuestionSituation saved = vidQuesSituaRepository.save(situation);
     return vidQuesSituaMapper.toVidQuesSituaResponse(saved);
   }
 
-  private void setLectureVideoIfPresent(VidQuesSituaRequest request, VideoQuestionSituation1 situation) {
+  private void setLectureVideoIfPresent(VidQuesSituaRequest request, VideoQuestionSituation situation) {
     Long lectureVideoId = request.getLectureVideoId();
     if (lectureVideoId != null) {
       situation.setLectureVideo(
@@ -48,7 +48,7 @@ public class VidQuesSituaService implements IVidQuesSituaService {
     }
   }
 
-  private void setLectureSlideIfPresent(VidQuesSituaRequest request, VideoQuestionSituation1 situation) {
+  private void setLectureSlideIfPresent(VidQuesSituaRequest request, VideoQuestionSituation situation) {
     Long lectureSlideId = request.getLectureSlideId();
     if (lectureSlideId != null) {
       situation.setLectureSlide(
@@ -58,33 +58,32 @@ public class VidQuesSituaService implements IVidQuesSituaService {
     }
   }
 
-
   @Override
   public VidQuesSituaResponse updateVidQuesSitua(Long id, VidQuesSituaRequest request) {
-    VideoQuestionSituation1 situation = vidQuesSituaRepository.findById(id)
+    VideoQuestionSituation situation = vidQuesSituaRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Video Question Situation not found"));
     setLectureVideoIfPresent(request, situation);
     setLectureSlideIfPresent(request, situation);
-    vidQuesSituaMapper.updateVideoQuestionSituation1FromRequest(request, situation);
+    vidQuesSituaMapper.updateVideoQuestionSituationFromRequest(request, situation);
     return vidQuesSituaMapper.toVidQuesSituaResponse(vidQuesSituaRepository.save(situation));
   }
 
   @Override
   public void deleteVidQuesSitua(Long id) {
-    VideoQuestionSituation1 video = vidQuesSituaRepository.findById(id)
+    VideoQuestionSituation video = vidQuesSituaRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Video Question Situation not found"));
     vidQuesSituaRepository.delete(video);
   }
 
   @Override
   public List<VidQuesSituaResponse> getAllByLectureVideoId(Long lectureVideoId) {
-    List<VideoQuestionSituation1> situations = vidQuesSituaRepository.findAllByLectureVideoId(lectureVideoId);
+    List<VideoQuestionSituation> situations = vidQuesSituaRepository.findAllByLectureVideoId(lectureVideoId);
     return vidQuesSituaMapper.toVidQuesSituaResponseList(situations);
   }
 
   @Override
   public List<VidQuesSituaResponse> getAllByLectureSlideId(Long lectureSlideId) {
-    List<VideoQuestionSituation1> videos = vidQuesSituaRepository.findAllByLectureSlideId(lectureSlideId);
+    List<VideoQuestionSituation> videos = vidQuesSituaRepository.findAllByLectureSlideId(lectureSlideId);
     return vidQuesSituaMapper.toVidQuesSituaResponseList(videos);
   }
 

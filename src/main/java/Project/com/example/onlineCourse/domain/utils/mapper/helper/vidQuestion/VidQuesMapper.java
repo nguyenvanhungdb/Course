@@ -12,16 +12,15 @@ import java.util.List;
 @Mapper(componentModel = "spring", uses = VidQuesMapperHelper.class)
 public interface VidQuesMapper {
 
-  @Mapping(source = "videoQuestionSituation1.id", target = "vidQuesSitua1Id")
-  @Mapping(source = "videoAnswer2", target = "videoAnswer2")
+  @Mapping(source = "videoQuestionSituation.id", target = "vidQuesSituaId")
   VidQuesResponse toVidQuesResponse(VideoQuestion videoQuestion);
 
-  @Mapping(source = "vidQuesSitua1Id", target = "videoQuestionSituation1.id")
+  @Mapping(source = "vidQuesSituaId", target = "videoQuestionSituation.id")
   VideoQuestion toVideoQuestion(VidQuesRequest vidQuesRequest);
 
 
   List<VidQuesResponse> toVidQuesResponseList(List<VideoQuestion> videos);
 
-  @Mapping(source = "vidQuesSitua1Id", target = "videoQuestionSituation1.id")
+  @Mapping(source = "vidQuesSituaId", target = "videoQuestionSituation.id")
   void updateVideoQuestionFromRequest(VidQuesRequest vidQuesRequest, @MappingTarget VideoQuestion videoQuestion);
 }

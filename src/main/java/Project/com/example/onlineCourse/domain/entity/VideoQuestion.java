@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.List;
-
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,16 +16,15 @@ public class VideoQuestion {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
+
   String question;
+  String answer;
 
   @ManyToOne
-  @JoinColumn(name = "vidQuesSitua1_id")
-  VideoQuestionSituation1 videoQuestionSituation1;
+  @JoinColumn(name = "vidQuesSitua_id")
+  VideoQuestionSituation videoQuestionSituation;
 
-  @OneToOne(mappedBy = "videoQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  VideoAnswer2 videoAnswer2;
-
-  @OneToMany(mappedBy = "videoQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<VideoAnswer1> videoAnswer1s;
+//  @OneToMany(mappedBy = "videoQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+//  List<VideoAnswer> videoAnswers;
 }
 

@@ -33,7 +33,7 @@ public class LectureVideo {
   Section section;
 
   @OneToMany(mappedBy = "lectureVideo", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<VideoQuestionSituation1> videoQuestionSituation1List;
+  List<VideoQuestionSituation> videoQuestionSituationList;
 
   @OneToMany(mappedBy = "lectureVideo", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<VideoDiscover> videoDiscovers;
