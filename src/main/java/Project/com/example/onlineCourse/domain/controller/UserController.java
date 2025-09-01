@@ -3,17 +3,15 @@ package Project.com.example.onlineCourse.domain.controller;
 import Project.com.example.onlineCourse.application.dto.request.user.AccountStatusRequest;
 import Project.com.example.onlineCourse.application.dto.request.user.PasswordRequest;
 import Project.com.example.onlineCourse.application.dto.request.user.UserRequest;
+import Project.com.example.onlineCourse.application.dto.request.user.UserRoleRequest;
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.UserResponse;
-import Project.com.example.onlineCourse.domain.entity.User;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.user.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,33 +21,28 @@ public class UserController {
   private final ResponseFactory responseFactory;
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createUser(@RequestBody UserRequest userRequest) {
+  public ResponseEntity<ApiResponse<Object>> createUser(@RequestBody @Valid UserRequest userRequest) {
     UserResponse user = userService.createUser(userRequest);
-    return responseFactory.successResponseFactory(user, "User created successfully", HttpStatus.OK.value());
+    return responseFactory.successResponseFactory(user, "User created successfully", 201);
   }
 
   @GetMapping("/{id}")
   public ResponseEntity<ApiResponse<Object>> getUserById(@PathVariable Long id) {
     UserResponse user = userService.getUserById(id);
-    return responseFactory.successResponseFactory(user, "Get user by id success", HttpStatus.OK.value());
+    return responseFactory.successResponseFactory(user, "Get user by id success", 200);
   }
 
   @PatchMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateTotalUser(@PathVariable Long id, @RequestBody User userUpdate) {
-    UserResponse user = userService.updateTotalUser(id, userUpdate);
-    return responseFactory.successResponseFactory(user, "Update user by id success", HttpStatus.OK.value());
+  public ResponseEntity<ApiResponse<Object>> updateTotalUser(@PathVariable Long id, @RequestBody UserRequest request) {
+    UserResponse user = userService.updateTotalUser(id, request);
+    return responseFactory.successResponseFactory(user, "Update user by id success", 200);
   }
 
-  @PatchMapping("/details/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateDetails(@PathVariable Long id, @RequestBody UserRequest request) {
-    UserResponse user = userService.updateDetails(id, request);
-    return responseFactory.successResponseFactory(user, "Update user details success", HttpStatus.OK.value());
-  }
 
   // TODO: test it when degisn CMS
 //  @GetMapping("/getByEmail")
 //  public ResponseEntity<ApiResponse<Object>> getUserByEmail(@RequestParam String email) {
-//    User user = userService.getUserByEmail(email);
+//    UserResponse user = userService.getUserByEmail(email);
 //    return responseFactory.successResponseFactory(user, "Get user by email success", HttpStatus.OK.value());
 //  }
 
@@ -64,22 +57,23 @@ public class UserController {
 //    User user = userService.removeRole(id, role);
 //    return responseFactory.successResponseFactory(user, "Remove role to user success", HttpStatus.OK.value());
 //  }
-//  @PostMapping("/updateRole/{id}")
-//  public ResponseEntity<ApiResponse<Object>> updateRoles(@PathVariable Long id, @RequestBody RoleUpdateRequest request) {
-//    User user = userService.updateRoles(id, request.getRoles());
-//    return responseFactory.successResponseFactory(user, "Update user roles success", HttpStatus.OK.value());
-//  }
+  @PostMapping("/updateRole/{id}")
+  public ResponseEntity<ApiResponse<Object>> updateRoles(
+          @PathVariable Long id, @RequestBody @Valid UserRoleRequest request) {
+    UserResponse user = userService.updateRoles(id, request);
+    return responseFactory.successResponseFactory(user, "Update user roles success", 200);
+  }
 
   @PostMapping("/password/{id}")
   public ResponseEntity<ApiResponse<Object>> updatePassword(@PathVariable Long id, @RequestBody PasswordRequest request) {
     UserResponse user = userService.updatePassword(id, request.getPassword());
-    return responseFactory.successResponseFactory(user, "Update user password success", HttpStatus.OK.value());
+    return responseFactory.successResponseFactory(user, "Update user password success", 200);
   }
 
   @PostMapping("/status/{id}")
   public ResponseEntity<ApiResponse<Object>> updateAccountStatus(@PathVariable Long id, @RequestBody AccountStatusRequest request) {
-    UserResponse user = userService.updateAccountStatus(id, request.getStatus(), request.getBannedReason(), request.getBannedAt());
-    return responseFactory.successResponseFactory(user, "Update user account status success", HttpStatus.OK.value());
+    UserResponse user = userService.updateAccountStatus(id, request);
+    return responseFactory.successResponseFactory(user, "Update user account status success", 200);
   }
 
   // TODO: test it when set up AWS

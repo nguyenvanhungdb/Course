@@ -12,6 +12,5 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring", uses = FaqMapperHelper.class)
 public interface FaqMapper {
   @Mapping(target = "id", ignore = true)
-//  @Mapping(target = "course", ignore = true)
   CourseFaq toFaq(FaqRequest faqRequest);
 }
