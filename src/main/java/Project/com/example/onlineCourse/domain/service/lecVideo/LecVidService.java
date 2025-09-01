@@ -8,7 +8,7 @@ import Project.com.example.onlineCourse.domain.entity.Section;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.LecVidRepository;
 import Project.com.example.onlineCourse.domain.repository.SectionRepository;
-import Project.com.example.onlineCourse.domain.utils.mapper.helper.LecVideo.LecVidMapper;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.lecVideo.LecVidMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

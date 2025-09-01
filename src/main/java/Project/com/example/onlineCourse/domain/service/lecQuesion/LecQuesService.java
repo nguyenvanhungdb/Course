@@ -7,7 +7,7 @@ import Project.com.example.onlineCourse.domain.entity.Section;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.LecQuesRepository;
 import Project.com.example.onlineCourse.domain.repository.SectionRepository;
-import Project.com.example.onlineCourse.domain.utils.mapper.helper.LecQuestion.LecQuesMapper;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.lecQuestion.LecQuesMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +23,7 @@ public class LecQuesService implements ILecQuesService {
   @Override
   public LecQuesResponse getLecQuesById(Long id) {
     LectureQuestion lectureQuestion = lecQuesRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Lecture Question not found"));
+            .orElseThrow(() -> new NotFoundException("Lecture Question not found"));
     return lecQuesMapper.toLecQuesResponse(lectureQuestion);
   }
 
