@@ -2,7 +2,6 @@ package Project.com.example.onlineCourse.domain.entity;
 
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.GenderStatus;
-import Project.com.example.onlineCourse.domain.enums.RoleStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,7 +9,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.sql.Blob;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -28,42 +26,27 @@ public class User {
   String name;
   String email;
   String password;
-
-  @ElementCollection(fetch = FetchType.EAGER)
-  @Enumerated(EnumType.ORDINAL)
-  @Column(nullable = false)
-  List<RoleStatus> roles;
-
   LocalDate birthDate;
   String address;
   String phoneNumber;
   GenderStatus gender;
   String introduce;
-
-  @Lob
   String profileImage;
-
-  @Lob
   String thumbnailImage;
-
   String job;
-  Long totalFollowers;
   LocalDateTime vipUpdatedAt;
   LocalDateTime vipEndAt;
-  int totalMediaSizeUploaded;
   LocalDateTime learnerOnboardAt;
   LocalDateTime creatorOnboardEndAt;
-  int totalCourse;
-  int totalCourseBasicLearned;
-  int totalCourseProLearned;
-  int totalCourseCertLearned;
-  int totalCourseCompleted;
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
   AccountStatus status;
   LocalDateTime bannedAt;
   String bannedReason;
   BigDecimal balance;
+
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<RefreshToken> refreshToken;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<Course> courses;
@@ -103,26 +86,20 @@ public class User {
   @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<NotifyComment> notifyCommentsSent;
 
-  @ManyToMany(mappedBy = "receivers", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<NotifyComment> notifyCommentsReceived;
+
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<NotiComUser> notiComUsers;
 
   @ManyToOne
   @JoinColumn(name = "course_follow_id")
   CourseFollow courseFollow;
 
-  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<SectionProgress> sectionProgresses;
 
-  @ManyToMany
-  @JoinTable(
-      name = "users_messages",
-      joinColumns = @JoinColumn(name = "sender_id"),
-      inverseJoinColumns = @JoinColumn(name = "message_id")
-  )
-  List<Message> messages;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<UserMessage> userMessages;
 
-  @ManyToMany(mappedBy = "receiverId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<Message> messagesReceived;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<GroupUser> groupUsers;
 
   @OneToMany(mappedBy = "userReportedId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<Report> reports;
@@ -131,7 +108,7 @@ public class User {
   Report report;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<CourseRating> courseRating;
+  List<UserRatingCourse> userRatingCourses;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseNote> courseNote;
@@ -148,16 +125,15 @@ public class User {
   @JoinColumn(name = "lastViewCourse_id")
   Course lastViewCourse;
 
-  @ManyToMany
-  @JoinTable(
-      name = "user_package",
-      joinColumns = @JoinColumn(name = "user_id"),
-      inverseJoinColumns = @JoinColumn(name = "package_id")
-  )
-  List<Package> packages;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<UserPackage> userPackages;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<Order> orders;
 
+  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  UserTotalCourse userTotalCourse;
 
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<UserRole> role;
 }

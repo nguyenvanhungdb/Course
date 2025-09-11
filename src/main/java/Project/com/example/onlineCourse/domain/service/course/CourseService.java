@@ -1,5 +1,8 @@
 package Project.com.example.onlineCourse.domain.service.course;
 
+import Project.com.example.onlineCourse.application.dto.response.CourseResponse;
+import Project.com.example.onlineCourse.domain.entity.Course;
+import Project.com.example.onlineCourse.domain.repository.CourseRepository;
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.domain.entity.*;
 import Project.com.example.onlineCourse.domain.repository.*;
@@ -10,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -76,7 +80,7 @@ public class CourseService implements ICourseService {
     }
 
 
-    // Mapping những trường còn lại...    
+    // Mapping những trường còn lại...
     course.setName(courseRequest.getName());
     course.setDescription(courseRequest.getDescription());
     course.setIsSequential(courseRequest.getIsSequential());
@@ -123,124 +127,41 @@ public class CourseService implements ICourseService {
 //    }
 
   @Override
-  public Course getByCourseId(Long id) {
-    return courseRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("Not found course with id: " + id));
+  public CourseResponse getCourseById(Long id) {
+    Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
+    return courseMapper.toCourseResponse(course);
   }
 
   @Override
-  public List<Course> getCourseByCourseName(String name) {
-    return courseRepository.findByNameContainingIgnoreCase(name);
+  public CourseResponse createCourse(CourseRequest request) {
+    Course course = courseMapper.toCourse(request);
+    course.setCreatedAt(LocalDateTime.now());
+    course.setUpdatedAt(LocalDateTime.now());
+    return courseMapper.toCourseResponse(courseRepository.save(course));
   }
 
   @Override
-  public List<Course> getByIdOrName(Long id, String name) {
-    if (id != null && name != null) {
-      return courseRepository.findByIdOrNameContainingIgnoreCase(id, name);
-    } else if (id != null) {
-      return courseRepository.findById(id).map(List::of).orElse(List.of());
-    } else if (name != null) {
-      return courseRepository.findByNameContainingIgnoreCase(name);
-    } else {
-      return List.of();
-    }
+  public CourseResponse updateCourse(Long id, CourseRequest request) {
+    Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
+    courseMapper.updateCourseFromRequest(request, course);
+    return courseMapper.toCourseResponse(courseRepository.save(course));
   }
 
   @Override
-  public List<Course> getCourseByCourseDescription(String description) {
-    return courseRepository.findByDescriptionContainingIgnoreCase(description);
-  }
-
-//  @Override
-//  public List<Course> getCourseByCourseType(String courseType) {
-//    return courseRepository.findByCourseTypeContainingIgnoreCase(courseType);
-//  }
-
-  @Override
-  public List<Course> getCourseByCourseRating(Double averageRating) {
-    double minRating = Math.floor(averageRating);
-    double maxRating = minRating + 1;
-    if (maxRating > 5) maxRating = 5;
-    return courseRepository.findByAverageRatingBetween(averageRating, maxRating);
+  public void deleteCourse(Long id) {
+    Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
+    courseRepository.delete(course);
   }
 
   @Override
-  public List<Course> getCourseByAuthorId(Long authorId) {
-    return coursesAuthorsRepository.findCoursesByAuthorId(authorId);
-  }
-
-//  @Override
-//  public List<Course> getCourseByAuthorName(String name) {
-//    return courseRepository.findByAuthors_Name(name);
-//  }
-
-  @Override
-  public List<Course> findCourseByAuthorsIdOrNameContainingIgnoreCase(Long id, String name) {
-    if (id != null) {
-      return coursesAuthorsRepository.findCoursesByAuthorId(id);
-    }
-    if (name != null) {
-      return coursesAuthorsRepository.findCoursesByAuthorName(name);
-    }
-    return List.of();
+  public List<CourseResponse> getCourseByName(String name) {
+    List<Course> courses = courseRepository.findByNameContainingIgnoreCase(name);
+    return courseMapper.toCourseResponseList(courses);
   }
 
   @Override
-  public List<Course> getCourseByTag(Long tagId) {
-    return coursesTagsRepository.findCoursesByTagId(tagId);
-  }
-
-  @Override
-  public Course updateCourseAllVariablesById(Long id, Course courseUpdate) {
-    Course course = courseRepository.findById(id).orElseThrow(() -> new NotFoundException("Not found course with id: " + id));
-    course.setName(courseUpdate.getName());
-    course.setDescription(courseUpdate.getDescription());
-    course.setCourseType(courseUpdate.getCourseType());
-    course.setDuration(courseUpdate.getDuration());
-    course.setCopyright(courseUpdate.getCopyright());
-    course.setIsSequential(courseUpdate.getIsSequential());
-    course.setSortIndex(courseUpdate.getSortIndex());
-    course.setPublished(courseUpdate.getPublished());
-    course.setActive(courseUpdate.getActive());
-    course.setCreatedAt(courseUpdate.getCreatedAt());
-    course.setUpdatedAt(courseUpdate.getUpdatedAt());
-    course.setCreatedBy(courseUpdate.getCreatedBy());
-    course.setUpdatedBy(courseUpdate.getUpdatedBy());
-    course.setTotalRating(courseUpdate.getTotalRating());
-    course.setTotalRating5(courseUpdate.getTotalRating5());
-    course.setTotalRating4(courseUpdate.getTotalRating4());
-    course.setTotalRating3(courseUpdate.getTotalRating3());
-    course.setTotalRating2(courseUpdate.getTotalRating2());
-    course.setTotalRating1(courseUpdate.getTotalRating1());
-    course.setAverageRating(courseUpdate.getAverageRating());
-    course.setTotalLearners(courseUpdate.getTotalLearners());
-    course.setTotalSection(courseUpdate.getTotalSection());
-    course.setCountFelling1(courseUpdate.getCountFelling1());
-    course.setCountFelling2(courseUpdate.getCountFelling2());
-    course.setCountFelling3(courseUpdate.getCountFelling3());
-    course.setCountFelling4(courseUpdate.getCountFelling4());
-    course.setCourseRatings(courseUpdate.getCourseRatings());
-    return courseRepository.save(course);
-  }
-
-
-  @Override
-  public List<Course> getCourseByPackageName(String name) {
-    return List.of();
-  }
-
-  @Override
-  public Course getCourseByPackageId(Long id) {
-    return null;
-  }
-
-  @Override
-  public List<Course> getCourseByPackageNameAndPackageId(String name, String id) {
-    return List.of();
-  }
-
-  @Override
-  public List<Course> getCourseByTime(Long createdAt) {
-    return List.of();
+  public List<CourseResponse> getAllCourses() {
+    List<Course> courses = courseRepository.findAll();
+    return courseMapper.toCourseResponseList(courses);
   }
 }

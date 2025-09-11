@@ -1,12 +1,12 @@
 package Project.com.example.onlineCourse.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Blob;
 import java.util.List;
 
 @Entity
@@ -16,29 +16,27 @@ import java.util.List;
 @Setter
 @Table(name = "lecture_questions")
 public class LectureQuestion {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String question;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String question;
+  String image;
+  String fileName;
+  String fileType;
+  String downloadUrl;
+  int miniQuesCorrect;
+  int limitTime;
+  int duration;
 
-    @Lob
-     Blob image;
-     String fileName;
-     String fileType;
-     String downloadUrl;
-     int miniQuesCorrect;
-     int limitTime;
-     int duration;
+  //  String status;
 
-   //  String status;
+  @ManyToOne
+  @JoinColumn(name = "section_id")
+  Section section;
 
-    @ManyToOne
-    @JoinColumn(name = "section_id")
-     Section section;
+  @OneToMany(mappedBy = "lectureQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<Answer> answers;
 
-    @OneToMany(mappedBy = "lectureQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<Answer> answers;
-
-    @OneToMany(mappedBy = "lectureQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-     List<LectureVideo> lectureVideos;
+  @OneToMany(mappedBy = "lectureQuestion", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<LectureVideo> lectureVideos;
 }

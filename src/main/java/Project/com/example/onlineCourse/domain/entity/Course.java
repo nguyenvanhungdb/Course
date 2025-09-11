@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-import java.sql.Blob;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -32,21 +31,10 @@ public class Course {
   LocalDateTime updatedAt;
   Long createdBy;
   Long updatedBy;
-  int totalRating;
-  int totalRating5;
-  int totalRating4;
-  int totalRating3;
-  int totalRating2;
-  int totalRating1;
-  Double averageRating;
   Long totalLearners;
   int totalSection;
-  int countFelling1;
-  int countFelling2;
-  int countFelling3;
-  int countFelling4;
 
-  @Lob
+
   String thumbnail;
   Double rating;
 
@@ -90,15 +78,12 @@ public class Course {
   @JoinColumn(name = "course_follow_id")
   CourseFollow courseFollow;
 
-  @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  SectionProgress sectionProgress;
-
   @JsonIgnore
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseFaq> courseFaqs;
 
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<CourseRating> courseRatings;
+  List<UserRatingCourse> userRatingCourses;
 
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseNote> courseNotes;
@@ -113,4 +98,10 @@ public class Course {
   @OneToOne
   @JoinColumn(name = "package_id")
   Package aPackage;
+
+  @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  CourseRating courseRating;
+
+  @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  CourseFeeling courseFeeling;
 }

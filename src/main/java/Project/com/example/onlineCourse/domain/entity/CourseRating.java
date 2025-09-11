@@ -6,27 +6,26 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
-
 @Entity
-@AllArgsConstructor
-@NoArgsConstructor
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "course_ratings")
 public class CourseRating {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
 
-  @ManyToOne
-  @JoinColumn(name = "user_id")
-  User user;
+  int totalRating;
+  int totalRating5;
+  int totalRating4;
+  int totalRating3;
+  int totalRating2;
+  int totalRating1;
+  Double averageRating;
 
-  @ManyToOne
-  @JoinColumn(name = "course_id")
+  @OneToOne
+  @JoinColumn(name = "course_id", nullable = false)
   Course course;
-
-  Double rating;
-  LocalDateTime createdAt;
 }

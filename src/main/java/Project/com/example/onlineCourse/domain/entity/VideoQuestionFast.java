@@ -6,7 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Blob;
 import java.util.List;
 
 @Entity
@@ -16,32 +15,31 @@ import java.util.List;
 @Setter
 @Table(name = "video_question_fasts")
 public class VideoQuestionFast {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String question;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String question;
 
-    @Lob
-     Blob image;
-     String fileName;
-     String fileType;
-     String downloadUrl;
+  String image;
+  String fileName;
+  String fileType;
+  String downloadUrl;
 
   //   String status;
 
-     String resCorrect;
-     String resFalse;
-     int skipTime;
-     int timeAppear;
+  String resCorrect;
+  String resFalse;
+  int skipTime;
+  int timeAppear;
 
-    @OneToMany(mappedBy = "videoQuestionFast")
-     List<VideoAnswerFast> videoAnswerFast;
+  @OneToMany(mappedBy = "videoQuestionFast")
+  List<VideoAnswerFast> videoAnswerFast;
 
-    @ManyToOne
-    @JoinColumn(name = "lecture_video_id")
-     LectureVideo lectureVideo;
+  @ManyToOne
+  @JoinColumn(name = "lecture_video_id")
+  LectureVideo lectureVideo;
 
-    @ManyToOne
-    @JoinColumn(name = "lecture_slide_id")
-     LectureSlide lectureSlide;
+  @ManyToOne
+  @JoinColumn(name = "lecture_slide_id")
+  LectureSlide lectureSlide;
 }

@@ -1,12 +1,12 @@
 package Project.com.example.onlineCourse.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Blob;
 import java.util.List;
 
 @Entity
@@ -21,17 +21,14 @@ public class LectureSlide {
   Long id;
   String name;
 
-  @Lob
-  Blob layout;
+  String layout;
   String backgroundColor;
 
-  @Lob
-  Blob backgroundImage;
+  String backgroundImage;
 
-  @Lob
   String thumbnailSlide;
   String fileNameBG;
-  String FileTypeBG;
+  String fileTypeBG;
   String downloadUrlBG;
   String fileNameThumb;
   String fileTypeThumb;
@@ -47,7 +44,7 @@ public class LectureSlide {
   List<VideoQuestionFast> videoQuestionFast;
 
   @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<VideoQuestionSituation1> videoQuestionSituation1s;
+  List<VideoQuestionSituation> videoQuestionSituations;
 
   @OneToMany(mappedBy = "lectureSlide", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<VideoDiscover> videoDiscovers;
