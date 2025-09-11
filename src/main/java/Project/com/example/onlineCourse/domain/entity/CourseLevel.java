@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
+
 @Entity
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Getter
@@ -14,12 +16,12 @@ import lombok.experimental.FieldDefaults;
 public class CourseLevel {
   //  Là trình độ của khoá học (cơ bản, nâng cao, chuyên sâu)
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
 
   String name;
   String description;
 
-  @OneToOne
-  @JoinColumn(name = "course_id", nullable = false)
-  Course course;
+  @OneToMany(mappedBy = "courseLevel", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+  List<Course> courses;
 }
