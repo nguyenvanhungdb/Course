@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -15,12 +17,12 @@ public class CourseType {
 //  Là loại nội dung của khoá học (khoá học ngắn or tiêu chuẩn)
 
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
 
   String name;
   String description;
 
-  @OneToOne
-  @JoinColumn(name = "course_id", nullable = false)
-  Course course;
+  @OneToMany(mappedBy = "courseType")
+  List<Course> courses;
 }

@@ -41,10 +41,10 @@ public class User {
   String introduce;
 
   @Lob
-  Blob profileImage;
+  String profileImage;
 
   @Lob
-  Blob thumbnailImage;
+  String thumbnailImage;
 
   String job;
   Long totalFollowers;
@@ -115,9 +115,9 @@ public class User {
 
   @ManyToMany
   @JoinTable(
-          name = "users_messages",
-          joinColumns = @JoinColumn(name = "sender_id"),
-          inverseJoinColumns = @JoinColumn(name = "message_id")
+      name = "users_messages",
+      joinColumns = @JoinColumn(name = "sender_id"),
+      inverseJoinColumns = @JoinColumn(name = "message_id")
   )
   List<Message> messages;
 
@@ -150,9 +150,9 @@ public class User {
 
   @ManyToMany
   @JoinTable(
-          name = "user_package",
-          joinColumns = @JoinColumn(name = "user_id"),
-          inverseJoinColumns = @JoinColumn(name = "package_id")
+      name = "user_package",
+      joinColumns = @JoinColumn(name = "user_id"),
+      inverseJoinColumns = @JoinColumn(name = "package_id")
   )
   List<Package> packages;
 

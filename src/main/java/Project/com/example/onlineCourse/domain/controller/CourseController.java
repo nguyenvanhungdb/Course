@@ -7,6 +7,7 @@ import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.course.CourseService;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.course.CourseMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -14,7 +15,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -28,7 +28,7 @@ public class CourseController {
   private final CourseMapper courseMapper;
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createCourse(@RequestBody CourseRequest req) {
+  public ResponseEntity<ApiResponse<Object>> createCourse(@Valid @RequestBody CourseRequest req) {
     Course course = courseService.create(req);
     CourseResponse courseResponse = courseMapper.toCourseResponse(course);
     return responseFactory.successResponseFactory(courseResponse, "create success", HttpStatus.CREATED.value());

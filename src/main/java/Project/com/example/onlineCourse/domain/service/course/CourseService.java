@@ -25,6 +25,7 @@ public class CourseService implements ICourseService {
   private final CourseMapper courseMapper;
   private final CourseTypeRepository courseTypeRepository;
   private final CoursesTagsRepository coursesTagsRepository;
+  private final TagRepository tagRepository;
 
   //  thêm transactional để quản lý việc lỗi ở bất cứ step nào sẽ rollback data ở DB
   @Transactional
@@ -32,17 +33,20 @@ public class CourseService implements ICourseService {
   public Course create(CourseRequest courseRequest) {
     Course course = courseMapper.toCourse(courseRequest);
 
+    // 1. kiểm tra course type
     if (courseRequest.getCourseTypeId() != null) {
       CourseType courseType = courseTypeRepository.findById(courseRequest.getCourseTypeId())
-          .orElseThrow(() -> new RuntimeException("CourseType not found"));
+          .orElseThrow(() -> new NotFoundException("CourseType not found"));
       course.setCourseType(courseType);
     }
+
+    // 2. kiểm tra course level
     if (courseRequest.getCourseLevelId() != null) {
-      CourseLevel courseLevel = courseLevelRepository.findById(courseRequest.getCourseLevelId()).orElseThrow(() -> new RuntimeException("CourseLevel not found"));
+      CourseLevel courseLevel = courseLevelRepository.findById(courseRequest.getCourseLevelId()).orElseThrow(() -> new NotFoundException("CourseLevel not found"));
       course.setCourseLevel(courseLevel);
     }
 
-//    tạo data vào trong bảng trung gian CoursesAuthors
+    // 4.   tạo data vào trong bảng trung gian CoursesAuthors
     if (courseRequest.getAuthorIds() != null) {
       List<Author> authors = authorRepository.findAllById(courseRequest.getAuthorIds());
       List<CoursesAuthors> coursesAuthors = authors.stream().map(author -> {
@@ -55,6 +59,27 @@ public class CourseService implements ICourseService {
 
       course.setCoursesAuthors(coursesAuthors);
     }
+
+    // 5. Tạo data vào trong bảng trung gian CoursesTags
+    if (courseRequest.getTagIds() == null || courseRequest.getTagIds().isEmpty()) {
+      throw new NotFoundException("AuthorIds not found or not empty");
+    } else {
+      List<Tag> tags = tagRepository.findAllById(courseRequest.getTagIds());
+      List<CoursesTags> coursesTags = tags.stream().map(tag -> {
+        CoursesTags ct = new CoursesTags();
+        ct.setCourse(course);
+        ct.setTag(tag);
+        return ct;
+      }).collect(Collectors.toList());
+
+      course.setCoursesTags(coursesTags);
+    }
+
+
+    // Mapping những trường còn lại...    
+    course.setName(courseRequest.getName());
+    course.setDescription(courseRequest.getDescription());
+    course.setIsSequential(courseRequest.getIsSequential());
 
     return courseRepository.save(course);
   }
@@ -69,7 +94,7 @@ public class CourseService implements ICourseService {
 
   @Override
   public Course updateById(Long id, CourseRequest courseRequest) {
-    Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found by id:" + id));
+    Course course = courseRepository.findById(id).orElseThrow(() -> new NotFoundException("Course not found by id:" + id));
     course.setName(courseRequest.getName());
     return courseRepository.save(course);
   }

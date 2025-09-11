@@ -27,8 +27,8 @@ public interface IUserService {
 
   UserResponse updateAccountStatus(Long id, AccountStatus status, String bannedReason, LocalDateTime bannedAt);
 
-  UserResponse updateProfileImage(Long id, Blob profileImage);
+  UserResponse updateProfileImage(Long id, String profileImage);
 
-  UserResponse updateThumbnailImage(Long id, Blob thumbnailImage);
+  UserResponse updateThumbnailImage(Long id, String thumbnailImage);
 
 }

@@ -109,7 +109,7 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public UserResponse updateProfileImage(Long id, Blob profileImage) {
+  public UserResponse updateProfileImage(Long id, String profileImage) {
     User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
     user.setProfileImage(profileImage);
     userRepository.save(user);
@@ -117,7 +117,7 @@ public class UserService implements IUserService {
   }
 
   @Override
-  public UserResponse updateThumbnailImage(Long id, Blob thumbnailImage) {
+  public UserResponse updateThumbnailImage(Long id, String thumbnailImage) {
     User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found with id: " + id));
     user.setThumbnailImage(thumbnailImage);
     userRepository.save(user);
