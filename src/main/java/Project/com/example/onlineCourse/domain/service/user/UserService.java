@@ -2,11 +2,8 @@ package Project.com.example.onlineCourse.domain.service.user;
 
 import Project.com.example.onlineCourse.application.dto.request.user.AccountStatusRequest;
 import Project.com.example.onlineCourse.application.dto.request.user.UserRequest;
-import Project.com.example.onlineCourse.application.dto.request.user.UserRoleRequest;
 import Project.com.example.onlineCourse.application.dto.response.UserResponse;
-import Project.com.example.onlineCourse.domain.entity.Role;
 import Project.com.example.onlineCourse.domain.entity.User;
-import Project.com.example.onlineCourse.domain.entity.UserRole;
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.RoleRepository;
@@ -18,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Slf4j

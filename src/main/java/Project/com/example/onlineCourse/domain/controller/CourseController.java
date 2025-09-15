@@ -3,46 +3,32 @@ package Project.com.example.onlineCourse.domain.controller;
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.CourseResponse;
+import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
 import Project.com.example.onlineCourse.domain.service.course.CourseService;
-import jakarta.validation.Valid;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.course.CourseMapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("${api.prefix}/courses")
 public class CourseController {
+  final CourseService courseService;
   private final ResponseFactory responseFactory;
-  private final CourseService courseService;
-
-
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> getCourseById(@PathVariable Long id) {
-    CourseResponse response = courseService.getCourseById(id);
-    return responseFactory.successResponseFactory(response, "get course by id success", 200);
-  }
-
-  @GetMapping("")
-  public ResponseEntity<ApiResponse<Object>> getAllCourses() {
-    List<CourseResponse> responses = courseService.getAllCourses();
-    return responseFactory.successResponseFactory(responses, "get all courses success", 200);
-  }
+  private final CourseMapper courseMapper;
 
   @PostMapping("")
-  public ResponseEntity<ApiResponse<Object>> createCourse(@RequestBody @Valid CourseRequest request) {
-    CourseResponse response = courseService.createCourse(request);
-    return responseFactory.successResponseFactory(response, "create course success", 201);
-  }
-
-  @PutMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> updateCourse(@PathVariable Long id, @RequestBody @Valid CourseRequest request) {
-    CourseResponse response = courseService.updateCourse(id, request);
-    return responseFactory.successResponseFactory(response, "update course success", 200);
+  public ResponseEntity<ApiResponse<Object>> createCourse(@RequestBody CourseRequest req) {
+    Course course = courseService.create(req);
+    CourseResponse courseResponse = courseMapper.toCourseResponse(course);
+    return responseFactory.successResponseFactory(courseResponse, "create success", HttpStatus.CREATED.value());
   }
 
   @DeleteMapping("/{id}")

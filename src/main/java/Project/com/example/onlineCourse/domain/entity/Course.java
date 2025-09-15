@@ -41,13 +41,16 @@ public class Course {
   @OneToOne(mappedBy = "course", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
   Certificate certificate;
 
-  @OneToOne(mappedBy = "course", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+  @ManyToOne()
+  @JoinColumn(name = "course_type_id")
   CourseType courseType;
 
-  @OneToOne(mappedBy = "course", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+  @ManyToOne()
+  @JoinColumn(name = "course_level_id")
   CourseLevel courseLevel;
 
-  @OneToOne(mappedBy = "course", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+  @ManyToOne()
+  @JoinColumn(name = "topic_id")
   Topic topic;
 
   @ManyToOne

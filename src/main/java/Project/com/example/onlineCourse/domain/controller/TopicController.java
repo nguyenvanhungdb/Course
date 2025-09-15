@@ -4,11 +4,11 @@ import Project.com.example.onlineCourse.application.dto.request.topic.TopicReque
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.TopicResponse;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
-import Project.com.example.onlineCourse.domain.service.topic.TopicService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import Project.com.example.onlineCourse.domain.service.topic.TopicService;
 
 @RestController
 @RequiredArgsConstructor
@@ -40,5 +40,6 @@ public class TopicController {
     topicService.deleteTopic(id);
     return responseFactory.successResponseFactory(null, "delete topic success", 200);
   }
+
 
 }

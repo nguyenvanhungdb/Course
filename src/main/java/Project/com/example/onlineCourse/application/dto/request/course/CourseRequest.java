@@ -1,61 +1,53 @@
 package Project.com.example.onlineCourse.application.dto.request.course;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import java.sql.Blob;
+import java.util.List;
 
-@Getter
-@Setter
-@AllArgsConstructor
+@Data
 @NoArgsConstructor
-@FieldDefaults(level = lombok.AccessLevel.PRIVATE)
+@AllArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class CourseRequest {
-
-  @NotNull
-  @Size(min = 1, max = 255, message = "Name must be between 1 and 255 characters")
+  @NotBlank
+  @Size(min = 1, max = 255, message = "Course name must be between 1 and 155 characters")
   String name;
 
-  @NotNull
-  @Size(min = 1, max = 1000, message = "Name must be between 1 and 255 characters")
+  @NotBlank
+  @Size(min = 1, max = 255, message = "Course name must be between 1 and 155 characters")
   String description;
 
-  int duration;
-  String copyright;
-  int isSequential;
-  int sortIndex;
-  int published;
-  int active;
-  LocalDateTime createdAt;
-  LocalDateTime updatedAt;
-
+  @NotNull
+  Long courseTypeId;
 
   @NotNull
-  Long createdBy;
-  Long updatedBy;
-  String thumbnail;
+  Long courseLevelId;
 
-//  Long certificateId;
-//  Long courseTypeId;
-//  Long courseLevelId;
-//  Long topicId;
-//  Long userId;
-//  List<Long> sectionId;
-//  List<Long> courseAuthorId;
-//  Long courseTagId;
-//  List<Long> userCourseFollowId;
-//  Long commentId;
-//  Long courseFollowId;
-//  List<Long> courseFagId;
-//  List<Long> userRatingCourseId;
-//  List<Long> courseNoteId;
-//  Long userCourseId;
-//  List<Long> packageId;
-//  Long courseRatingId;
-//  Long courseFeelingId;
+  @NotNull(message = "Author IDs cannot be null")
+  List<Long> authorIds;
+
+  @NotNull(message = "tag IDs cannot be null")
+  List<Long> tagIds;
+
+  List<Long> faqIds;
+
+  @NotNull(message = "topic IDs cannot be null")
+  List<Long> topicIds;
+
+  @NotNull(message = "isSequential cannot be null")
+  int isSequential;
+  BigDecimal price;
+  String thumbnail;
+  int duration;
+  int averageRating;
 }
