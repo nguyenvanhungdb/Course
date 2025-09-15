@@ -12,7 +12,9 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @Table(name = "topics")
 public class Topic {
+  
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
 
   String name;

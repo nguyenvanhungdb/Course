@@ -32,7 +32,7 @@ public class VideoQuestionFast {
   int skipTime;
   int timeAppear;
 
-  @OneToMany(mappedBy = "videoQuestionFast")
+  @OneToMany(mappedBy = "videoQuestionFast", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<VideoAnswerFast> videoAnswerFast;
 
   @ManyToOne

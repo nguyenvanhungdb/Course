@@ -41,6 +41,7 @@ public class AuthorController {
     return responseFactory.successResponseFactory(null, "delete author success", 200);
   }
 
+  //TODO: get all authors by course id, need to check carefully
   @GetMapping("/course/{id}")
   public ResponseEntity<ApiResponse<Object>> getAllAuthorByCourseId(@PathVariable Long id) {
     AuthorResponse response = authorService.getAuthorById(id);

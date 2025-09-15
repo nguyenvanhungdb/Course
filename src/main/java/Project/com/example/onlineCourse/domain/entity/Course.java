@@ -58,7 +58,7 @@ public class Course {
   List<Section> sections;
 
   @JsonIgnore
-  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
   List<CoursesAuthors> coursesAuthors;
 
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -79,11 +79,11 @@ public class Course {
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseFaq> courseFaqs;
 
-  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<UserRatingCourse> userRatingCourses;
+//  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+//  List<UserRatingCourse> userRatingCourses;
 
-  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  List<CourseNote> courseNotes;
+//  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+//  List<CourseNote> courseNotes;
 
   @ManyToOne
   @JoinColumn(name = "userCourse_id")
@@ -100,5 +100,5 @@ public class Course {
   CourseRating courseRating;
 
   @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  CourseFeeling courseFeeling;
+  CourseFeedback courseFeedback;
 }

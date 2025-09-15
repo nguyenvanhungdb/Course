@@ -28,7 +28,7 @@ public class Section {
   int position;
 
   @JsonIgnore
-  @OneToMany(mappedBy = "section")
+  @OneToMany(mappedBy = "section", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<LectureVideo> lectureVideos;
 
   @ManyToOne

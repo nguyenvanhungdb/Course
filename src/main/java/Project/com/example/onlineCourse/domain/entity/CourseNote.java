@@ -15,24 +15,24 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "course_notes")
 public class CourseNote {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String title;
-     String text;
-     int timeCourse;
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String title;
+  String text;
+  int timeCourse;
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
 
-    @ManyToOne
-    @JoinColumn(name = "course_id")
-     Course course;
+//    @ManyToOne
+//    @JoinColumn(name = "course_id")
+//     Course course;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-     User user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  User user;
 
-    @ManyToOne
-    @JoinColumn(name = "section_id")
-     Section section;
+  @ManyToOne
+  @JoinColumn(name = "section_id")
+  Section section;
 }

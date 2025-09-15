@@ -10,17 +10,19 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@Table(name = "course_feelings")
-public class CourseFeeling {
+@Table(name = "course_feedbacks")
+public class CourseFeedback {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
-  int countFelling1;
-  int countFelling2;
-  int countFelling3;
-  int countFelling4;
+
+  int rating;
 
   @OneToOne
   @JoinColumn(name = "course_id", nullable = false)
   Course course;
+
+  @OneToOne
+  @JoinColumn(name = "user_id", nullable = false)
+  User user;
 }

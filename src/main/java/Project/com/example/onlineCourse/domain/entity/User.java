@@ -86,14 +86,12 @@ public class User {
   @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<NotifyComment> notifyCommentsSent;
 
-
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<NotiComUser> notiComUsers;
 
   @ManyToOne
   @JoinColumn(name = "course_follow_id")
   CourseFollow courseFollow;
-
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<UserMessage> userMessages;
@@ -107,8 +105,8 @@ public class User {
   @OneToOne(mappedBy = "targetId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   Report report;
 
-  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<UserRatingCourse> userRatingCourses;
+//  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+//  List<UserRatingCourse> userRatingCourses;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseNote> courseNote;

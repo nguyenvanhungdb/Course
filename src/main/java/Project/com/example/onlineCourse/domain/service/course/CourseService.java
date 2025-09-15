@@ -2,7 +2,9 @@ package Project.com.example.onlineCourse.domain.service.course;
 
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.application.dto.response.CourseResponse;
+import Project.com.example.onlineCourse.domain.entity.Author;
 import Project.com.example.onlineCourse.domain.entity.Course;
+import Project.com.example.onlineCourse.domain.entity.CoursesAuthors;
 import Project.com.example.onlineCourse.domain.repository.CourseRepository;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.course.CourseMapper;
 import lombok.RequiredArgsConstructor;
@@ -28,12 +30,21 @@ public class CourseService implements ICourseService {
     Course course = courseMapper.toCourse(request);
     course.setCreatedAt(LocalDateTime.now());
     course.setUpdatedAt(LocalDateTime.now());
+
+    Author author = new Author();
+    CoursesAuthors ca = new CoursesAuthors();
+    ca.setCourse(course);
+    ca.setAuthor(author);
     return courseMapper.toCourseResponse(courseRepository.save(course));
   }
 
   @Override
   public CourseResponse updateCourse(Long id, CourseRequest request) {
     Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
+    Author author = new Author();
+    CoursesAuthors ca = new CoursesAuthors();
+    ca.setCourse(course);
+    ca.setAuthor(author);
     courseMapper.updateCourseFromRequest(request, course);
     return courseMapper.toCourseResponse(courseRepository.save(course));
   }
