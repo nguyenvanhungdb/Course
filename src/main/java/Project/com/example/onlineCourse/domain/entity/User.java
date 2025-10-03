@@ -48,9 +48,6 @@ public class User {
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<RefreshToken> refreshToken;
 
-  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<Course> courses;
-
   @ManyToOne
   @JoinColumn(name = "district_id")
   District district;
@@ -73,10 +70,6 @@ public class User {
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<Certificate> certificates;
 
-  @ManyToOne
-  @JoinColumn(name = "user_id")
-  UserCourseFollow userCourseFollows;
-
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<Comment> comments;
 
@@ -89,9 +82,8 @@ public class User {
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<NotiComUser> notiComUsers;
 
-  @ManyToOne
-  @JoinColumn(name = "course_follow_id")
-  CourseFollow courseFollow;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<CourseFollow> courseFollows;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<UserMessage> userMessages;
@@ -105,15 +97,11 @@ public class User {
   @OneToOne(mappedBy = "targetId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   Report report;
 
-//  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-//  List<UserRatingCourse> userRatingCourses;
-
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseNote> courseNote;
 
-  @ManyToOne
-  @JoinColumn(name = "user_course_id")
-  UserCourse userCourse;
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<UserCourse> userCourses;
 
   @ManyToOne
   @JoinColumn(name = "province_id")
@@ -134,4 +122,7 @@ public class User {
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<UserRole> role;
+
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+  List<CourseFeedback> courseFeedbacks;
 }

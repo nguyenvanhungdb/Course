@@ -1,10 +1,8 @@
 package Project.com.example.onlineCourse.domain.enums;
 
 import com.fasterxml.jackson.annotation.JsonValue;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-@AllArgsConstructor
 @Getter
 public enum TransactionStatus {
   PENDING(0),
@@ -15,7 +13,11 @@ public enum TransactionStatus {
   REFUNDED(5),
   PROCESSING(6);
 
-  final int value;
+  private final int value;
+
+  TransactionStatus(int value) {
+    this.value = value;
+  }
 
   @JsonValue
   public int toValue() {

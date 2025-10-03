@@ -28,7 +28,4 @@ public class VideoAnswer {
   @JoinColumn(name = "vid_ques_id")
   VideoQuestionSituation videoQuestionSituation;
 
-//  @ManyToOne
-//  @JoinColumn(name = "video_question_id")
-//  VideoQuestion videoQuestion;
 }

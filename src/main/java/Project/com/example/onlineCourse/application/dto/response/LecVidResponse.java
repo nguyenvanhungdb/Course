@@ -1,5 +1,6 @@
 package Project.com.example.onlineCourse.application.dto.response;
 
+import Project.com.example.onlineCourse.domain.enums.VideoStatus;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -18,6 +19,7 @@ public class LecVidResponse {
   String downloadUrl;
   int position;
   int duration;
+  VideoStatus status;
 
   Long sectionId;
   Long lectureQuestionId;

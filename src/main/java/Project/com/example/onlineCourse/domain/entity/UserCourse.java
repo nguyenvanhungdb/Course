@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -16,17 +15,17 @@ import java.util.List;
 @Setter
 @Table(name = "user_courses")
 public class UserCourse {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
 
-    @OneToMany(mappedBy = "userCourse", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<User> user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  User user;
 
-    @OneToMany(mappedBy = "userCourse", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<Course> course;
+  @ManyToOne
+  @JoinColumn(name = "course_id")
+  Course course;
 
-     LocalDateTime enrolledAt;
-
-   //  String status;
+  LocalDateTime enrolledAt;
 }

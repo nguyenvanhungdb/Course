@@ -16,19 +16,20 @@ import java.time.LocalDateTime;
 @Setter
 @Table(name = "comment_reactions")
 public class CommentReaction {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "comment_id")
-     Comment comment;
+  @ManyToOne
+  @JoinColumn(name = "comment_id")
+  Comment comment;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-     User user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  User user;
 
-     ReactionStatus reaction;
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
+  ReactionStatus reaction;
+
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
 }

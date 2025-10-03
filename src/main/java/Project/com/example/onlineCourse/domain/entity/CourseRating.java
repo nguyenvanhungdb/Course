@@ -28,4 +28,5 @@ public class CourseRating {
   @OneToOne
   @JoinColumn(name = "course_id", nullable = false)
   Course course;
+
 }

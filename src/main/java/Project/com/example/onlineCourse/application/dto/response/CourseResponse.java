@@ -31,24 +31,10 @@ public class CourseResponse {
   Long totalLearners;
   int totalSection;
   String thumbnail;
-  Double rating;
 
-  Long certificateId;
   Long courseTypeId;
   Long courseLevelId;
   Long topicId;
-  Long userId;
-  List<Long> sectionId;
-  List<Long> courseAuthorId;
-  Long courseTagId;
-  List<Long> userCourseFollowId;
-  Long commentId;
-  Long courseFollowId;
-  List<Long> courseFagId;
-  List<Long> userRatingCourseId;
-  List<Long> courseNoteId;
-  Long userCourseId;
+  List<Long> userId;
   List<Long> packageId;
-  Long courseRatingId;
-  Long courseFeelingId;
 }

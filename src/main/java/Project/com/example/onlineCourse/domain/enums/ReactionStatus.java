@@ -1,10 +1,8 @@
 package Project.com.example.onlineCourse.domain.enums;
 
 import com.fasterxml.jackson.annotation.JsonValue;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-@AllArgsConstructor
 @Getter
 public enum ReactionStatus {
   LIKE(0),
@@ -14,7 +12,11 @@ public enum ReactionStatus {
   WOW(4),
   ANGRY(5);
 
-  final int value;
+  private final int value;
+
+  ReactionStatus(int value) {
+    this.value = value;
+  }
 
   @JsonValue
   public int toValue() {

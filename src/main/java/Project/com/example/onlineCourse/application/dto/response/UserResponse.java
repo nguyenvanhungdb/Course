@@ -14,6 +14,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
 public class UserResponse {
+  Long id;
   String name;
   String email;
   LocalDate birthDate;

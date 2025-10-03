@@ -1,6 +1,6 @@
 package Project.com.example.onlineCourse.domain.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import Project.com.example.onlineCourse.domain.enums.VideoStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,6 +27,10 @@ public class LectureVideo {
   String downloadUrl;
   int position;
   int duration;
+
+  @Enumerated(EnumType.ORDINAL)
+  VideoStatus status;
+
 
   @ManyToOne
   @JoinColumn(name = "section_id")

@@ -3,10 +3,12 @@ package Project.com.example.onlineCourse.domain.utils.mapper.helper.course;
 import Project.com.example.onlineCourse.domain.entity.CourseFaq;
 import Project.com.example.onlineCourse.domain.entity.CoursesTags;
 import Project.com.example.onlineCourse.domain.entity.Section;
+import Project.com.example.onlineCourse.domain.entity.UserCourse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Named;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Mapper(componentModel = "spring")
@@ -40,6 +42,14 @@ public class CourseMapperHelper {
             .map(ct -> ct.getId())
             .distinct() // nếu cần loại trùng
             .toList();
+  }
+
+  @Named("mapUserIds")
+  public List<Long> mapUserIds(List<UserCourse> userCourses) {
+    if (userCourses == null || userCourses.isEmpty()) return List.of();
+    return userCourses.stream()
+            .map(userCourse -> userCourse.getUser().getId())
+            .collect(Collectors.toList());
   }
 
 }

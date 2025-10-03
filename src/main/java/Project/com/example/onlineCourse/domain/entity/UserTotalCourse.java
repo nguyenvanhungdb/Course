@@ -19,6 +19,7 @@ public class UserTotalCourse {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
+
   int totalMediaSizeUploaded;
   int totalCourse;
   int totalCourseBasicLearned;

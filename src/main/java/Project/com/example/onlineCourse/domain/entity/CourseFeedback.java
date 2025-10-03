@@ -15,14 +15,15 @@ public class CourseFeedback {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
-
   int rating;
 
-  @OneToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "course_id", nullable = false)
   Course course;
 
-  @OneToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "user_id", nullable = false)
   User user;
+
+
 }

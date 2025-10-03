@@ -1,7 +1,6 @@
 package Project.com.example.onlineCourse.application.dto.request.course;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
@@ -11,7 +10,6 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 import java.math.BigDecimal;
-import java.sql.Blob;
 import java.util.List;
 
 @Data
@@ -27,19 +25,21 @@ public class CourseRequest {
   @Size(min = 1, max = 255, message = "Course name must be between 1 and 155 characters")
   String description;
 
-  @NotNull
-  Long courseTypeId;
+  Long createBy;
 
-  @NotNull
-  Long courseLevelId;
+//  @NotNull
+//  Long courseTypeId;
+//
+//  @NotNull
+//  Long courseLevelId;
 
   @NotNull(message = "Author IDs cannot be null")
   List<Long> authorIds;
 
-  @NotNull(message = "tag IDs cannot be null")
-  List<Long> tagIds;
+//  @NotNull(message = "tag IDs cannot be null")
+//  List<Long> tagIds;
 
-  List<Long> faqIds;
+//  List<Long> faqIds;
 
   @NotNull(message = "topic IDs cannot be null")
   List<Long> topicIds;

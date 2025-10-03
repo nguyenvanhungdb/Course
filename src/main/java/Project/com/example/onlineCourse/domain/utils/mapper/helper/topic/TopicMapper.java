@@ -10,10 +10,10 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring", uses = TopicMapperHelper.class)
 public interface TopicMapper {
 
-  @Mapping(source = "course.id", target = "courseId")
+  @Mapping(source = "course", target = "courseIds", qualifiedByName = "mapCoursesToIds")
   TopicResponse toTopicResponse(Topic topic);
 
-  @Mapping(source = "courseId", target = "course.id")
+  @Mapping(source = "courseIds", target = "course", qualifiedByName = "mapCourseIdsToCourses")
   Topic toTopic(TopicRequest request);
 
   void updateTopicFromRequest(TopicRequest request, @MappingTarget Topic topic);

@@ -24,10 +24,6 @@ public class CourseNote {
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
 
-//    @ManyToOne
-//    @JoinColumn(name = "course_id")
-//     Course course;
-
   @ManyToOne
   @JoinColumn(name = "user_id")
   User user;

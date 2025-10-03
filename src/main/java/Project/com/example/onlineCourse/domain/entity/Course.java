@@ -33,10 +33,7 @@ public class Course {
   Long updatedBy;
   Long totalLearners;
   int totalSection;
-
-
   String thumbnail;
-  Double rating;
 
   @OneToOne(mappedBy = "course", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
   Certificate certificate;
@@ -67,30 +64,19 @@ public class Course {
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<CoursesTags> coursesTags;
 
-  @ManyToOne
-  @JoinColumn(name = "user_course_follow_id")
-  UserCourseFollow userCourseFollows;
 
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<Comment> comments;
 
-  @ManyToOne
-  @JoinColumn(name = "course_follow_id")
-  CourseFollow courseFollow;
+  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<CourseFollow> courseFollows;
 
   @JsonIgnore
   @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   List<CourseFaq> courseFaqs;
 
-//  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-//  List<UserRatingCourse> userRatingCourses;
-
-//  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-//  List<CourseNote> courseNotes;
-
-  @ManyToOne
-  @JoinColumn(name = "userCourse_id")
-  UserCourse userCourse;
+  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<UserCourse> userCourses;
 
   @OneToMany(mappedBy = "lastViewCourse")
   List<User> userLastViewCourses;
@@ -102,6 +88,6 @@ public class Course {
   @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   CourseRating courseRating;
 
-  @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-  CourseFeedback courseFeedback;
+  @OneToMany(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+  List<CourseFeedback> courseFeedbacks;
 }

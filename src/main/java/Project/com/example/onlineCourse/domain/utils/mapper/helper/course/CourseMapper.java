@@ -4,6 +4,7 @@ import Project.com.example.onlineCourse.application.dto.request.course.CourseReq
 import Project.com.example.onlineCourse.application.dto.response.CourseResponse;
 import Project.com.example.onlineCourse.domain.entity.Course;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import java.util.List;
@@ -29,6 +30,7 @@ public interface CourseMapper {
 //  @Mapping(source = "coursesTags", target = "courseTagId", qualifiedByName = "mapTagIds")
 //  @Mapping(source = "userCourseFollow.id", target = "userCourseFollowId")
 //  @Mapping(source = "package.id", target = "packageId")
+  @Mapping(source = "userCourses", target = "userId", qualifiedByName = "mapUserIds")
   CourseResponse toCourseResponse(Course course);
 
 

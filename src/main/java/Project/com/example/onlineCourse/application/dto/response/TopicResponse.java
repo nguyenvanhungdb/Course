@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
+
 @Data
 @RequiredArgsConstructor
 @AllArgsConstructor
@@ -13,5 +15,5 @@ public class TopicResponse {
   Long id;
   String name;
   String description;
-  Long courseId;
+  List<Long> courseIds;
 }

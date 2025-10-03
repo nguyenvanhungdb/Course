@@ -5,10 +5,13 @@ import Project.com.example.onlineCourse.application.dto.request.lecture_video.Vi
 import Project.com.example.onlineCourse.application.dto.response.LecVidResponse;
 import Project.com.example.onlineCourse.domain.entity.LectureVideo;
 import Project.com.example.onlineCourse.domain.entity.Section;
+import Project.com.example.onlineCourse.domain.enums.VideoStatus;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.LecVidRepository;
 import Project.com.example.onlineCourse.domain.repository.SectionRepository;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.lecVideo.LecVidMapper;
+import Project.com.example.onlineCourse.infrastructure.dto.LectureVideoEvent;
+import Project.com.example.onlineCourse.infrastructure.service.LectureVideoProducer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +23,7 @@ public class LecVidService implements ILecVidService {
   private final LecVidRepository lecVidRepository;
   private final LecVidMapper lecVidMapper;
   private final SectionRepository sectionRepository;
+  private final LectureVideoProducer lectureVideoProducer;
 
   @Override
   public LecVidResponse create(LecVidRequest request) {
@@ -27,6 +31,16 @@ public class LecVidService implements ILecVidService {
             .orElseThrow(() -> new NotFoundException("Section not found"));
     LectureVideo lectureVideo = lecVidMapper.toLectureVideo(request);
     lectureVideo.setSection(section);
+    lectureVideo.setStatus(VideoStatus.UPLOADED);
+
+    // kafka thread will listen to upload event and change status to ENCODED
+    LectureVideoEvent event = new LectureVideoEvent(
+            lectureVideo.getId(),
+            null,
+            lectureVideo.getDownloadUrl(),
+            lectureVideo.getStatus().name());
+    lectureVideoProducer.sendLectureVideoUploadedEvent(event);
+
     return lecVidMapper.toLecVidResponse(lecVidRepository.save(lectureVideo));
   }
 
