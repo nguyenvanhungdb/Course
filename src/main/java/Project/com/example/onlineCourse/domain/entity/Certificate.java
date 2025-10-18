@@ -6,8 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.sql.Blob;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -26,18 +26,11 @@ public class Certificate {
   String downloadUrl;
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
-  Long createdBy;
-  Long updatedBy;
 
   @OneToOne
   @JoinColumn(name = "course_id")
   Course course;
 
-  @ManyToOne
-  @JoinColumn(name = "user_id")
-  User user;
-
-  @ManyToOne
-  @JoinColumn(name = "author_id")
-  Author author;
+  @OneToMany(mappedBy = "certificate", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+  List<UserCertificate> userCertificates;
 }

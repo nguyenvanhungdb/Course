@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "user_messages")
+@Table(name = "user_messages", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "message_id"}))
 public class UserMessage {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

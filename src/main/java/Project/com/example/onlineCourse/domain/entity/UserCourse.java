@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Getter
 @Setter
-@Table(name = "user_courses")
+@Table(name = "user_courses", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "course_id"}))
 public class UserCourse {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)

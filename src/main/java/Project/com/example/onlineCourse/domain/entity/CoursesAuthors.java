@@ -10,7 +10,7 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "courses_authors")
+@Table(name = "courses_authors", uniqueConstraints = @UniqueConstraint(columnNames = {"author_id", "course_id"}))
 public class CoursesAuthors {
   @Id
   @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
