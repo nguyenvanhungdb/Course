@@ -83,7 +83,7 @@ public class Course {
 
   @OneToOne
   @JoinColumn(name = "package_id")
-  Package aPackage;
+  CoursePackage aPackage;
 
   @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   CourseRating courseRating;

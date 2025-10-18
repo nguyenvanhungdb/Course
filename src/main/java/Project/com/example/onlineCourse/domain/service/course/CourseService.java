@@ -1,8 +1,8 @@
 package Project.com.example.onlineCourse.domain.service.course;
 
-import Project.com.example.onlineCourse.application.dto.request.email.EmailDto;
 import Project.com.example.onlineCourse.application.dto.request.course.CourseRequest;
 import Project.com.example.onlineCourse.application.dto.request.course.RegisterCourseRequest;
+import Project.com.example.onlineCourse.application.dto.request.email.EmailDto;
 import Project.com.example.onlineCourse.application.dto.response.CourseResponse;
 import Project.com.example.onlineCourse.domain.entity.*;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
@@ -12,7 +12,6 @@ import Project.com.example.onlineCourse.domain.utils.mapper.helper.course.Course
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -33,7 +32,6 @@ public class CourseService implements ICourseService {
   private final CoursesTagsRepository coursesTagsRepository;
   private final TagRepository tagRepository;
   private final UserCourseRepository userCourseRepository;
-  @Autowired
   private final EmailService emailService;
 
   //  thêm transactional để quản lý việc lỗi ở bất cứ step nào sẽ rollback data ở DB
@@ -81,9 +79,9 @@ public class CourseService implements ICourseService {
 
     int totalSection = (course.getSections() == null) ? 0 : course.getSections().size();
     course.setTotalSection(totalSection);
-//
-//    // 5. Tạo data vào trong bảng trung gian CoursesTags
-//    if (courseRequest.getTagIds() == null || courseRequest.getTagIds().isEmpty()) {
+
+    // 5. Tạo data vào trong bảng trung gian CoursesTags
+//    if (courseRequest.get getTagIds() == null || courseRequest.getTagIds().isEmpty()) {
 //      throw new NotFoundException("AuthorIds not found or not empty");
 //    } else {
 //      List<Tag> tags = tagRepository.findAllById(courseRequest.getTagIds());

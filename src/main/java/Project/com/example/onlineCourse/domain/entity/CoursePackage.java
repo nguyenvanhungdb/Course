@@ -1,5 +1,6 @@
 package Project.com.example.onlineCourse.domain.entity;
 
+import Project.com.example.onlineCourse.domain.enums.ResultStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,8 +15,8 @@ import java.util.List;
 @NoArgsConstructor
 @Getter
 @Setter
-@Table(name = "packages")
-public class Package {
+@Table(name = "course_packages")
+public class CoursePackage {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
@@ -23,9 +24,9 @@ public class Package {
   String description;
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
-  int isVip;
+  ResultStatus isVip;
 
-  @OneToMany(mappedBy = "aPackage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "coursePackage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<UserPackage> userPackages;
 
   @OneToOne(mappedBy = "aPackage")
