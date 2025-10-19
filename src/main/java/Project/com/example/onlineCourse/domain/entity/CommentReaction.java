@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Getter
 @Setter
-@Table(name = "comment_reactions")
+@Table(name = "comment_reactions", uniqueConstraints = @UniqueConstraint(columnNames = {"comment_id", "user_id"}))
 public class CommentReaction {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
