@@ -4,7 +4,7 @@ import Project.com.example.onlineCourse.application.dto.request.course_note.Cour
 import Project.com.example.onlineCourse.application.dto.response.ApiResponse;
 import Project.com.example.onlineCourse.application.dto.response.CourseNoteResponse;
 import Project.com.example.onlineCourse.domain.factory.ResponseFactory;
-import Project.com.example.onlineCourse.domain.service.courseNote.CourseNoteService;
+import Project.com.example.onlineCourse.domain.service.course_note.CourseNoteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -40,6 +40,6 @@ public class CourseNoteController {
     courseNoteService.deleteCourseNote(id);
     return responseFactory.successResponseFactory(null, "delete course note success", 200);
   }
-  
+
 
 }

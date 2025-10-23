@@ -2,6 +2,7 @@ package Project.com.example.onlineCourse.domain.entity;
 
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.GenderStatus;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

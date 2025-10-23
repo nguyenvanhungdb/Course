@@ -18,11 +18,11 @@ public class CourseFeedback {
   int rating;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "course_id", nullable = false)
+  @JoinColumn(name = "course_id")
   Course course;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "user_id", nullable = false)
+  @JoinColumn(name = "user_id")
   User user;
 
 

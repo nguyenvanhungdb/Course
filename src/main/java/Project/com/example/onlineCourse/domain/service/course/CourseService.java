@@ -40,6 +40,11 @@ public class CourseService implements ICourseService {
   public Course create(CourseRequest courseRequest) {
     Course course = courseMapper.toCourse(courseRequest);
 
+    // create course rating
+    CourseRating courseRating = new CourseRating();
+    courseRating.setCourse(course);
+    course.setCourseRating(courseRating);
+
     // 1. kiểm tra course type
 //    if (courseRequest.getCourseTypeId() != null) {
 //      CourseType courseType = courseTypeRepository.findById(courseRequest.getCourseTypeId())

@@ -1,9 +1,17 @@
-package Project.com.example.onlineCourse.domain.utils.mapper.helper.course_feecback;
+package Project.com.example.onlineCourse.domain.service.course_feedback;
 
+import Project.com.example.onlineCourse.application.dto.request.course_feedback.CourseFeedbackRequest;
+import Project.com.example.onlineCourse.application.dto.response.CourseFeedbackResponse;
+import Project.com.example.onlineCourse.domain.entity.Course;
 import Project.com.example.onlineCourse.domain.entity.CourseFeedback;
 import Project.com.example.onlineCourse.domain.entity.CourseRating;
+import Project.com.example.onlineCourse.domain.entity.User;
+import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.CourseFeedbackRepository;
 import Project.com.example.onlineCourse.domain.repository.CourseRatingRepository;
+import Project.com.example.onlineCourse.domain.repository.CourseRepository;
+import Project.com.example.onlineCourse.domain.repository.UserRepository;
+import Project.com.example.onlineCourse.domain.utils.mapper.helper.course_feedback.CourseFeedbackMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,37 +21,47 @@ import java.util.Optional;
 @Service
 @AllArgsConstructor
 public class CourseFeedbackService implements ICourseFeedbackService {
+  private final CourseFeedbackMapper courseFeedbackMapper;
   private final CourseFeedbackRepository courseFeedbackRepository;
+  private final CourseRepository courseRepository;
+  private final UserRepository userRepository;
   private final CourseRatingRepository courseRatingRepository;
 
-  public void rateOrUpdateCourse(Long courseId, Long userId, int rating) {
-    Optional<CourseFeedback> oldFeedbackOpt = courseFeedbackRepository.findByCourseIdAndUserId(courseId, userId);
-    CourseRating courseRating = courseRatingRepository.findByCourseId(courseId)
-            .orElseThrow(() -> new RuntimeException("CourseRating not found for courseId: " + courseId));
+  @Override
+  public CourseFeedbackResponse rateOrUpdateCourse(CourseFeedbackRequest request) {
+    Course course = courseRepository.findById(request.getCourseId())
+            .orElseThrow(() -> new RuntimeException("Course not found with id: " + request.getCourseId()));
+    User user = userRepository.findById(request.getUserId())
+            .orElseThrow(() -> new RuntimeException("User not found with id: " + request.getUserId()));
+    Optional<CourseFeedback> oldFeedbackOpt = courseFeedbackRepository
+            .findByCourseIdAndUserId(request.getCourseId(), request.getUserId());
+    CourseRating courseRating = courseRatingRepository.findByCourseId(request.getCourseId())
+            .orElseThrow(() -> new NotFoundException("CourseRating not found for courseId: " + request.getCourseId()));
 
     if (courseRating.getCourse().getId() == null) {
-      courseRating.getCourse().setId(courseId);
+      courseRating.getCourse().setId(request.getCourseId());
     }
 
     if (oldFeedbackOpt.isEmpty()) {
       CourseFeedback newFeedback = new CourseFeedback();
-      newFeedback.getCourse().setId(courseId);
-      newFeedback.getUser().setId(userId);
-      newFeedback.setRating(rating);
+      newFeedback.setCourse(course);
+      newFeedback.setUser(user);
+      newFeedback.setRating(request.getRating());
       courseFeedbackRepository.save(newFeedback);
 
       courseRating.setTotalRating(courseRating.getTotalRating() + 1);
-      increaseCounter(courseRating, rating);
+      increaseCounter(courseRating, request.getRating());
     } else {
       CourseFeedback oldFeedback = oldFeedbackOpt.get();
       int oldRating = oldFeedback.getRating();
-      if (oldRating != rating) {
-        oldFeedback.setRating(rating);
+      if (oldRating != request.getRating()) {
+        oldFeedback.setRating(request.getRating());
         courseFeedbackRepository.save(oldFeedback);
 
         decreaseCounter(courseRating, oldRating);
-        increaseCounter(courseRating, rating);
+        increaseCounter(courseRating, request.getRating());
       }
+
     }
 
     int sum = courseRating.getTotalRating5() * 5 +
@@ -53,6 +71,9 @@ public class CourseFeedbackService implements ICourseFeedbackService {
             courseRating.getTotalRating1() * 1;
     courseRating.setAverageRating((double) sum / courseRating.getTotalRating());
     courseRatingRepository.save(courseRating);
+    CourseFeedback cf = oldFeedbackOpt.orElseThrow();
+    return courseFeedbackMapper.toCourseFeedbackResponse(cf);
+
   }
 
   public void increaseCounter(CourseRating ratings, int rating) {
@@ -75,8 +96,10 @@ public class CourseFeedbackService implements ICourseFeedbackService {
     }
   }
 
-  public List<CourseFeedback> getFeedbacksByStar(Long courseId, int star) {
-    return courseFeedbackRepository.findByCourseIdAndRating(courseId, star);
+  @Override
+  public List<CourseFeedbackResponse> getFeedbacksByStar(Long courseId, int star) {
+    List<CourseFeedback> responses = courseFeedbackRepository.findAllByCourseIdAndRating(courseId, star);
+    return courseFeedbackMapper.toCourseFeedbackResponses(responses);
   }
 
 }

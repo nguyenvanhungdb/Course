@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.service.courseNote;
+package Project.com.example.onlineCourse.domain.service.course_note;
 
 import Project.com.example.onlineCourse.application.dto.request.course_note.CourseNoteRequest;
 import Project.com.example.onlineCourse.application.dto.response.CourseNoteResponse;

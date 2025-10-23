@@ -9,5 +9,5 @@ import java.util.Optional;
 public interface CourseFeedbackRepository extends JpaRepository<CourseFeedback, Long> {
   Optional<CourseFeedback> findByCourseIdAndUserId(Long courseId, Long userId);
 
-  List<CourseFeedback> findByCourseIdAndRating(Long courseId, int star);
+  List<CourseFeedback> findAllByCourseIdAndRating(Long courseId, int star);
 }

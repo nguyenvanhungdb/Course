@@ -1,4 +1,4 @@
-package Project.com.example.onlineCourse.domain.utils.mapper.helper.courseNote;
+package Project.com.example.onlineCourse.domain.utils.mapper.helper.course_note;
 
 import Project.com.example.onlineCourse.application.dto.request.course_note.CourseNoteRequest;
 import Project.com.example.onlineCourse.application.dto.response.CourseNoteResponse;
