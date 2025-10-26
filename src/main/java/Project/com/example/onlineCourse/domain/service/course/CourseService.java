@@ -123,14 +123,6 @@ public class CourseService implements ICourseService {
     return courseRepository.save(course);
   }
 
-  @Transactional
-  @Override
-  public void deleteById(Long id) {
-    courseRepository.findById(id).ifPresentOrElse(courseRepository::delete, () -> {
-      throw new NotFoundException("Course not found with id: " + id);
-    });
-  }
-
   @Override
   public Course updateById(Long id, CourseRequest courseRequest) {
     Course course = courseRepository.findById(id).orElseThrow(() -> new NotFoundException("Course not found by id:" + id));
@@ -165,30 +157,6 @@ public class CourseService implements ICourseService {
   public CourseResponse getCourseById(Long id) {
     Course course = courseRepository.findById(id).orElseThrow(() -> new NotFoundException("Course not found"));
     return courseMapper.toCourseResponse(course);
-  }
-
-  @Override
-  public CourseResponse createCourse(CourseRequest request) {
-    Course course = courseMapper.toCourse(request);
-    course.setCreatedAt(LocalDateTime.now());
-    course.setUpdatedAt(LocalDateTime.now());
-
-    Author author = new Author();
-    CoursesAuthors ca = new CoursesAuthors();
-    ca.setCourse(course);
-    ca.setAuthor(author);
-    return courseMapper.toCourseResponse(courseRepository.save(course));
-  }
-
-  @Override
-  public CourseResponse updateCourse(Long id, CourseRequest request) {
-    Course course = courseRepository.findById(id).orElseThrow(() -> new RuntimeException("Course not found"));
-    Author author = new Author();
-    CoursesAuthors ca = new CoursesAuthors();
-    ca.setCourse(course);
-    ca.setAuthor(author);
-    courseMapper.updateCourseFromRequest(request, course);
-    return courseMapper.toCourseResponse(courseRepository.save(course));
   }
 
   @Override

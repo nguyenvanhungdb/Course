@@ -1,5 +1,6 @@
 package Project.com.example.onlineCourse.domain.entity;
 
+import Project.com.example.onlineCourse.domain.enums.ActionNotify;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,24 +15,23 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Setter
-@Table(name = "notify_comments")
-public class NotifyComment {
+@Table(name = "notifys")
+public class Notify {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   Long id;
+  String title;
   String text;
-  String actionType;
+  ActionNotify actionType;
+  String avatar;
   LocalDateTime createdAt;
   LocalDateTime updatedAt;
-
-  Long receiverId; // ID of the user who will receive the notification
 
   @ManyToOne
   @JoinColumn(name = "sender_id")
   User sender;
 
-  @OneToMany(mappedBy = "notifyComment", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<NotiComUser> notiComUsers;
-
+  @OneToMany(mappedBy = "notify", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<NotifyUser> receiverIds;
 
 }

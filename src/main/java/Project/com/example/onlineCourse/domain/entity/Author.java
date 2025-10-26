@@ -34,6 +34,4 @@ public class Author {
   @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
   List<CoursesAuthors> coursesAuthors;
 
-  @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<NotifyCourse> notifyCourses;
 }

@@ -14,18 +14,11 @@ public interface ICourseService {
   @Transactional
   Course create(CourseRequest courseRequest);
 
-  @Transactional
-  void deleteById(Long id);
-
   Course updateById(Long id, CourseRequest courseRequest);
 
   List<Course> getAllCourse();
 
   CourseResponse getCourseById(Long id);
-
-  CourseResponse createCourse(CourseRequest request);
-
-  CourseResponse updateCourse(Long id, CourseRequest request);
 
   void deleteCourse(Long id);
 

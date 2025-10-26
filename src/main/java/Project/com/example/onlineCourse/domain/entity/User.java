@@ -2,7 +2,6 @@ package Project.com.example.onlineCourse.domain.entity;
 
 import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.enums.GenderStatus;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -62,9 +61,6 @@ public class User {
   List<BugReport> bugReports;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<NotifyCourse> notifyCourses;
-
-  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<PaymentRequest> paymentRequests;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
@@ -80,10 +76,10 @@ public class User {
   List<CommentReaction> commentReactions;
 
   @OneToMany(mappedBy = "sender", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<NotifyComment> notifyCommentsSent;
+  List<Notify> notifysSent;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-  List<NotiComUser> notiComUsers;
+  List<NotifyUser> notifyUsers;
 
   @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
   List<CourseFollow> courseFollows;

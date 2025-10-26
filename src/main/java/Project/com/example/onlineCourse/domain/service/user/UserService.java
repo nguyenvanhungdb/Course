@@ -11,6 +11,7 @@ import Project.com.example.onlineCourse.domain.enums.AccountStatus;
 import Project.com.example.onlineCourse.domain.exception.NotFoundException;
 import Project.com.example.onlineCourse.domain.repository.RoleRepository;
 import Project.com.example.onlineCourse.domain.repository.UserRepository;
+import Project.com.example.onlineCourse.domain.repository.UserRoleRepository;
 import Project.com.example.onlineCourse.domain.utils.mapper.helper.user.UserMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +29,7 @@ public class UserService implements IUserService {
   private final UserMapper userMapper;
   private final RoleRepository roleRepository;
   private final PasswordEncoder passwordEncoder;
+  private final UserRoleRepository userRoleRepository;
 
   @Override
   public UserResponse createUser(UserRequest request) {
@@ -72,6 +74,7 @@ public class UserService implements IUserService {
     userRole.setUser(user);
     userRole.setRole(currentRole);
     userRepository.save(user);
+    userRoleRepository.save(userRole);
     return userMapper.toUserResponse(user);
   }
 
