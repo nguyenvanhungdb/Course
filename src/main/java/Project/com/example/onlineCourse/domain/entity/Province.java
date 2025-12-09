@@ -16,19 +16,17 @@ import java.util.List;
 @Setter
 @Table(name = "provinces")
 public class Province {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-     Long id;
-     String name;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  Long id;
+  String name;
+  Long gsoId;
+  LocalDateTime createdAt;
+  LocalDateTime updatedAt;
 
-     Long gsoId;
+  @OneToMany(mappedBy = "province", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<User> user;
 
-     LocalDateTime createdAt;
-     LocalDateTime updatedAt;
-
-    @OneToMany(mappedBy = "province", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<User> user;
-
-    @OneToMany(mappedBy = "provinces", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-     List<District> districts;
+  @OneToMany(mappedBy = "provinces", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+  List<District> districts;
 }

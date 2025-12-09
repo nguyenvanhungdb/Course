@@ -9,7 +9,7 @@
         <relativePath/>
     </parent>
     <groupId>Project.com.example</groupId>
-    <artifactId>OnlineCourse</artifactId>
+    <artifactId>Studify</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>OnlineCourse</name>
     <description>Demo project for Spring Boot</description>
@@ -95,8 +95,6 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
-
-
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
@@ -113,12 +111,6 @@
             <artifactId>jjwt-jackson</artifactId>
             <version>0.11.5</version>
             <scope>runtime</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>io.github.cdimascio</groupId>
-            <artifactId>java-dotenv</artifactId>
-            <version>5.2.2</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.security</groupId>

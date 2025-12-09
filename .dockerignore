@@ -1,0 +1,12 @@
+# Maven target directory (jar file)
+target/
+# IDE files
+.idea/
+*.iml
+.vscode/
+# Git
+.git/
+.gitignore
+# Logs, temp files
+*.log
+*.tmp
